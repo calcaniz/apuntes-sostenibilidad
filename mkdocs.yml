@@ -40,7 +40,11 @@ markdown_extensions:
   - md_in_html
   - tables
   - pymdownx.details
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tabbed:
       alternate_style: true
 
@@ -86,3 +90,11 @@ nav:
       - 5. Acciones profesionales y personales: up03/05-acciones-profesionales-personales.md
       - 6. Plan de actuación: up03/06-plan-de-actuacion.md
       - A03.03. El plan ODS de FestWeb: up03/a0303-plan-ods.md
+  - UP04:
+      - 1. Relación curricular: up04/01-index.md
+      - 2. Introducción: up04/02-introduccion.md
+      - 3. Modelo de producción y consumo: up04/03-modelo-produccion-consumo.md
+      - 4. Economía verde circular: up04/04-economia-verde-circular.md
+      - 5. Ecodiseño: up04/05-ecodiseno-productos-digitales.md
+      - 6. Ciclo de vida del producto: up04/06-ciclo-vida-producto.md
+      - 7. Procesos productivos sostenibles: up04/07-procesos-productivos-sostenibles.md
