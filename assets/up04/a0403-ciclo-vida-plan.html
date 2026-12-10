@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ciclo de vida y plan de mejora · A04.03</title>
+<style>
+:root{
+  --principal:#ff9944; --secundario:#81501c; --claro:#fdf4e9; --borde:#d9c9b6;
+  --ok:#2e7d32; --okbg:#e8f5e9; --ko:#b3261e; --kobg:#fdecea; --texto:#2b2118; --gris:#6b6258; --sel:#1565c0;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:#fff;font-size:15px;line-height:1.45}
+header{background:var(--secundario);color:#fff;padding:8px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header h1{font-size:16px;margin:0;font-weight:600}
+header .prog{font-size:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.puntos{background:var(--principal);color:#2b1a05;font-weight:700;border-radius:99px;padding:2px 10px}
+.barra{width:140px;height:8px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--principal);width:0;transition:width .3s}
+.aviso{background:#fff3cd;border-bottom:1px solid #e0b100;color:#5a4300;padding:5px 14px;font-size:13px}
+main{padding:12px;max-width:1280px;margin:0 auto}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
+.tabs button{font:inherit;font-size:13.5px;border:1px solid var(--borde);background:#f6eee2;color:var(--secundario);padding:6px 10px;border-radius:6px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--secundario);color:#fff;border-color:var(--secundario);font-weight:600}
+.tabs button .c{font-size:12px;opacity:.85}
+.intro{background:var(--claro);border-left:4px solid var(--principal);padding:8px 12px;border-radius:4px;margin:0 0 12px;font-size:14px}
+.intro p{margin:0 0 6px}.intro p:last-child{margin:0}
+.btn{font:inherit;border:1px solid #b9ad9f;background:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;color:var(--texto)}
+.btn:hover{background:#f8f1e8}
+.btn.pri{background:var(--principal);border-color:var(--secundario);font-weight:700;color:#2b1a05}
+.btn.mini{font-size:12.5px;padding:2px 8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.acc{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.fb{margin-top:8px;font-size:13.5px;border-radius:6px;padding:7px 10px}
+.fb.ok{background:var(--okbg);color:#1b5e20;border:1px solid var(--ok)}
+.fb.ko{background:var(--kobg);color:#7a1a14;border:1px solid var(--ko)}
+.fb.neutro{background:#f4f4f4;border:1px solid #ccc}
+label.lbl{display:block;font-weight:600;margin:10px 0 4px}
+input[type=text],textarea,select{font:inherit;padding:6px 8px;border:1px solid #b9ad9f;border-radius:6px;width:100%;max-width:520px;background:#fff;color:var(--texto)}
+select{width:auto;max-width:100%}
+input.num{width:130px;text-align:right}
+input.codigo{font-family:Consolas,Menlo,monospace;max-width:300px}
+textarea{max-width:100%;min-height:60px;resize:vertical}
+.cnt{font-size:12px;color:var(--gris)}
+.preg{border:1px solid var(--borde);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.preg.ok{border-color:var(--ok);background:#fafdf9}.preg.ko{border-color:var(--ko);background:#fffafa}
+.preg h3{margin:0 0 8px;font-size:14.5px}
+.ops{display:flex;flex-direction:column;gap:5px}
+.ops button{font:inherit;text-align:left;border:1px solid var(--borde);background:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+.ops button:hover:not(:disabled){background:#f8f1e8}
+.ops button:disabled{cursor:default;color:var(--texto)}
+.ops button.elegida.bien{background:var(--okbg);border-color:var(--ok);font-weight:600}
+.ops button.elegida.mal{background:var(--kobg);border-color:var(--ko);font-weight:600}
+.seg{display:inline-flex;border:1px solid #b9ad9f;border-radius:6px;overflow:hidden;vertical-align:middle;flex-wrap:wrap}
+.seg button{font:inherit;font-size:13.5px;border:0;background:#fff;padding:4px 10px;cursor:pointer}
+.seg button+button{border-left:1px solid #b9ad9f}
+.seg button.on{background:#f6eee2;font-weight:700;color:var(--secundario)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:10px}
+.it{border:1px solid var(--borde);border-radius:8px;padding:9px 11px;background:#fff}
+.it.ok{border-color:var(--ok);background:#fafdf9}
+.it .txt{font-size:14.5px;margin-bottom:6px}
+.datos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-bottom:12px}
+.datos div{border:1px solid var(--borde);border-radius:8px;padding:6px 10px;background:#fffdf8;font-size:13.5px}
+.datos b{display:block;font-size:16px;color:var(--secundario)}
+table.calc{border-collapse:collapse;width:100%;max-width:980px;font-size:14px}
+table.calc td,table.calc th{border-bottom:1px solid #eee;padding:6px 8px;text-align:left;vertical-align:middle}
+table.calc th{color:var(--secundario)}
+table.calc td.st{font-size:13px;width:38%}
+table.calc td:nth-child(2){white-space:nowrap}
+.si{color:var(--ok);font-weight:700}.no{color:var(--ko);font-weight:700}
+.prov{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.prov .ficha{border:2px solid var(--borde);border-radius:10px;padding:10px 12px;background:#fff}
+.prov .ficha.elegido{border-color:var(--principal);box-shadow:0 0 0 3px #ffe0c2}
+.prov h3{margin:0 0 2px;font-size:16px}
+.prov .precio{font-weight:700;color:var(--secundario);margin-bottom:6px}
+.prov ul{margin:0 0 8px;padding-left:18px;font-size:13.5px}
+.prov li{margin:2px 0}
+.prov .marcas label{display:flex;gap:6px;font-size:13px;margin:2px 0;cursor:pointer}
+.prov .marcas label.bien{color:var(--ok)}.prov .marcas label.mal{color:var(--ko);font-weight:700}
+.accion{border:1px solid var(--borde);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.accion.ok{border-color:var(--ok);background:#fafdf9}
+.accion .fila{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-end}
+.accion .fila>div{min-width:200px}
+table.chk{border-collapse:collapse;font-size:13px;margin-top:6px}
+table.chk td{padding:2px 6px}
+table.chk td.si{color:var(--ok);font-weight:700}table.chk td.no{color:var(--ko);font-weight:700}
+table.res{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0}
+table.res th,table.res td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+table.res th{color:var(--secundario)}
+.nombre-pdf{font-family:Consolas,Menlo,monospace;background:#f4f4f4;border:1px solid #ccc;border-radius:6px;padding:6px 10px;margin:6px 0;word-break:break-all;font-size:13.5px}
+.miembros{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;max-width:760px}
+details summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <h1>🔄 A04.03 · Ciclo de vida y plan de mejora</h1>
+  <div class="prog"><span class="puntos" id="puntos">0 puntos</span><span id="progTxt"></span><div class="barra"><i id="progBar"></i></div></div>
+</header>
+<div class="aviso" id="avisoSto" hidden>El navegador no permite guardar el progreso. No cierres esta página hasta descargar los informes.</div>
+<main>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="contenido"></div>
+</main>
+
+<script>
+"use strict";
+/* ================= Datos ================= */
+/* Expediente de la A04.01 (mismas opciones que su calculadora) */
+const GRUPOS=[
+  {id:"g1",n:22,t:"22 portátiles lentos",ops:{N:{t:"comprar nuevos",kg:250,res:1},A:{t:"ampliar la RAM y sistema ligero",kg:3,res:0},S:{t:"dejarlos como están",kg:0,res:0}}},
+  {id:"g2",n:5,t:"5 con la batería agotada",ops:{N:{t:"comprar nuevos",kg:250,res:1},R:{t:"cambiar la batería y ampliar la RAM",kg:10,res:0},F:{t:"puesto fijo enchufados y ampliar la RAM",kg:3,res:0}}},
+  {id:"g3",n:3,t:"3 con la pantalla rota",ops:{N:{t:"comprar nuevos",kg:250,res:1},R:{t:"cambiar la pantalla y ampliar la RAM",kg:23,res:0},P:{t:"aprovechar piezas y comprar reacondicionados",kg:35,res:1}}}
+];
+const KG_NUEVO=250, TOTAL_PC=30, VIDA=6, VISITAS=20000, FACTOR_GB=0.05, PESO_ORIG=21940;
+const POR_DEFECTO={letras:"NNN",kb:700,nota:"B"};
+
+const BILLETE=[
+  {id:"b1",p:"¿Cuál suele ser la etapa más larga del ciclo de vida de un producto digital?",o:["El diseño.","El desarrollo.","El uso y el mantenimiento.","La retirada."],c:2,
+   e:"Durante el uso y el mantenimiento el producto consume energía, almacenamiento, transferencia de datos y actualizaciones, a menudo durante años."},
+  {id:"b2",p:"¿Qué normas recogen el método del análisis de ciclo de vida completo?",o:["ISO 9001 e ISO 27001.","ISO 14040 e ISO 14044.","ISO 50001.","WCAG 2.1."],c:1,
+   e:"El ACV está normalizado en las normas ISO 14040 e ISO 14044. En clase usamos una versión simplificada."},
+  {id:"b3",p:"¿Qué es el traslado de impactos?",o:["Llevar los servidores a otro país.","Que una mejora en una etapa aumente el impacto en otra.","Repartir el trabajo entre varias personas.","Compensar las emisiones plantando árboles."],c:1,
+   e:"Por ejemplo, borrar copias de seguridad ahorra almacenamiento, pero aumenta el riesgo de perder datos."},
+  {id:"b4",p:"¿Qué pregunta corresponde al criterio de trazabilidad?",o:["¿Podemos conocer las decisiones y los cambios realizados?","¿Funcionará en diferentes dispositivos?","¿Es realmente necesaria la función?","¿Puede usarlo el mayor número de personas?"],c:0,
+   e:"La trazabilidad se apoya en el control de versiones y en la documentación."},
+  {id:"b5",p:"¿Qué certifica la norma ISO 14001?",o:["Que la electricidad es renovable.","Que la empresa tiene un sistema de gestión ambiental.","Que una web es accesible.","Que un portátil es reparable."],c:1,
+   e:"ISO 14001 certifica el sistema de gestión ambiental de una organización. La ISO 50001 se centra en la gestión de la energía."}
+];
+
+/* Reto 2 · entradas y salidas */
+const ETAPAS={diseno:"Diseño",desarrollo:"Desarrollo",publicacion:"Publicación",uso:"Uso y mantenimiento",retirada:"Retirada"};
+const ES={E:"Entrada",S:"Salida"};
+const ITEMS=[
+  {id:"i1",t:"Reuniones del equipo para decidir las funciones de la nueva versión.",e:["diseno"],s:"E",why:"Es trabajo de las personas que entra en la etapa de diseño."},
+  {id:"i2",t:"Bocetos y prototipos de la interfaz.",e:["diseno"],s:"S",why:"Son el resultado de la etapa de diseño."},
+  {id:"i3",t:"Ordenadores y entorno de pruebas del equipo de desarrollo.",e:["desarrollo"],s:"E",why:"Son equipos que se necesitan para desarrollar: una entrada."},
+  {id:"i4",t:"Código fuente y documentación del proyecto.",e:["desarrollo"],s:"S",why:"Son el resultado del desarrollo y podrán reutilizarse más adelante."},
+  {id:"i5",t:"Alojamiento contratado y dominio.",e:["publicacion"],s:"E",why:"Son servicios contratados para poder publicar la aplicación."},
+  {id:"i6",t:"Aplicación publicada y disponible en Internet.",e:["publicacion"],s:"S",why:"Es el producto que resulta de la publicación."},
+  {id:"i7",t:"Electricidad que consumen los servidores cada día.",e:["uso"],s:"E",why:"Es energía que entra mientras el servicio está en uso."},
+  {id:"i8",t:"Datos transferidos en cada visita.",e:["uso"],s:"E",why:"La transferencia de datos es un recurso que se consume durante el uso."},
+  {id:"i9",t:"Emisiones asociadas al consumo eléctrico de los servidores.",e:["uso"],s:"S",why:"Las emisiones son una salida no deseada del uso."},
+  {id:"i10",t:"Copias de seguridad diarias.",e:["uso"],s:"S",why:"Son archivos que se generan durante el uso y el mantenimiento."},
+  {id:"i11",t:"Datos de los eventos exportados antes de cerrar el servicio.",e:["retirada"],s:"S",why:"Al retirar el servicio, los datos se exportan para poder migrarlos."},
+  {id:"i12",t:"Componentes y estilos que se pueden reutilizar en otro proyecto.",e:["retirada","desarrollo"],s:"S",why:"Son una salida aprovechable: pueden iniciar un nuevo ciclo."}
+];
+
+/* Reto 4 · ¿traslada el impacto? */
+const DESTINOS={datos:"Riesgo de perder datos",funcion:"La página deja de cumplir su función",energia:"Más energía durante el uso",seguridad:"Problemas de seguridad",almac:"Más almacenamiento y mantenimiento"};
+const PROPS=[
+  {id:"t1",t:"Borrar todas las copias de seguridad para ahorrar almacenamiento.",tr:true,d:"datos",why:"Se ahorra almacenamiento, pero cualquier fallo puede hacer perder todos los datos."},
+  {id:"t2",t:"Guardar las imágenes con una calidad del 10 % para que pesen menos.",tr:true,d:"funcion",why:"Las imágenes dejan de verse bien y la página pierde parte de su función."},
+  {id:"t3",t:"Seguir usando un servidor de 12 años muy ineficiente para no fabricar otro.",tr:true,d:"energia",why:"Se evita fabricar un equipo, pero el servidor antiguo consume mucha más energía durante el uso."},
+  {id:"t4",t:"Cargar las fotos de la galería solo cuando la persona usuaria las pide.",tr:false,why:"Reduce la transferencia sin perjudicar a ninguna otra etapa."},
+  {id:"t5",t:"Reutilizar una biblioteca que no se actualiza desde hace cinco años.",tr:true,d:"seguridad",why:"Se ahorra desarrollo, pero una biblioteca sin actualizar puede tener fallos de seguridad."},
+  {id:"t6",t:"Documentar la arquitectura y las decisiones principales.",tr:false,why:"Facilita el mantenimiento y la reutilización sin generar nuevos impactos relevantes."},
+  {id:"t7",t:"Generar ocho versiones de cada imagen para todos los tamaños de pantalla posibles.",tr:true,d:"almac",why:"Reduce la transferencia, pero multiplica el almacenamiento y el trabajo de mantenimiento. Con dos o tres tamaños suele bastar."}
+];
+
+/* Reto 5 · proveedores */
+const CRIT_PROV=[
+  {id:"ren",t:"Energía renovable acreditada"},{id:"ue",t:"Centro de datos en la Unión Europea"},{id:"exp",t:"Exportación de datos en formato estándar"},
+  {id:"cert",t:"Certificación ambiental o energética"},{id:"ajus",t:"Recursos ajustables a la demanda"},{id:"borr",t:"Borrado de datos al terminar el contrato"}
+];
+const PROVS=[
+  {id:"nube",n:"NubeBarata",precio:"4 € al mes",lineas:["Electricidad del mix de la red, sin garantías de origen.","Centro de datos fuera de la Unión Europea.","Los datos se guardan en un formato propio y no se pueden exportar.","Sin certificaciones.","Plan fijo con el triple de capacidad de la que necesita FestWeb.","No indica qué ocurre con los datos al terminar el contrato."],cumple:[]},
+  {id:"eco",n:"EcoHost",precio:"9 € al mes",lineas:["Electricidad 100 % renovable con garantías de origen.","Centro de datos en España.","Exportación de los datos en formatos estándar (SQL, CSV).","Certificaciones ISO 14001 e ISO 50001.","Recursos que se amplían o reducen según las visitas.","Borrado certificado de los datos al terminar el contrato."],cumple:["ren","ue","exp","cert","ajus","borr"]},
+  {id:"mega",n:"MegaCloud",precio:"7 € al mes",lineas:["«Somos neutros en carbono»: compensa sus emisiones comprando créditos, pero usa electricidad del mix de la red.","Centro de datos en Irlanda.","Exportación de los datos en formatos estándar.","Certificación ISO 14001.","Recursos ajustables según las visitas.","No indica qué ocurre con los datos al terminar el contrato."],cumple:["ue","exp","cert","ajus"]}
+];
+
+/* Reto 6 · plan de mejora */
+const ETAPAS_PLAN=["Diseño","Desarrollo","Publicación","Uso","Mantenimiento","Retirada"];
+const CRITERIOS=["Necesidad","Eficiencia","Duración","Reutilización","Compatibilidad","Accesibilidad","Mantenimiento","Trazabilidad","Retirada"];
+const INDICADORES=["Peso de la ficha de evento (KB)","Datos transferidos al año (GB)","Portátiles desechados","Emisiones de fabricación de equipos (kg CO₂e al año)","Porcentaje de componentes reutilizados","Errores de accesibilidad detectados","Porcentaje de recursos contratados que se utilizan","Tiempo para corregir una incidencia"];
+const IND_EQUIPOS=["Portátiles desechados","Emisiones de fabricación de equipos (kg CO₂e al año)"];
+const UNIDAD=/(\bkb\b|\bmb\b|\bgb\b|%|kg|port[aá]til|equipo|error|incidencia|hora|d[ií]a|componente|petici|segundo|visita)/i;
+const PLAZO=/(20\d\d|curso|trimestre|semestre|mes|semana|año|enero|febrero|marzo|abril|mayo|junio|julio|septiembre|octubre|noviembre|diciembre)/i;
+
+const PESTANAS=[
+  {id:"equipo",t:"0. Equipo y expediente"},{id:"billete",t:"1. Billete de entrada"},{id:"es",t:"2. Entradas y salidas"},
+  {id:"impacto",t:"3. ¿Dónde está el impacto?"},{id:"traslado",t:"4. ¿Traslada el impacto?"},{id:"proveedor",t:"5. Elegimos proveedor"},
+  {id:"plan",t:"6. Plan de mejora"},{id:"informe",t:"7. Informe"}
+];
+
+/* ================= Estado ================= */
+const CLAVE="sasp-a0403-v1";
+let memoria=null, stoOk=true;
+function vacio(){return {grupo:"",miembros:["","","","",""],c1:"",c2:"",exp1:null,exp2:null,man:{letras:"",kb:"",nota:""},billete:{},es:{},calc:{},tras:{},prov:{marcas:{},n:0,ok:false,res:null,eleg:"",just:""},plan:[{},{},{}],indiv:{},persona:""};}
+function cargar(){
+  if(memoria)return memoria;
+  try{const s=localStorage.getItem(CLAVE); memoria=s?Object.assign(vacio(),JSON.parse(s)):vacio();}
+  catch(e){stoOk=false; memoria=vacio();}
+  return memoria;
+}
+function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify(memoria));}catch(e){stoOk=false;} document.getElementById("avisoSto").hidden=stoOk;}
+function upd(f){f(cargar()); guardar(); cabecera();}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=(n,d)=>Number(n).toLocaleString("es-ES",{maximumFractionDigits:d==null?0:d});
+function ahora(){const d=new Date(),p=n=>String(n).padStart(2,"0"); return p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear()+" "+p(d.getHours())+":"+p(d.getMinutes());}
+function hash(s){let h=2166136261; for(let i=0;i<s.length;i++){h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return ("00000000"+(h>>>0).toString(16)).slice(-8).toUpperCase();}
+const miembros=o=>o.miembros.map(s=>s.trim()).filter(Boolean);
+let pestana="equipo";
+
+/* ================= Expediente ================= */
+function datosPortatiles(letras){
+  let kg=0,res=0; const desc=[];
+  GRUPOS.forEach((g,i)=>{const op=g.ops[letras[i]]; kg+=op.kg*g.n; res+=op.res*g.n; desc.push(g.t+": "+op.t);});
+  return {kg,res,desc};
+}
+function validar1(cod,grupo){
+  const m=String(cod||"").trim().toUpperCase().match(/^A0401-([NAS])([NRF])([NRP])-(\d{4})-([0-9A-F]{4})$/);
+  if(!m)return {ok:false,msg:"El código de la A04.01 no tiene el formato esperado (A0401-ARP-7279-XXXX). Copiadlo tal como aparece en el informe."};
+  const letras=m[1]+m[2]+m[3];
+  if(hash(letras+"|"+String(grupo||"").trim().toLowerCase()).slice(0,4)!==m[5])return {ok:false,msg:"El código de la A04.01 no corresponde a este nombre de consultora. Escribid el nombre exactamente igual que en la A04.01, o introducid los datos a mano."};
+  const d=datosPortatiles(letras);
+  if(TOTAL_PC*KG_NUEVO-d.kg!==Number(m[4]))return {ok:false,msg:"El código de la A04.01 está incompleto o mal copiado."};
+  return {ok:true,letras};
+}
+function validar2(cod){
+  const m=String(cod||"").trim().toUpperCase().match(/^A0402-([AB])(\d{4})-([0-9A-F]{4})$/);
+  if(!m)return {ok:false,msg:"El código de la A04.02 no tiene el formato esperado (A0402-B0673-XXXX). Copiadlo tal como aparece en el informe."};
+  return {ok:true,nota:m[1],kb:Number(m[2])};
+}
+function expediente(o){
+  const man=o.man;
+  const letras=o.exp1?o.exp1.letras:(/^[NAS][NRF][NRP]$/.test(man.letras)?man.letras:null);
+  const kb=o.exp2?o.exp2.kb:(Number(man.kb)>0?Number(man.kb):null);
+  const nota=o.exp2?o.exp2.nota:(man.nota||null);
+  return {letras:letras||POR_DEFECTO.letras,kb:kb||POR_DEFECTO.kb,nota:nota||POR_DEFECTO.nota,
+    origen1:o.exp1?"código":(letras?"a mano":"por defecto"),origen2:o.exp2?"código":(kb?"a mano":"por defecto")};
+}
+
+/* ================= Reto 3 · cálculos ================= */
+function soluciones(o){
+  const x=expediente(o), d=datosPortatiles(x.letras);
+  const gbOrig=PESO_ORIG*VISITAS*12/1e6, gbVues=x.kb*VISITAS*12/1e6;
+  const kgTOrig=gbOrig*FACTOR_GB, kgTVues=gbVues*FACTOR_GB;
+  const kgFLin=TOTAL_PC*KG_NUEVO/VIDA, kgFVues=d.kg/VIDA;
+  return {gbOrig,gbVues,kgTOrig,kgTVues,kgFLin,kgFVues,ahorro:(kgTOrig-kgTVues)+(kgFLin-kgFVues)};
+}
+const PASOS=[
+  {id:"gbOrig",t:"Datos transferidos al año con la ficha original",u:"GB",pista:"Peso de la ficha × visitas al mes × 12 meses, y pasadlo a GB (1 GB = 1.000.000 KB)."},
+  {id:"gbVues",t:"Datos transferidos al año con vuestra ficha (A04.02)",u:"GB",pista:"Igual que antes, pero con el peso de vuestra ficha."},
+  {id:"kgTOrig",t:"Emisiones anuales de la transferencia con la ficha original",u:"kg CO₂e",pista:"GB al año × 0,05 kg de CO₂e por GB."},
+  {id:"kgTVues",t:"Emisiones anuales de la transferencia con vuestra ficha",u:"kg CO₂e",pista:"GB al año de vuestra ficha × 0,05."},
+  {id:"kgFLin",t:"Emisiones anuales de fabricar 30 portátiles nuevos (modelo lineal)",u:"kg CO₂e",pista:"30 × 250 kg, repartidos entre los 6 años de vida útil."},
+  {id:"kgFVues",t:"Emisiones anuales de fabricación con vuestra decisión (A04.01)",u:"kg CO₂e",pista:"Las emisiones de fabricación de vuestra propuesta, repartidas entre 6 años."},
+  {id:"ahorro",t:"Ahorro total al año con vuestras decisiones (transferencia + fabricación)",u:"kg CO₂e",pista:"(Transferencia original − la vuestra) + (fabricación lineal − la vuestra)."}
+];
+function numUsuario(v){const s=String(v==null?"":v).trim().replace(/\s/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",","."); const n=parseFloat(s); return isFinite(n)?n:null;}
+function pasoOk(o,id){const n=numUsuario((o.calc[id]||{}).v); if(n==null)return false; const sol=soluciones(o)[id]; const tol=Math.max(Math.abs(sol)*0.06,0.6); return Math.abs(n-sol)<=tol;}
+const MAYOR=[{id:"transfer",t:"La transferencia de datos de la ficha original"},{id:"fabric",t:"La fabricación de los 30 portátiles nuevos"},{id:"igual",t:"Las dos son parecidas"}];
+
+/* ================= Reto 6 · plan ================= */
+function revisarAccion(a,todas,i){
+  const l=[], obj=String(a.obj||"").trim(), part=String(a.part||"").trim();
+  l.push({ok:!!a.etapa&&!!a.crit,txt:"Indica la etapa y el criterio de sostenibilidad."});
+  l.push({ok:String(a.acc||"").trim().length>=25,txt:"Describe la acción con al menos 25 caracteres."});
+  l.push({ok:!!a.ind,txt:"Elige un indicador."});
+  l.push({ok:/\d/.test(part),txt:"El valor de partida tiene un número."});
+  l.push({ok:/\d/.test(obj)&&UNIDAD.test(obj),txt:"El objetivo tiene un número y una unidad."});
+  l.push({ok:PLAZO.test(String(a.plazo||"")),txt:"El plazo indica una fecha o un periodo (por ejemplo, «junio de 2027»)."});
+  l.push({ok:!a.etapa||todas.filter((x,j)=>j!==i&&x.etapa===a.etapa).length===0,txt:"Su etapa es distinta de la de las otras acciones."});
+  return l;
+}
+const accionOk=(o,i)=>revisarAccion(o.plan[i],o.plan,i).every(x=>x.ok);
+const hayEquipos=o=>o.plan.some(a=>IND_EQUIPOS.includes(a.ind));
+const planCompleto=o=>o.plan.every((a,i)=>accionOk(o,i))&&hayEquipos(o);
+
+/* ================= Puntuación y progreso ================= */
+const provCompleto=o=>o.prov.ok&&o.prov.eleg==="eco"&&o.prov.just.trim().length>=40;
+function puntos(o){
+  let p=0;
+  BILLETE.forEach(q=>{if(o.billete[q.id]===q.c)p+=2;});
+  ITEMS.forEach(x=>{const r=o.es[x.id]; if(r&&r.ok)p+=r.n===1?3:1;});
+  PASOS.forEach(x=>{if(pasoOk(o,x.id))p+=(o.calc[x.id]||{}).n<=1?3:2;});
+  if(o.calc.mayor&&o.calc.mayor.ok)p+=o.calc.mayor.n===1?3:1;
+  PROPS.forEach(x=>{const r=o.tras[x.id]; if(r&&r.ok)p+=r.n===1?3:1;});
+  if(o.prov.ok)p+=o.prov.n===1?8:4;
+  if(o.prov.eleg==="eco")p+=2;
+  if(planCompleto(o))p+=10;
+  return p;
+}
+function progreso(o){
+  const tot=BILLETE.length+ITEMS.length+PASOS.length+1+PROPS.length+1+1;
+  const h=BILLETE.filter(q=>o.billete[q.id]!=null).length+ITEMS.filter(x=>o.es[x.id]&&o.es[x.id].ok).length+PASOS.filter(x=>pasoOk(o,x.id)).length+
+    (o.calc.mayor&&o.calc.mayor.ok?1:0)+PROPS.filter(x=>o.tras[x.id]&&o.tras[x.id].ok).length+(provCompleto(o)?1:0)+(planCompleto(o)?1:0);
+  return {h,tot};
+}
+function cabecera(){
+  const o=cargar(), pr=progreso(o);
+  $("puntos").textContent=puntos(o)+" puntos";
+  $("progTxt").textContent=pr.h+" de "+pr.tot+" tareas";
+  $("progBar").style.width=Math.round(100*pr.h/pr.tot)+"%";
+  $("avisoSto").hidden=stoOk;
+}
+function cuentaTab(id,o){
+  if(id==="equipo"){const x=expediente(o); return (o.exp1?"✔":"·")+(o.exp2?"✔":"·");}
+  if(id==="billete")return BILLETE.filter(q=>o.billete[q.id]!=null).length+"/"+BILLETE.length;
+  if(id==="es")return ITEMS.filter(x=>o.es[x.id]&&o.es[x.id].ok).length+"/"+ITEMS.length;
+  if(id==="impacto")return (PASOS.filter(x=>pasoOk(o,x.id)).length+(o.calc.mayor&&o.calc.mayor.ok?1:0))+"/"+(PASOS.length+1);
+  if(id==="traslado")return PROPS.filter(x=>o.tras[x.id]&&o.tras[x.id].ok).length+"/"+PROPS.length;
+  if(id==="proveedor")return provCompleto(o)?"✔":"";
+  if(id==="plan")return o.plan.filter((a,i)=>accionOk(o,i)).length+"/3";
+  return "";
+}
+
+/* ================= Pintado ================= */
+function pintar(){
+  const o=cargar();
+  $("tabs").innerHTML=PESTANAS.map(p=>{const c=cuentaTab(p.id,o); return '<button role="tab" data-tab="'+p.id+'" aria-selected="'+(p.id===pestana)+'">'+p.t+(c?' <span class="c">('+c+')</span>':"")+'</button>';}).join("");
+  ({equipo:pEquipo,billete:pBillete,es:pES,impacto:pImpacto,traslado:pTras,proveedor:pProv,plan:pPlan,informe:pInforme})[pestana](o);
+  cabecera();
+}
+function resumenExp(o){
+  const x=expediente(o), d=datosPortatiles(x.letras);
+  return '<div class="datos"><div>Decisión sobre los portátiles <span class="cnt">('+x.origen1+')</span><b>'+fmt(d.kg)+' kg CO₂e de fabricación · '+d.res+' desechados</b><span class="cnt">'+esc(d.desc.join(" · "))+'</span></div>'+
+    '<div>Vuestra ficha de evento <span class="cnt">('+x.origen2+')</span><b>'+fmt(x.kb)+' KB · nota '+esc(x.nota)+'</b></div></div>';
+}
+function pEquipo(o){
+  let h='<div class="intro"><p><b>Situación.</b> Es la última entrega de vuestra consultora a FestWeb: analizar el <b>ciclo de vida</b> de la aplicación, localizar dónde está el mayor impacto, elegir un proveedor de alojamiento y proponer un <b>plan de mejora</b> medible.</p>'+
+    '<p>Recuperad vuestro trabajo de la A04.01 y la A04.02 con los <b>códigos de expediente</b>. Al final, <b>cada persona descargará su propio informe</b>.</p></div>';
+  h+='<label class="lbl" for="inGrupo">Nombre de la consultora (grupo)</label><input type="text" id="inGrupo" data-campo="grupo" value="'+esc(o.grupo)+'" placeholder="El mismo que en la A04.01">';
+  h+='<label class="lbl">Personas del grupo (nombre y apellidos)</label><div class="miembros">'+o.miembros.map((m,i)=>'<input type="text" data-miembro="'+i+'" value="'+esc(m)+'" placeholder="Persona '+(i+1)+'" autocomplete="off">').join("")+'</div>';
+  h+='<label class="lbl" for="inC1">Código de expediente de la A04.01</label><input type="text" class="codigo" id="inC1" value="'+esc(o.c1)+'" placeholder="A0401-ARP-7279-XXXX">';
+  h+='<label class="lbl" for="inC2">Código de expediente de la A04.02</label><input type="text" class="codigo" id="inC2" value="'+esc(o.c2)+'" placeholder="A0402-B0673-XXXX">';
+  h+='<div class="acc"><button class="btn pri" id="btnCodigos">Recuperar expediente</button></div><div id="fbCod"></div>';
+  h+=resumenExp(o);
+  const man=o.man;
+  h+='<details'+(man.letras||man.kb?" open":"")+'><summary>¿No tenéis algún código? Introducid los datos a mano</summary><div class="acc">'+
+    GRUPOS.map((g,i)=>'<label class="cnt">'+esc(g.t)+'<br><select data-man-g="'+i+'"><option value="">Elegid…</option>'+Object.entries(g.ops).map(([k,v])=>'<option value="'+k+'"'+((man.letras||"")[i]===k?" selected":"")+'>'+esc(v.t)+'</option>').join("")+'</select></label>').join("")+
+    '<label class="cnt">Peso de vuestra ficha (KB)<br><input type="text" class="num" data-man="kb" value="'+esc(man.kb)+'"></label>'+
+    '<label class="cnt">Nota<br><select data-man="nota"><option value="">—</option>'+["A","B","C","D","E","F","G"].map(n=>'<option'+(man.nota===n?" selected":"")+'>'+n+'</option>').join("")+'</select></label></div>'+
+    '<div class="cnt">Si no indicáis nada, se usan valores por defecto: comprar 30 portátiles nuevos y una ficha de '+POR_DEFECTO.kb+' KB. El informe indicará de dónde salen los datos.</div></details>';
+  h+='<div class="acc"><button class="btn pri" data-ir="billete">Continuar: billete de entrada →</button></div>';
+  $("contenido").innerHTML=h;
+}
+function recuperarCodigos(){
+  const o=cargar(), msgs=[];
+  const c1=$("inC1").value.trim(), c2=$("inC2").value.trim();
+  upd(o=>{o.c1=c1;o.c2=c2;
+    if(c1){const r=validar1(c1,o.grupo); if(r.ok)o.exp1={letras:r.letras}; else{o.exp1=null; msgs.push(r.msg);}} else o.exp1=null;
+    if(c2){const r=validar2(c2); if(r.ok)o.exp2={kb:r.kb,nota:r.nota}; else{o.exp2=null; msgs.push(r.msg);}} else o.exp2=null;
+  });
+  pintar();
+  $("fbCod").innerHTML=msgs.length?'<div class="fb ko">'+msgs.map(esc).join("<br>")+'</div>':((c1||c2)?'<div class="fb ok">Expediente recuperado.</div>':'');
+}
+function pBillete(o){
+  let h='<div class="intro"><p>Cinco preguntas sobre el vídeo de la unidad. <b>Solo hay un intento por pregunta</b>: comentadlo en el grupo antes de responder.</p></div>';
+  BILLETE.forEach((q,i)=>{
+    const r=o.billete[q.id], resp=r!=null;
+    h+='<div class="preg'+(resp?(r===q.c?" ok":" ko"):"")+'"><h3>'+(i+1)+'. '+esc(q.p)+'</h3><div class="ops">'+
+      q.o.map((t,k)=>'<button data-bil="'+q.id+'" data-op="'+k+'"'+(resp?" disabled":"")+' class="'+(resp&&r===k?"elegida "+(k===q.c?"bien":"mal"):"")+'">'+esc(t)+'</button>').join("")+'</div>'+
+      (resp?'<div class="fb '+(r===q.c?"ok":"ko")+'">'+(r===q.c?"Correcto. ":"No es correcto. ")+esc(q.e)+'</div>':"")+'</div>';
+  });
+  h+='<div class="acc"><button class="btn pri" data-ir="es">Ir a entradas y salidas →</button></div>';
+  $("contenido").innerHTML=h;
+}
+function pES(o){
+  let h='<div class="intro"><p>Para cada elemento del ciclo de vida de FestWeb, indicad en qué <b>etapa</b> aparece y si es una <b>entrada</b> (un recurso que se consume) o una <b>salida</b> (un resultado, deseado o no).</p></div><div class="grid2">';
+  ITEMS.forEach((x,i)=>{
+    const r=o.es[x.id]||{n:0,ok:false};
+    h+='<div class="it'+(r.ok?" ok":"")+'"><div class="txt">'+(i+1)+'. '+esc(x.t)+'</div>';
+    if(r.ok)h+='<div class="fb ok"><b>'+ETAPAS[r.e]+' · '+ES[x.s]+'.</b> '+esc(x.why)+'</div>';
+    else{
+      h+='<select data-ese="'+x.id+'"><option value="">Etapa…</option>'+Object.entries(ETAPAS).map(([k,v])=>'<option value="'+k+'"'+(r.e===k?" selected":"")+'>'+v+'</option>').join("")+'</select> '+
+        '<span class="seg">'+Object.entries(ES).map(([k,v])=>'<button data-ess="'+x.id+'" data-v="'+k+'" class="'+(r.s===k?"on":"")+'">'+v+'</button>').join("")+'</span>'+
+        '<div class="acc"><button class="btn pri mini" data-escomp="'+x.id+'">Comprobar</button></div>'+(r.fb?'<div class="fb ko">'+esc(r.fb)+'</div>':"");
+    }
+    h+='</div>';
+  });
+  h+='</div><div class="acc"><button class="btn pri" data-ir="impacto">Ir a ¿dónde está el impacto? →</button></div>';
+  $("contenido").innerHTML=h;
+}
+function comprobarES(id){
+  const x=ITEMS.find(y=>y.id===id), o=cargar(), r=o.es[id]||(o.es[id]={n:0,ok:false});
+  if(!r.e||!r.s){r.fb="Elegid la etapa y si es entrada o salida."; guardar(); pintar(); return;}
+  upd(o=>{const r=o.es[id]; r.n++; const eo=x.e.includes(r.e), so=r.s===x.s;
+    if(eo&&so){r.ok=true;r.fb="";}
+    else if(eo)r.fb="La etapa es correcta. ¿Se consume (entrada) o se obtiene como resultado (salida)?";
+    else if(so)r.fb="Sí es una "+ES[x.s].toLowerCase()+", pero revisad en qué etapa aparece.";
+    else r.fb="Revisad las dos cosas: la etapa y si se consume o se obtiene.";});
+  pintar();
+}
+function pImpacto(o){
+  const x=expediente(o);
+  let h='<div class="intro"><p>¿Dónde se concentra el impacto de FestWeb: en la <b>transferencia de datos</b> de su ficha de evento o en la <b>fabricación</b> de los portátiles del aula? Haced los cálculos con estos datos y escribid los resultados. Se aceptan pequeñas diferencias por redondeo.</p>'+
+    '<p><b>Datos orientativos y simplificados para el caso:</b> sirven para comparar órdenes de magnitud, no son valores exactos.</p></div>';
+  h+='<div class="datos"><div>Visitas a la ficha<b>'+fmt(VISITAS)+' al mes</b></div><div>Ficha original<b>'+fmt(PESO_ORIG)+' KB</b></div><div>Vuestra ficha<b>'+fmt(x.kb)+' KB</b></div>'+
+    '<div>Transferencia<b>0,05 kg CO₂e por GB</b></div><div>Fabricar un portátil<b>250 kg CO₂e</b><span class="cnt">vida útil: 6 años</span></div><div>Vuestra decisión de la A04.01<b>'+fmt(datosPortatiles(x.letras).kg)+' kg CO₂e</b><span class="cnt">de fabricación en total</span></div></div>';
+  h+='<p class="cnt">1 GB = 1.000.000 KB.</p><table class="calc"><tr><th>Cálculo</th><th>Resultado</th><th></th></tr>';
+  PASOS.forEach(p=>{
+    const r=o.calc[p.id]||{}, ok=pasoOk(o,p.id);
+    h+='<tr><td>'+esc(p.t)+'</td><td><input type="text" class="num" data-calc="'+p.id+'" value="'+esc(r.v||"")+'" inputmode="decimal"> '+esc(p.u)+'</td><td class="st" id="st-'+p.id+'">'+estadoPaso(o,p)+'</td></tr>';
+  });
+  h+='</table><div class="acc"><button class="btn pri" data-calccomp="1">Comprobar los cálculos</button></div>';
+  const m=o.calc.mayor||{n:0};
+  h+='<div class="preg'+(m.ok?" ok":"")+'" style="margin-top:12px"><h3>En la situación de partida (ficha original y compra de 30 portátiles nuevos), ¿qué tiene más impacto al año?</h3>';
+  if(m.ok)h+='<div class="fb ok"><b>La fabricación de los portátiles.</b> Unos '+fmt(soluciones(o).kgFLin)+' kg al año frente a unos '+fmt(soluciones(o).kgTOrig)+' kg de la transferencia. Los dispositivos suelen concentrar buena parte del impacto del sector digital: alargar su vida útil es una de las mejoras más eficaces.</div>';
+  else h+='<div class="ops">'+MAYOR.map(y=>'<button data-mayor="'+y.id+'">'+esc(y.t)+'</button>').join("")+'</div>'+(m.fb?'<div class="fb ko">'+esc(m.fb)+'</div>':"");
+  h+='</div><div class="acc"><button class="btn pri" data-ir="traslado">Ir a ¿traslada el impacto? →</button></div>';
+  $("contenido").innerHTML=h;
+}
+function estadoPaso(o,p){
+  const r=o.calc[p.id]||{}; if(!r.n)return "";
+  if(pasoOk(o,p.id))return '<span class="si">✔ Correcto</span>';
+  return '<span class="no">✖ Revisadlo.</span>'+(r.n>=2?' <span class="cnt">Pista: '+esc(p.pista)+'</span>':"");
+}
+function comprobarCalc(){
+  upd(o=>{PASOS.forEach(p=>{const r=o.calc[p.id]||(o.calc[p.id]={v:""}); if(String(r.v||"").trim()&&!(r.okN)){r.n=(r.n||0)+1; if(pasoOk(o,p.id))r.okN=r.n;}});});
+  pintar();
+}
+function responderMayor(v){
+  upd(o=>{const m=o.calc.mayor||(o.calc.mayor={n:0}); if(m.ok)return; m.n++;
+    if(v==="fabric"){m.ok=true;m.fb="";} else m.fb=v==="transfer"?"Comparad vuestros resultados: ¿cuántos kg al año suma la transferencia de la ficha original y cuántos la fabricación de los 30 portátiles?":"No son parecidas: una es varias veces mayor que la otra. Mirad los resultados de los cálculos.";});
+  pintar();
+}
+function pTras(o){
+  let h='<div class="intro"><p>FestWeb estudia estas propuestas de mejora. ¿Alguna <b>traslada el impacto</b> a otra etapa o a otro aspecto? Si es así, indicad adónde.</p></div>';
+  PROPS.forEach((x,i)=>{
+    const r=o.tras[x.id]||{n:0,ok:false};
+    h+='<div class="preg'+(r.ok?" ok":"")+'"><h3>'+(i+1)+'. '+esc(x.t)+'</h3>';
+    if(r.ok)h+='<div class="fb ok"><b>'+(x.tr?"Sí traslada el impacto: "+DESTINOS[x.d].toLowerCase():"No traslada el impacto")+'.</b> '+esc(x.why)+'</div>';
+    else{
+      h+='<span class="seg"><button data-trs="'+x.id+'" data-v="no" class="'+(r.tr==="no"?"on":"")+'">No traslada el impacto</button><button data-trs="'+x.id+'" data-v="si" class="'+(r.tr==="si"?"on":"")+'">Sí traslada el impacto</button></span> ';
+      if(r.tr==="si")h+='<select data-trd="'+x.id+'"><option value="">¿Adónde?</option>'+Object.entries(DESTINOS).map(([k,v])=>'<option value="'+k+'"'+(r.d===k?" selected":"")+'>'+v+'</option>').join("")+'</select>';
+      h+='<div class="acc"><button class="btn pri mini" data-trcomp="'+x.id+'">Comprobar</button></div>'+(r.fb?'<div class="fb ko">'+esc(r.fb)+'</div>':"");
+    }
+    h+='</div>';
+  });
+  h+='<div class="acc"><button class="btn pri" data-ir="proveedor">Ir a elegir proveedor →</button></div>';
+  $("contenido").innerHTML=h;
+}
+function comprobarTras(id){
+  const x=PROPS.find(y=>y.id===id), o=cargar(), r=o.tras[id]||(o.tras[id]={n:0,ok:false});
+  if(!r.tr||(r.tr==="si"&&!r.d)){r.fb=r.tr==="si"?"Indicad adónde se traslada el impacto.":"Elegid si traslada el impacto o no."; guardar(); pintar(); return;}
+  upd(o=>{const r=o.tras[id]; r.n++;
+    if(!x.tr&&r.tr==="no"){r.ok=true;r.fb="";}
+    else if(x.tr&&r.tr==="si"&&r.d===x.d){r.ok=true;r.fb="";}
+    else if(x.tr&&r.tr==="no")r.fb="Pensadlo otra vez: ¿la mejora empeora algo en otra etapa, como la seguridad, la energía o la función?";
+    else if(!x.tr)r.fb="Esta mejora no empeora ninguna otra etapa de forma relevante.";
+    else r.fb="Sí traslada el impacto, pero a otro sitio. ¿Qué es lo que empeora exactamente?";});
+  pintar();
+}
+function pProv(o){
+  const P=o.prov;
+  let h='<div class="intro"><p>FestWeb necesita un nuevo alojamiento. <b>Paso 1:</b> marcad qué criterios del apartado 7.4 cumple cada proveedor según su ficha y comprobad. <b>Paso 2:</b> elegid el proveedor y justificad la elección.</p></div><div class="prov">';
+  PROVS.forEach(p=>{
+    h+='<div class="ficha'+(P.eleg===p.id?" elegido":"")+'"><h3>'+esc(p.n)+'</h3><div class="precio">'+esc(p.precio)+'</div><ul>'+p.lineas.map(l=>'<li>'+esc(l)+'</li>').join("")+'</ul><div class="marcas">'+
+      CRIT_PROV.map(c=>{const k=p.id+":"+c.id, marcado=!!P.marcas[k], res=P.res&&P.res[k]!=null?(P.res[k]?" bien":" mal"):"";
+        return '<label class="'+(P.ok?(p.cumple.includes(c.id)?"bien":""):res.trim())+'"><input type="checkbox" data-pm="'+k+'"'+(marcado?" checked":"")+(P.ok?" disabled":"")+'> '+esc(c.t)+'</label>';}).join("")+'</div></div>';
+  });
+  h+='</div>';
+  if(P.ok)h+='<div class="fb ok">Criterios bien marcados. Fijaos en MegaCloud: «neutros en carbono» por compensación no es lo mismo que usar energía renovable.</div>';
+  else{
+    h+='<div class="acc"><button class="btn pri" data-provcomp="1">Comprobar los criterios</button>'+(P.n?'<span class="cnt">'+P.n+' intento'+(P.n>1?"s":"")+'</span>':"")+'</div>';
+    if(P.res){const mal=Object.values(P.res).filter(v=>!v).length; h+='<div class="fb ko">Hay '+mal+' criterio'+(mal===1?"":"s")+' mal marcado'+(mal===1?"":"s")+' (en rojo). Releed las fichas con atención: ¿lo que dice el proveedor demuestra de verdad el criterio?</div>';}
+  }
+  h+='<h3 style="font-size:14.5px;margin:14px 0 6px">¿Qué proveedor elegís?</h3><span class="seg">'+PROVS.map(p=>'<button data-eleg="'+p.id+'" class="'+(P.eleg===p.id?"on":"")+'"'+(P.ok?"":" disabled")+'>'+esc(p.n)+'</button>').join("")+'</span>';
+  if(!P.ok)h+='<div class="cnt">Primero comprobad los criterios.</div>';
+  if(P.eleg&&P.eleg!=="eco")h+='<div class="fb ko">Comparad las fichas: el precio no lo es todo. ¿Qué proveedor cumple más criterios? Recordad que elegir solo por precio puede generar problemas de dependencia y migración.</div>';
+  if(P.eleg==="eco")h+='<div class="fb ok">EcoHost cumple todos los criterios. Cuesta 5 € más al mes que NubeBarata, pero evita la dependencia, protege los datos y usa energía renovable acreditada.</div>';
+  h+='<label class="lbl" for="inJustProv">Justificad la elección ante la dirección de FestWeb (¿compensa pagar más?)</label><textarea id="inJustProv" data-provjust="1">'+esc(P.just)+'</textarea><div class="cnt">'+P.just.trim().length+' caracteres (mínimo 40)</div>';
+  h+='<div class="acc"><button class="btn pri" data-ir="plan">Ir al plan de mejora →</button></div>';
+  $("contenido").innerHTML=h;
+}
+function comprobarProv(){
+  upd(o=>{const P=o.prov; P.n++; P.res={};
+    PROVS.forEach(p=>CRIT_PROV.forEach(c=>{const k=p.id+":"+c.id; P.res[k]=(!!P.marcas[k])===p.cumple.includes(c.id);}));
+    if(Object.values(P.res).every(Boolean)){P.ok=true;P.res=null;}});
+  pintar();
+}
+function pPlan(o){
+  const x=expediente(o), d=datosPortatiles(x.letras), s=soluciones(o);
+  let h='<div class="intro"><p>Proponed a FestWeb <b>tres acciones de mejora</b>, cada una en una <b>etapa distinta</b> del ciclo de vida. Cada acción necesita un criterio, un indicador, un <b>valor de partida</b>, un <b>objetivo medible</b> y un <b>plazo</b>. Al menos una acción debe tratar sobre los <b>equipos</b>.</p>'+
+    '<p><b>Valores de partida de vuestro expediente:</b> ficha de '+fmt(x.kb)+' KB · '+fmt(s.gbVues,1)+' GB transferidos al año · '+d.res+' portátiles desechados · '+fmt(s.kgFVues,1)+' kg CO₂e de fabricación al año.</p></div>';
+  o.plan.forEach((a,i)=>{
+    const l=revisarAccion(a,o.plan,i), ok=l.every(y=>y.ok);
+    h+='<div class="accion'+(ok?" ok":"")+'"><h3 style="margin:0 0 6px;font-size:14.5px">Acción '+(i+1)+(ok?" ✔":"")+'</h3><div class="fila">'+
+      '<div><label class="lbl">Etapa</label><select data-pl="'+i+'" data-f="etapa"><option value="">Elegid…</option>'+ETAPAS_PLAN.map(e=>'<option'+(a.etapa===e?" selected":"")+'>'+e+'</option>').join("")+'</select></div>'+
+      '<div><label class="lbl">Criterio (7.3)</label><select data-pl="'+i+'" data-f="crit"><option value="">Elegid…</option>'+CRITERIOS.map(e=>'<option'+(a.crit===e?" selected":"")+'>'+e+'</option>').join("")+'</select></div>'+
+      '<div><label class="lbl">Indicador (7.5)</label><select data-pl="'+i+'" data-f="ind"><option value="">Elegid…</option>'+INDICADORES.map(e=>'<option'+(a.ind===e?" selected":"")+'>'+esc(e)+'</option>').join("")+'</select></div></div>'+
+      '<label class="lbl">Acción</label><input type="text" data-pl="'+i+'" data-f="acc" value="'+esc(a.acc)+'" placeholder="¿Qué se va a hacer, en concreto?" style="max-width:100%">'+
+      '<div class="fila"><div><label class="lbl">Valor de partida</label><input type="text" data-pl="'+i+'" data-f="part" value="'+esc(a.part)+'" placeholder="Por ejemplo: '+fmt(x.kb)+' KB"></div>'+
+      '<div><label class="lbl">Objetivo</label><input type="text" data-pl="'+i+'" data-f="obj" value="'+esc(a.obj)+'" placeholder="Por ejemplo: menos de 400 KB"></div>'+
+      '<div><label class="lbl">Plazo</label><input type="text" data-pl="'+i+'" data-f="plazo" value="'+esc(a.plazo)+'" placeholder="Por ejemplo: junio de 2027"></div></div>'+
+      '<table class="chk" id="chkpl'+i+'">'+l.map(y=>'<tr><td class="'+(y.ok?"si":"no")+'">'+(y.ok?"✔":"✖")+'</td><td>'+esc(y.txt)+'</td></tr>').join("")+'</table></div>';
+  });
+  h+='<div id="fbPlan">'+fbPlan(o)+'</div>';
+  h+='<div class="acc"><button class="btn pri" data-ir="informe">Ir al informe →</button></div>';
+  $("contenido").innerHTML=h;
+}
+function fbPlan(o){
+  if(planCompleto(o))return '<div class="fb ok">Plan completo: tres acciones medibles en etapas distintas, con al menos una sobre los equipos.</div>';
+  if(o.plan.every((a,i)=>accionOk(o,i))&&!hayEquipos(o))return '<div class="fb ko">Falta una acción sobre los equipos: los cálculos muestran que su fabricación concentra gran parte del impacto. Usad el indicador de portátiles desechados o el de emisiones de fabricación.</div>';
+  return "";
+}
+
+/* ================= Informe ================= */
+function norm(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]/g,"");}
+function nombrePDF(a){const p=String(a||"").trim().split(/\s+/).filter(Boolean); return p.length<2?null:"A04.03_"+norm(p[0])+"_"+norm(p.slice(1).join(""))+".pdf";}
+function pInforme(o){
+  const M=miembros(o), pr=progreso(o);
+  let h='<div class="intro"><p>El informe recoge el <b>trabajo del grupo</b> y una <b>respuesta individual</b>. Cada persona del grupo debe seleccionar su nombre, responder su pregunta y descargar su PDF. Se puede descargar aunque queden tareas pendientes: aparecerán como tales.</p></div>';
+  h+='<table class="res"><tr><th>Parte</th><th>Estado</th></tr>'+
+    '<tr><td>Expediente</td><td>A04.01: '+expediente(o).origen1+' · A04.02: '+expediente(o).origen2+'</td></tr>'+
+    '<tr><td>Billete de entrada</td><td>'+BILLETE.filter(q=>o.billete[q.id]===q.c).length+' aciertos de '+BILLETE.length+'</td></tr>'+
+    '<tr><td>Entradas y salidas</td><td>'+ITEMS.filter(x=>o.es[x.id]&&o.es[x.id].ok).length+' de '+ITEMS.length+'</td></tr>'+
+    '<tr><td>¿Dónde está el impacto?</td><td>'+PASOS.filter(x=>pasoOk(o,x.id)).length+' de '+PASOS.length+' cálculos · conclusión '+(o.calc.mayor&&o.calc.mayor.ok?"correcta":"pendiente")+'</td></tr>'+
+    '<tr><td>¿Traslada el impacto?</td><td>'+PROPS.filter(x=>o.tras[x.id]&&o.tras[x.id].ok).length+' de '+PROPS.length+'</td></tr>'+
+    '<tr><td>Proveedor</td><td>'+(provCompleto(o)?"EcoHost, justificado":"pendiente")+'</td></tr>'+
+    '<tr><td>Plan de mejora</td><td>'+(planCompleto(o)?"completo":o.plan.filter((a,i)=>accionOk(o,i)).length+" de 3 acciones")+'</td></tr>'+
+    '<tr><th>Total</th><th>'+pr.h+' de '+pr.tot+' tareas · '+puntos(o)+' puntos</th></tr></table>';
+  if(!M.length){h+='<div class="fb ko">Escribid primero los nombres del grupo en la pestaña <b>0. Equipo y expediente</b>.</div>'; $("contenido").innerHTML=h; return;}
+  const per=M.includes(o.persona)?o.persona:"", txt=per?(o.indiv[per]||""):"", f=per?nombrePDF(per):null;
+  h+='<label class="lbl" for="selPersona">¿Quién descarga ahora su informe?</label><select id="selPersona"><option value="">Selecciona tu nombre</option>'+M.map(x=>'<option'+(x===per?" selected":"")+'>'+esc(x)+'</option>').join("")+'</select>';
+  if(per){
+    h+='<label class="lbl" for="inIndiv">Pregunta individual</label><p style="margin:0 0 6px;font-size:14px">¿Qué acción del plan crees que tendría más impacto? Apóyate en los cálculos del reto 3.</p>'+
+      '<textarea id="inIndiv">'+esc(txt)+'</textarea><div class="cnt" id="cntIndiv">'+txt.trim().length+' caracteres (mínimo 80)</div>';
+    h+='<div class="nombre-pdf">'+esc(f||"A04.03_Nombre_Apellido.pdf")+'</div>';
+    if(!f)h+='<div class="fb ko">Para generar el nombre del archivo, el nombre debe incluir al menos un apellido (revisa la pestaña 0).</div>';
+    h+='<div class="acc"><button class="btn pri" id="btnPdf"'+(f&&txt.trim().length>=80?"":" disabled")+'>Descargar mi informe (PDF)</button></div><div id="fbInf"></div>';
+  }
+  h+='<div class="acc" style="margin-top:22px"><button class="btn" id="btnReiniciar">Borrar todo el trabajo de este equipo</button></div>';
+  $("contenido").innerHTML=h;
+}
+function cp1252(s){
+  const map={"—":"\x97","–":"\x96","“":"\x93","”":"\x94","‘":"\x91","’":"\x92","•":"\x95","…":"\x85","€":"\x80","→":"->","✔":"[x]","✖":"[ ]","«":"\xab","»":"\xbb","−":"-","₂":"2","×":"\xd7"};
+  s=String(s).normalize("NFC"); let out="";
+  for(const ch of s){
+    const c=ch.codePointAt(0);
+    if(Object.prototype.hasOwnProperty.call(map,ch))out+=map[ch];
+    else if(c<32)out+=" ";
+    else if(c<127||(c>=160&&c<256))out+=ch;
+    else out+="?";
+  }
+  return out;
+}
+function pdfEsc(s){return s.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");}
+function envolver(texto,size,sangria){
+  const max=Math.floor(495/(0.53*size))-(sangria||0), pal=cp1252(texto).split(" "), l=[]; let act="";
+  pal.forEach(w=>{
+    while(w.length>max){if(act){l.push(act);act="";} l.push(w.slice(0,max)); w=w.slice(max);}
+    if((act+" "+w).trim().length>max){l.push(act);act=w;} else act=(act?act+" ":"")+w;
+  });
+  l.push(act); return l;
+}
+function construyePDF(lineas){
+  const pags=[[]]; let y=792; const M=50;
+  lineas.forEach(L=>{
+    const size=L.s||10, lh=size*1.45, sang=L.i||0, fuente=L.b?"F2":"F1";
+    const partes=L.t===""?[""]:envolver(L.t,size,sang);
+    partes.forEach(txt=>{
+      if(y-lh<M){pags.push([]); y=792;}
+      y-=lh;
+      pags[pags.length-1].push("BT /"+fuente+" "+size+" Tf "+(M+sang*size*0.53).toFixed(1)+" "+y.toFixed(1)+" Td ("+pdfEsc(txt)+") Tj ET");
+    });
+  });
+  const n=pags.length, total=4+n*2;
+  const lista=[null,"<< /Type /Catalog /Pages 2 0 R >>",null,
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"];
+  const kids=[];
+  pags.forEach((p,i)=>{
+    const idc=5+i*2, idp=6+i*2, cont=p.join("\n");
+    lista[idc]="<< /Length "+cont.length+" >>\nstream\n"+cont+"\nendstream";
+    lista[idp]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents "+idc+" 0 R >>";
+    kids.push(idp+" 0 R");
+  });
+  lista[2]="<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+n+" >>";
+  let pdf="%PDF-1.4\n"; const offs=[];
+  for(let k=1;k<=total;k++){offs[k]=pdf.length; pdf+=k+" 0 obj\n"+lista[k]+"\nendobj\n";}
+  const xref=pdf.length;
+  pdf+="xref\n0 "+(total+1)+"\n0000000000 65535 f \n";
+  for(let q=1;q<=total;q++)pdf+=("0000000000"+offs[q]).slice(-10)+" 00000 n \n";
+  pdf+="trailer\n<< /Size "+(total+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+  const bytes=new Uint8Array(pdf.length);
+  for(let b=0;b<pdf.length;b++)bytes[b]=pdf.charCodeAt(b)&255;
+  return bytes;
+}
+function informe(o,per){
+  const L=[], canon=[];
+  const t=(x,s,b,i)=>{L.push({t:x,s:s,b:b,i:i}); canon.push(x);};
+  const intentos=n=>n+" intento"+(n===1?"":"s");
+  const x=expediente(o), d=datosPortatiles(x.letras), sol=soluciones(o);
+  t("A04.03 · Ciclo de vida y plan de mejora",14,true);
+  t("Sostenibilidad Aplicada al Sistema Productivo · UP04",10); t("");
+  t("Informe de: "+per,11,true);
+  t("Consultora (grupo): "+(o.grupo.trim()||"(sin nombre)"),10);
+  t("Integrantes: "+miembros(o).join(", "),10);
+  t("Fecha del informe: "+ahora(),10);
+  const pr=progreso(o);
+  t("Tareas completadas: "+pr.h+" de "+pr.tot+"   ·   Puntos del equipo: "+puntos(o),10); t("");
+  t("0. Expediente",11,true);
+  t("A04.01 ("+x.origen1+(o.exp1?": "+o.c1.trim().toUpperCase():"")+"): "+d.desc.join("; ")+" · "+fmt(d.kg)+" kg CO2e de fabricación · "+d.res+" portátiles desechados.",10,false,1);
+  t("A04.02 ("+x.origen2+(o.exp2?": "+o.c2.trim().toUpperCase():"")+"): ficha de "+fmt(x.kb)+" KB, nota "+x.nota+".",10,false,1);
+  t("");
+  t("1. Billete de entrada ("+BILLETE.filter(q=>o.billete[q.id]===q.c).length+"/"+BILLETE.length+" aciertos)",11,true);
+  BILLETE.forEach((q,i)=>{const r=o.billete[q.id]; t((i+1)+". "+q.p,10,false,1); t(r==null?"(sin responder)":(r===q.c?"[x] ":"[ ] ")+q.o[r],9,false,4);});
+  t("");
+  t("2. Entradas y salidas ("+ITEMS.filter(y=>o.es[y.id]&&o.es[y.id].ok).length+"/"+ITEMS.length+")",11,true);
+  ITEMS.forEach(y=>{const r=o.es[y.id]||{n:0}; t(y.t,10,false,1); t(r.ok?"[x] "+ETAPAS[r.e]+" · "+ES[y.s]+" — "+intentos(r.n):"[ ] Pendiente"+(r.n?" — "+intentos(r.n):""),9,false,4);});
+  t("");
+  t("3. ¿Dónde está el impacto?",11,true);
+  PASOS.forEach(p=>{const r=o.calc[p.id]||{}; t(p.t+": "+(String(r.v||"").trim()||"(sin respuesta)")+" "+p.u+(pasoOk(o,p.id)?"  [x] correcto":(r.n?"  [ ] incorrecto (esperado: unos "+fmt(sol[p.id],1)+")":"")),9,false,1);});
+  t("Mayor impacto en la situación de partida: "+(o.calc.mayor&&o.calc.mayor.ok?"la fabricación de los portátiles ("+intentos(o.calc.mayor.n)+")":"pendiente"),10,false,1);
+  t("");
+  t("4. ¿Traslada el impacto? ("+PROPS.filter(y=>o.tras[y.id]&&o.tras[y.id].ok).length+"/"+PROPS.length+")",11,true);
+  PROPS.forEach(y=>{const r=o.tras[y.id]||{n:0}; t(y.t,10,false,1); t(r.ok?"[x] "+(y.tr?"Sí: "+DESTINOS[y.d]:"No")+" — "+intentos(r.n):"[ ] Pendiente",9,false,4);});
+  t("");
+  t("5. Proveedor de alojamiento",11,true);
+  t("Criterios: "+(o.prov.ok?"bien marcados ("+intentos(o.prov.n)+")":"pendientes")+" · Proveedor elegido: "+(PROVS.find(p=>p.id===o.prov.eleg)||{n:"(ninguno)"}).n,10,false,1);
+  t("Justificación: "+(o.prov.just.trim()||"(sin respuesta)"),10,false,1);
+  t("");
+  t("6. Plan de mejora"+(planCompleto(o)?"":" (incompleto)"),11,true);
+  o.plan.forEach((a,i)=>{
+    t("Acción "+(i+1)+(accionOk(o,i)?"":" (incompleta)")+": "+((a.acc||"").trim()||"(sin describir)"),10,true,1);
+    t("Etapa: "+(a.etapa||"-")+" · Criterio: "+(a.crit||"-")+" · Indicador: "+(a.ind||"-"),9,false,4);
+    t("Valor de partida: "+((a.part||"").trim()||"-")+" · Objetivo: "+((a.obj||"").trim()||"-")+" · Plazo: "+((a.plazo||"").trim()||"-"),9,false,4);
+  });
+  t("");
+  t("7. Respuesta individual de "+per,11,true);
+  t("¿Qué acción del plan tendría más impacto? (apoyándose en los cálculos del reto 3)",10,false,1);
+  t((o.indiv[per]||"").trim(),10,false,1);
+  t("");
+  t("Código de comprobación: "+hash(canon.join("|")),9,true);
+  return L;
+}
+function descargar(){
+  const o=cargar(), per=o.persona, f=nombrePDF(per); if(!f)return;
+  const blob=new Blob([construyePDF(informe(o,per))],{type:"application/pdf"}), url=URL.createObjectURL(blob);
+  const a=document.createElement("a"); a.href=url; a.download=f; document.body.appendChild(a); a.click();
+  setTimeout(()=>{document.body.removeChild(a); URL.revokeObjectURL(url);},500);
+  $("fbInf").innerHTML='<div class="fb ok">Informe descargado como <code>'+esc(f)+'</code>. Súbelo a Aules. Si hay más personas en el grupo, que seleccionen ahora su nombre.</div>';
+}
+
+/* ================= Eventos ================= */
+document.addEventListener("click",ev=>{
+  const el=ev.target.closest("button"); if(!el)return;
+  const d=el.dataset;
+  if(d.tab){pestana=d.tab; pintar(); window.scrollTo(0,0); return;}
+  if(d.ir){pestana=d.ir; pintar(); window.scrollTo(0,0); return;}
+  if(el.id==="btnCodigos"){recuperarCodigos(); return;}
+  if(d.bil){if(cargar().billete[d.bil]==null){upd(o=>{o.billete[d.bil]=Number(d.op);}); pintar();} return;}
+  if(d.ess){upd(o=>{const r=o.es[d.ess]||(o.es[d.ess]={n:0,ok:false}); r.s=d.v; r.fb="";}); pintar(); return;}
+  if(d.escomp){comprobarES(d.escomp); return;}
+  if(d.calccomp){comprobarCalc(); return;}
+  if(d.mayor){responderMayor(d.mayor); return;}
+  if(d.trs){upd(o=>{const r=o.tras[d.trs]||(o.tras[d.trs]={n:0,ok:false}); r.tr=d.v; r.fb=""; if(d.v==="no")r.d="";}); pintar(); return;}
+  if(d.trcomp){comprobarTras(d.trcomp); return;}
+  if(d.provcomp){comprobarProv(); return;}
+  if(d.eleg){upd(o=>{o.prov.eleg=d.eleg;}); pintar(); return;}
+  if(el.id==="btnPdf"){descargar(); return;}
+  if(el.id==="btnReiniciar"){
+    if(d.seguro){memoria=vacio(); guardar(); pestana="equipo"; pintar();}
+    else{d.seguro="1"; el.textContent="Pulsa otra vez para confirmar: se borrará todo";}
+  }
+});
+document.addEventListener("input",ev=>{
+  const el=ev.target, d=el.dataset;
+  if(d.campo){upd(o=>{o[d.campo]=el.value;}); return;}
+  if(d.miembro!==undefined){upd(o=>{o.miembros[Number(d.miembro)]=el.value;}); return;}
+  if(d.calc){upd(o=>{const r=o.calc[d.calc]||(o.calc[d.calc]={}); r.v=el.value; r.okN=0;}); return;}
+  if(d.man==="kb"){upd(o=>{o.man.kb=el.value;}); return;}
+  if(d.provjust){upd(o=>{o.prov.just=el.value;}); const c=el.nextElementSibling; if(c)c.textContent=el.value.trim().length+" caracteres (mínimo 40)"; return;}
+  if(d.pl!==undefined){const i=Number(d.pl); upd(o=>{o.plan[i][d.f]=el.value;});
+    const o=cargar(), tb=$("chkpl"+i); if(tb)tb.innerHTML=revisarAccion(o.plan[i],o.plan,i).map(y=>'<tr><td class="'+(y.ok?"si":"no")+'">'+(y.ok?"✔":"✖")+'</td><td>'+esc(y.txt)+'</td></tr>').join("");
+    $("fbPlan").innerHTML=fbPlan(o); return;}
+  if(el.id==="inIndiv"){const o=cargar(); upd(x=>{x.indiv[o.persona]=el.value;}); $("cntIndiv").textContent=el.value.trim().length+" caracteres (mínimo 80)";
+    const b=$("btnPdf"); if(b)b.disabled=!(nombrePDF(o.persona)&&el.value.trim().length>=80); return;}
+});
+document.addEventListener("change",ev=>{
+  const el=ev.target, d=el.dataset;
+  if(d.ese){upd(o=>{const r=o.es[d.ese]||(o.es[d.ese]={n:0,ok:false}); r.e=el.value; r.fb="";}); return;}
+  if(d.trd){upd(o=>{const r=o.tras[d.trd]||(o.tras[d.trd]={n:0,ok:false}); r.d=el.value; r.fb="";}); return;}
+  if(d.pm){upd(o=>{o.prov.marcas[d.pm]=el.checked; o.prov.res=null;}); pintar(); return;}
+  if(d.manG!==undefined){upd(o=>{const l=(o.man.letras||"   ").padEnd(3," ").split(""); l[Number(d.manG)]=el.value||" "; o.man.letras=l.join("").trim().length===3?l.join(""):l.join("");}); pintar(); return;}
+  if(d.man==="nota"){upd(o=>{o.man.nota=el.value;}); pintar(); return;}
+  if(d.man==="kb"){pintar(); return;}
+  if(d.pl!==undefined){const i=Number(d.pl); upd(o=>{o.plan[i][d.f]=el.value;}); pintar(); return;}
+  if(d.calc){pintar(); return;}
+  if(el.id==="selPersona"){upd(o=>{o.persona=el.value;}); pintar(); return;}
+});
+
+window.__lab={cargar,soluciones,expediente,ITEMS,PROPS,PROVS,PASOS,puntos,progreso,accionOk,validar1};
+cargar(); pintar();
+</script>
+</body>
+</html>

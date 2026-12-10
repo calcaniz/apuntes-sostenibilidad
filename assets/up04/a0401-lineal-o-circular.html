@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Lineal o circular? · A04.01</title>
+<style>
+:root{
+  --principal:#ff9944; --secundario:#81501c; --claro:#fdf4e9; --borde:#d9c9b6;
+  --ok:#2e7d32; --okbg:#e8f5e9; --ko:#b3261e; --kobg:#fdecea; --texto:#2b2118; --gris:#6b6258;
+  --sel:#1565c0; --lin:#b3261e; --cir:#2e7d32;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--texto);background:#fff;font-size:15px;line-height:1.45}
+header{background:var(--secundario);color:#fff;padding:8px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header h1{font-size:16px;margin:0;font-weight:600}
+header .prog{font-size:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.puntos{background:var(--principal);color:#2b1a05;font-weight:700;border-radius:99px;padding:2px 10px}
+.barra{width:140px;height:8px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--principal);width:0;transition:width .3s}
+.aviso{background:#fff3cd;border-bottom:1px solid #e0b100;color:#5a4300;padding:5px 14px;font-size:13px}
+main{padding:12px;max-width:1280px;margin:0 auto}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
+.tabs button{font:inherit;font-size:13.5px;border:1px solid var(--borde);background:#f6eee2;color:var(--secundario);padding:6px 10px;border-radius:6px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--secundario);color:#fff;border-color:var(--secundario);font-weight:600}
+.tabs button .c{font-size:12px;opacity:.85}
+.intro{background:var(--claro);border-left:4px solid var(--principal);padding:8px 12px;border-radius:4px;margin:0 0 12px;font-size:14px}
+.intro p{margin:0 0 6px}.intro p:last-child{margin:0}
+.btn{font:inherit;border:1px solid #b9ad9f;background:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;color:var(--texto)}
+.btn:hover{background:#f8f1e8}
+.btn.pri{background:var(--principal);border-color:var(--secundario);font-weight:700;color:#2b1a05}
+.btn.mini{font-size:12.5px;padding:2px 8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.acc{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.fb{margin-top:8px;font-size:13.5px;border-radius:6px;padding:7px 10px}
+.fb.ok{background:var(--okbg);color:#1b5e20;border:1px solid var(--ok)}
+.fb.ko{background:var(--kobg);color:#7a1a14;border:1px solid var(--ko)}
+.fb.neutro{background:#f4f4f4;border:1px solid #ccc}
+.pista{margin-top:8px;font-size:13.5px;background:#fff8e1;border:1px solid #e0b100;border-radius:6px;padding:7px 10px}
+label.lbl{display:block;font-weight:600;margin:10px 0 4px}
+input[type=text],textarea,select{font:inherit;padding:6px 8px;border:1px solid #b9ad9f;border-radius:6px;width:100%;max-width:520px;background:#fff;color:var(--texto)}
+select{width:auto;max-width:100%}
+textarea{max-width:100%;min-height:80px;resize:vertical}
+.cnt{font-size:12px;color:var(--gris)}
+.preg{border:1px solid var(--borde);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.preg.ok{border-color:var(--ok);background:#fafdf9}.preg.ko{border-color:var(--ko);background:#fffafa}
+.preg h3{margin:0 0 8px;font-size:14.5px}
+.ops{display:flex;flex-direction:column;gap:5px}
+.ops button{font:inherit;text-align:left;border:1px solid var(--borde);background:#fff;border-radius:6px;padding:6px 10px;cursor:pointer}
+.ops button:hover:not(:disabled){background:#f8f1e8}
+.ops button:disabled{cursor:default;color:var(--texto)}
+.ops button.elegida.bien{background:var(--okbg);border-color:var(--ok);font-weight:600}
+.ops button.elegida.mal{background:var(--kobg);border-color:var(--ko);font-weight:600}
+/* Situaciones */
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:10px}
+.sit{border:1px solid var(--borde);border-radius:8px;padding:10px 12px;background:#fff}
+.sit.ok{border-color:var(--ok);background:#fafdf9}
+.sit .cab{display:flex;justify-content:space-between;font-size:12.5px;color:var(--gris);margin-bottom:4px}
+.sit .txt{font-size:14.5px;margin-bottom:8px}
+.seg{display:inline-flex;border:1px solid #b9ad9f;border-radius:6px;overflow:hidden;margin-right:8px;vertical-align:middle}
+.seg button{font:inherit;font-size:13.5px;border:0;background:#fff;padding:4px 10px;cursor:pointer}
+.seg button+button{border-left:1px solid #b9ad9f}
+.seg button.on.lin{background:var(--kobg);color:var(--lin);font-weight:700}
+.seg button.on.cir{background:var(--okbg);color:var(--cir);font-weight:700}
+.seg button.on.neu{background:#e3eefb;color:#0d47a1;font-weight:700}
+.etq{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;margin-right:4px;color:#fff}
+.etq.lin{background:var(--lin)}.etq.cir{background:var(--cir)}
+/* Ordenar */
+.orden{list-style:none;margin:0;padding:0;max-width:820px}
+.orden li{display:flex;gap:8px;align-items:center;border:1px solid var(--borde);border-radius:8px;padding:7px 10px;margin-bottom:6px;background:#fff}
+.orden li.bien{border-color:var(--ok);background:#fafdf9}
+.orden li.mal{border-color:var(--ko);background:#fffafa}
+.orden .n{font-weight:800;color:var(--secundario);min-width:22px}
+.orden .t{flex:1}
+.orden .flechas{display:flex;flex-direction:column;gap:2px}
+.orden .flechas button{font:inherit;font-size:11px;line-height:1;padding:2px 6px;border:1px solid #b9ad9f;background:#fff;border-radius:4px;cursor:pointer}
+.orden .flechas button:disabled{opacity:.3;cursor:default}
+.escalera{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 10px;font-size:12.5px}
+.escalera span{background:#f6eee2;border:1px solid var(--borde);border-radius:4px;padding:2px 7px}
+/* Calculadora */
+.calc{display:grid;grid-template-columns:minmax(320px,1fr) minmax(280px,380px);gap:14px;align-items:start}
+@media (max-width:900px){.calc{grid-template-columns:1fr}}
+.grupo{border:1px solid var(--borde);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.grupo h3{margin:0 0 4px;font-size:14.5px}
+.grupo .opcs{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.grupo label{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--borde);border-radius:6px;padding:6px 9px;cursor:pointer;font-size:13.5px;background:#fff}
+.grupo label:has(input:checked){background:#f6eee2;border-color:var(--secundario);font-weight:600}
+.grupo label small{display:block;font-weight:400;color:var(--gris)}
+.panel{position:sticky;top:8px;border:2px solid var(--principal);border-radius:10px;padding:10px 12px;background:#fffdf8}
+@media (max-width:900px){.panel{position:static}}
+.panel h3{margin:0 0 8px;font-size:14.5px;color:var(--secundario)}
+.kpi{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:4px 0;font-size:14px}
+.kpi b{font-size:16px}
+.mejor{color:var(--ok);font-weight:700}.peor{color:var(--ko);font-weight:700}
+.datos{font-size:12.5px;color:var(--gris);margin-top:8px}
+.codigo-exp{font-family:Consolas,Menlo,monospace;font-size:18px;font-weight:700;letter-spacing:1px;background:#1f1b16;color:#ffd4a8;border-radius:6px;padding:8px 12px;display:inline-block;margin:6px 0}
+table.res{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0}
+table.res th,table.res td{border-bottom:1px solid #eee;padding:4px 6px;text-align:left}
+table.res th{color:var(--secundario)}
+.nombre-pdf{font-family:Consolas,Menlo,monospace;background:#f4f4f4;border:1px solid #ccc;border-radius:6px;padding:6px 10px;margin:6px 0;word-break:break-all;font-size:13.5px}
+.miembros{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;max-width:760px}
+</style>
+</head>
+<body>
+<header>
+  <h1>♻️ A04.01 · ¿Lineal o circular?</h1>
+  <div class="prog"><span class="puntos" id="puntos">0 puntos</span><span id="progTxt"></span><div class="barra"><i id="progBar"></i></div></div>
+</header>
+<div class="aviso" id="avisoSto" hidden>El navegador no permite guardar el progreso. No cierres esta página hasta descargar los informes.</div>
+<main>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="contenido"></div>
+</main>
+
+<script>
+"use strict";
+/* ================= Datos ================= */
+const ESTR=[
+  {id:"rechazar",t:"Rechazar"},{id:"reducir",t:"Reducir"},{id:"reutilizar",t:"Reutilizar"},{id:"reparar",t:"Reparar"},
+  {id:"actualizar",t:"Actualizar"},{id:"reacondicionar",t:"Reacondicionar"},{id:"recuperar",t:"Recuperar"},{id:"reciclar",t:"Reciclar"}
+];
+const NESTR=Object.fromEntries(ESTR.map(e=>[e.id,e.t]));
+
+const BILLETE=[
+  {id:"b1",p:"¿Qué diferencia hay entre corregir un impacto y prevenirlo?",o:["Son lo mismo con distinto nombre.","Corregir actúa cuando el problema ya existe; prevenir lo evita desde el diseño.","Prevenir solo se puede aplicar a productos físicos.","Corregir siempre resulta más barato que prevenir."],c:1,
+   e:"La idea de la unidad es que la mejor forma de reducir un impacto es evitar que se produzca desde el diseño."},
+  {id:"b2",p:"¿Cuál es la última etapa del modelo lineal?",o:["Reciclar los materiales.","Reparar el producto.","Desechar el producto como residuo.","Distribuirlo y venderlo."],c:2,
+   e:"El modelo lineal sigue el recorrido extraer → producir → distribuir → consumir → desechar."},
+  {id:"b3",p:"Una empresa aloja sus servicios con energía renovable, pero cambia todos los portátiles cada dos años. ¿Qué está aplicando?",o:["Economía verde, pero no circular.","Economía circular.","Las dos.","Ninguna."],c:0,
+   e:"La energía renovable es una medida de economía verde, pero renovar equipos que funcionan mantiene el modelo lineal."},
+  {id:"b4",p:"¿Qué estrategia conserva más valor?",o:["Reciclar.","Reparar.","Rechazar lo que no es necesario.","Recuperar componentes."],c:2,
+   e:"Evitar un producto o una función innecesaria ahorra todos los recursos que se habrían gastado en fabricarlo. Reciclar es la última opción."},
+  {id:"b5",p:"Un móvil funciona bien, pero ya no recibe actualizaciones de seguridad. ¿Qué tipo de obsolescencia es?",o:["Programada.","De software.","Percibida.","Tecnológica o funcional."],c:1,
+   e:"Cuando dejan de publicarse actualizaciones o las nuevas versiones piden más recursos, hablamos de obsolescencia de software."}
+];
+
+/* Reto 1 · situaciones: tipo (L lineal / C circular) y estrategias aceptadas (la que se aplica o la que debería aplicarse) */
+const SIT=[
+  {id:"s1",t:"FestWeb se rehace desde cero cada curso, aunque podría aprovechar el 70 % del código.",tipo:"L",ok:["reutilizar"],
+   pista:"¿Qué se tira cada curso aunque todavía sirve? ¿Qué estrategia lo evitaría?",
+   why:"Tirar código que funciona y volver a empezar es producir, usar y desechar. Lo circular sería reutilizar componentes."},
+  {id:"s2",t:"El instituto amplía la memoria RAM de los portátiles en lugar de comprar otros nuevos.",tipo:"C",ok:["actualizar"],
+   pista:"Se mejora una parte del equipo sin sustituirlo entero.",
+   why:"Mejorar una parte sin cambiar el producto completo es actualizar: alarga la vida útil con muy pocos recursos."},
+  {id:"s3",t:"Se borran del servidor las fotos duplicadas de los festivales.",tipo:"C",ok:["reducir"],
+   pista:"¿Se gasta más o menos almacenamiento después?",
+   why:"Eliminar datos duplicados reduce el almacenamiento, las copias de seguridad y la energía que se necesitan."},
+  {id:"s4",t:"La app de FestWeb exige la última versión de Android y deja fuera los móviles de cuatro años.",tipo:"L",ok:["reducir","rechazar"],
+   pista:"¿Hacen falta esos requisitos tan altos? ¿Qué habría que hacer con ellos?",
+   why:"Exigir requisitos innecesarios empuja a cambiar móviles que funcionan. Habría que reducir los requisitos o rechazar las funciones que los provocan."},
+  {id:"s5",t:"Los portátiles retirados se donan a una asociación después de borrar los datos.",tipo:"C",ok:["reutilizar"],
+   pista:"El equipo sigue funcionando igual, pero lo usa otra persona.",
+   why:"Que otra persona use el producto sin transformarlo es reutilizar. Borrar antes los datos es imprescindible."},
+  {id:"s6",t:"Se contrata un servidor tres veces más grande de lo necesario «por si acaso».",tipo:"L",ok:["reducir","rechazar"],
+   pista:"¿Qué se desperdicia la mayor parte del tiempo?",
+   why:"Contratar capacidad que no se usa consume recursos y energía sin aportar nada. Hay que ajustar (reducir) los recursos a la demanda real."},
+  {id:"s7",t:"FestWeb descarta crear una app nativa porque la web adaptable ya cubre la necesidad.",tipo:"C",ok:["rechazar"],
+   pista:"No se fabrica algo que no hace falta.",
+   why:"Evitar un producto innecesario es la estrategia que más valor conserva: rechazar."},
+  {id:"s8",t:"La pantalla rota de un portátil se cambia en el servicio técnico.",tipo:"C",ok:["reparar"],
+   pista:"Se corrige una avería.",
+   why:"Corregir una avería para que el producto siga funcionando es reparar."},
+  {id:"s9",t:"El centro compra portátiles reacondicionados con garantía en lugar de portátiles nuevos.",tipo:"C",ok:["reacondicionar","reutilizar"],
+   pista:"Son equipos usados que alguien ha revisado y preparado para volver a venderse.",
+   why:"Un equipo reacondicionado se revisa y se prepara para un nuevo uso: evita fabricar uno nuevo."},
+  {id:"s10",t:"De los equipos averiados se sacan las memorias y los discos que funcionan para usarlos en otros.",tipo:"C",ok:["recuperar"],
+   pista:"El equipo completo ya no sirve, pero algunas de sus piezas sí.",
+   why:"Aprovechar los componentes que funcionan es recuperar: el producto no se usa entero, pero sus piezas siguen en circulación."},
+  {id:"s11",t:"Los equipos que ya no se pueden reparar se llevan al punto limpio.",tipo:"C",ok:["reciclar"],
+   pista:"Es la última opción de la escalera, cuando ya no se puede hacer otra cosa.",
+   why:"Entregar los equipos irreparables como RAEE permite reciclar sus materiales. Es circular, pero es la estrategia que menos valor conserva."},
+  {id:"s12",t:"Los cables, ratones y teclados viejos se tiran al contenedor de restos.",tipo:"L",ok:["reutilizar","recuperar","reciclar"],
+   pista:"¿Funcionan todavía? Si no, ¿adónde deberían ir los aparatos eléctricos?",
+   why:"Tirarlos a restos es lineal y además incumple la normativa de RAEE. Si funcionan, se pueden reutilizar; si no, deben llevarse al punto limpio para reciclarlos."}
+];
+
+/* Reto 2 · ordenar propuestas según la escalera del apartado 4.6 */
+const PROP=[
+  {id:"p1",e:"rechazar",t:"No comprar portátiles para el aula de teoría, que no los necesita."},
+  {id:"p2",e:"reducir",t:"Compartir los portátiles entre dos grupos con un sistema de reserva, para necesitar menos equipos."},
+  {id:"p3",e:"reutilizar",t:"Pasar a la biblioteca los portátiles que sobren, para consultas."},
+  {id:"p4",e:"reparar",t:"Cambiar las 5 baterías agotadas y las 3 pantallas rotas."},
+  {id:"p5",e:"actualizar",t:"Ampliar la RAM a 8 GB e instalar un sistema operativo ligero que siga recibiendo actualizaciones."},
+  {id:"p6",e:"reacondicionar",t:"Enviar 6 equipos a una empresa que los reacondicione para venderlos con garantía."},
+  {id:"p7",e:"recuperar",t:"Sacar las piezas que funcionan de los portátiles que no tienen arreglo."},
+  {id:"p8",e:"reciclar",t:"Llevar el resto al punto limpio como residuos de aparatos eléctricos y electrónicos."}
+];
+const ORDEN_INI=["p5","p8","p2","p6","p1","p4","p7","p3"];
+const OBSTIPOS=[{id:"programada",t:"Programada"},{id:"tecnologica",t:"Tecnológica o funcional"},{id:"software",t:"De software"},{id:"percibida",t:"Percibida"}];
+const OBS=[
+  {id:"o1",t:"El sistema operativo de los portátiles deja de recibir actualizaciones de seguridad en 2027.",c:"software",
+   why:"Dejan de publicarse actualizaciones: obsolescencia de software."},
+  {id:"o2",t:"Un profesor quiere cambiar su portátil, que funciona bien, porque el modelo nuevo es más fino.",c:"percibida",
+   why:"El portátil funciona: se sustituye porque se percibe como anticuado."},
+  {id:"o3",t:"Los portátiles no tienen el conector que necesitan los nuevos proyectores del aula.",c:"tecnologica",
+   why:"El equipo funciona, pero ya no es compatible con los nuevos dispositivos: obsolescencia tecnológica o funcional."},
+  {id:"o4",t:"Una impresora deja de imprimir al llegar a un número fijo de páginas, aunque no tiene ninguna avería.",c:"programada",
+   why:"Se ha diseñado para dejar de funcionar antes de tiempo: obsolescencia programada."}
+];
+
+/* Reto 3 · verde, circular o ambas */
+const MED=[
+  {id:"m1",t:"Contratar el alojamiento de FestWeb a un proveedor con energía 100 % renovable.",c:"verde",
+   why:"Cambia el origen de la energía, pero no alarga la vida de ningún producto: economía verde."},
+  {id:"m2",t:"Desarrollar FestWeb con componentes modulares que se puedan actualizar por separado.",c:"circular",
+   why:"Permite mantener y actualizar el producto sin sustituirlo: economía circular."},
+  {id:"m3",t:"Alquilar los portátiles con mantenimiento incluido en lugar de comprarlos.",c:"circular",
+   why:"Es un modelo de negocio circular: el fabricante tiene interés en que los equipos duren y se reutilicen."},
+  {id:"m4",t:"Instalar placas solares en la cubierta del instituto.",c:"verde",
+   why:"Reduce las emisiones con energía renovable, pero no actúa sobre el ciclo de los productos: economía verde."},
+  {id:"m5",t:"Comprar portátiles reacondicionados que además tengan un sello de eficiencia energética.",c:"ambas",
+   why:"Reacondicionar es circular y la eficiencia energética es propia de la economía verde: las dos."},
+  {id:"m6",t:"Permitir el teletrabajo dos días por semana para reducir los desplazamientos en coche.",c:"verde",
+   why:"Reduce emisiones y contaminación, pero no mantiene productos ni materiales en uso: economía verde."},
+  {id:"m7",t:"Donar los equipos retirados a una asociación del barrio.",c:"circular",
+   why:"El producto sigue en uso en manos de otras personas: economía circular (reutilizar)."},
+  {id:"m8",t:"Alargar la vida de los servidores y trasladarlos a un centro de datos alimentado con energía renovable.",c:"ambas",
+   why:"Alargar la vida útil es circular y la energía renovable es verde: las dos."}
+];
+const NMED={verde:"Economía verde",circular:"Economía circular",ambas:"Las dos"};
+
+/* Reto 4 · calculadora «Renovar o alargar» (datos orientativos del caso, simplificados) */
+const NUEVO={eur:650,kg:250,anios:6};
+const GRUPOS=[
+  {id:"g1",n:22,t:"22 portátiles que funcionan, pero van lentos (4 GB de RAM)",ops:[
+    {id:"N",t:"Comprar portátiles nuevos",eur:650,kg:250,anios:6,res:1},
+    {id:"A",t:"Ampliar la RAM a 8 GB e instalar un sistema ligero",eur:25,kg:3,anios:3,res:0},
+    {id:"S",t:"Dejarlos como están",eur:0,kg:0,anios:0,res:0,aviso:"Siguen siendo lentos y el sistema dejará de recibir actualizaciones: el problema no se resuelve."}]},
+  {id:"g2",n:5,t:"5 portátiles con la batería agotada",ops:[
+    {id:"N",t:"Comprar portátiles nuevos",eur:650,kg:250,anios:6,res:1},
+    {id:"R",t:"Cambiar la batería y ampliar la RAM",eur:70,kg:10,anios:3,res:0},
+    {id:"F",t:"Usarlos siempre enchufados en un puesto fijo y ampliar la RAM",eur:25,kg:3,anios:2,res:0}]},
+  {id:"g3",n:3,t:"3 portátiles con la pantalla rota",ops:[
+    {id:"N",t:"Comprar portátiles nuevos",eur:650,kg:250,anios:6,res:1},
+    {id:"R",t:"Cambiar la pantalla y ampliar la RAM",eur:95,kg:23,anios:3,res:0},
+    {id:"P",t:"Desmontarlos para aprovechar piezas y comprar portátiles reacondicionados",eur:320,kg:35,anios:4,res:1}]}
+];
+const TOTAL_PC=GRUPOS.reduce((s,g)=>s+g.n,0);
+
+const PESTANAS=[
+  {id:"equipo",t:"0. Equipo"},{id:"billete",t:"1. Billete de entrada"},{id:"situaciones",t:"2. ¿Lineal o circular?"},
+  {id:"portatiles",t:"3. Los 30 portátiles"},{id:"verde",t:"4. Verde o circular"},{id:"renovar",t:"5. Renovar o alargar"},{id:"informe",t:"6. Informe"}
+];
+
+/* ================= Estado ================= */
+const CLAVE="sasp-a0401-v1";
+let memoria=null, stoOk=true;
+function vacio(){return {grupo:"",miembros:["","","","",""],billete:{},sit:{},orden:{lista:ORDEN_INI.slice(),n:0,ok:false,res:null},obs:{},med:{},calc:{},decision:"",beneficios:"",indiv:{},persona:""};}
+function cargar(){
+  if(memoria)return memoria;
+  try{const s=localStorage.getItem(CLAVE); memoria=s?Object.assign(vacio(),JSON.parse(s)):vacio();}
+  catch(e){stoOk=false; memoria=vacio();}
+  return memoria;
+}
+function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify(memoria));}catch(e){stoOk=false;} document.getElementById("avisoSto").hidden=stoOk;}
+function upd(f){f(cargar()); guardar(); cabecera();}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Math.round(n).toLocaleString("es-ES");
+function ahora(){const d=new Date(),p=n=>String(n).padStart(2,"0"); return p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear()+" "+p(d.getHours())+":"+p(d.getMinutes());}
+function hash(s){let h=2166136261; for(let i=0;i<s.length;i++){h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return ("00000000"+(h>>>0).toString(16)).slice(-8).toUpperCase();}
+const miembros=o=>o.miembros.map(s=>s.trim()).filter(Boolean);
+let pestana="equipo";
+
+/* ================= Puntuación y progreso ================= */
+function ptsSit(s){if(!s||!s.ok)return 0; let p=s.n===1?6:(s.n===2?4:2); if(s.pista)p=Math.ceil(p/2); return p;}
+function calcCompleta(o){return GRUPOS.every(g=>o.calc[g.id]);}
+function renovarCompleto(o){return calcCompleta(o)&&o.decision.trim().length>=150&&o.beneficios.trim().length>=80;}
+function puntos(o){
+  let p=0;
+  BILLETE.forEach(q=>{if(o.billete[q.id]===q.c)p+=2;});
+  SIT.forEach(s=>p+=ptsSit(o.sit[s.id]));
+  if(o.orden.ok)p+=o.orden.n===1?10:(o.orden.n===2?7:4);
+  OBS.forEach(x=>{const r=o.obs[x.id]; if(r&&r.ok)p+=r.n===1?3:1;});
+  MED.forEach(x=>{const r=o.med[x.id]; if(r&&r.ok)p+=r.n===1?3:1;});
+  if(renovarCompleto(o))p+=10;
+  return p;
+}
+function progreso(o){
+  const tot=BILLETE.length+SIT.length+1+OBS.length+MED.length+1;
+  const h=BILLETE.filter(q=>o.billete[q.id]!=null).length+SIT.filter(s=>o.sit[s.id]&&o.sit[s.id].ok).length+(o.orden.ok?1:0)+
+    OBS.filter(x=>o.obs[x.id]&&o.obs[x.id].ok).length+MED.filter(x=>o.med[x.id]&&o.med[x.id].ok).length+(renovarCompleto(o)?1:0);
+  return {h,tot};
+}
+function cabecera(){
+  const o=cargar(), pr=progreso(o);
+  $("puntos").textContent=puntos(o)+" puntos";
+  $("progTxt").textContent=pr.h+" de "+pr.tot+" tareas";
+  $("progBar").style.width=Math.round(100*pr.h/pr.tot)+"%";
+  $("avisoSto").hidden=stoOk;
+}
+function cuentaTab(id,o){
+  if(id==="equipo")return miembros(o).length?miembros(o).length+" pers.":"";
+  if(id==="billete")return BILLETE.filter(q=>o.billete[q.id]!=null).length+"/"+BILLETE.length;
+  if(id==="situaciones")return SIT.filter(s=>o.sit[s.id]&&o.sit[s.id].ok).length+"/"+SIT.length;
+  if(id==="portatiles")return ((o.orden.ok?1:0)+OBS.filter(x=>o.obs[x.id]&&o.obs[x.id].ok).length)+"/"+(1+OBS.length);
+  if(id==="verde")return MED.filter(x=>o.med[x.id]&&o.med[x.id].ok).length+"/"+MED.length;
+  if(id==="renovar")return renovarCompleto(o)?"✔":"";
+  return "";
+}
+
+/* ================= Pintado ================= */
+function pintar(){
+  const o=cargar();
+  $("tabs").innerHTML=PESTANAS.map(p=>{const c=cuentaTab(p.id,o); return '<button role="tab" data-tab="'+p.id+'" aria-selected="'+(p.id===pestana)+'">'+p.t+(c?' <span class="c">('+c+')</span>':"")+'</button>';}).join("");
+  ({equipo:pEquipo,billete:pBillete,situaciones:pSit,portatiles:pPort,verde:pVerde,renovar:pRenovar,informe:pInforme})[pestana](o);
+  cabecera();
+}
+
+function pEquipo(o){
+  let h='<div class="intro"><p><b>Situación.</b> Vuestro grupo es una pequeña consultora de sostenibilidad. FestWeb, la aplicación de eventos que conocéis de Desarrollo Web en Entorno Cliente, y el aula de informática donde se desarrolla os han hecho un encargo: <b>¿trabajan de forma lineal o circular, y qué deberían hacer con los 30 portátiles del aula, que ya tienen 6 años?</b></p>'+
+    '<p>Trabajaréis en grupo en este equipo. Al final, <b>cada persona descargará su propio informe</b> y lo subirá a Aules.</p></div>';
+  h+='<label class="lbl" for="inGrupo">Nombre de la consultora (grupo)</label><input type="text" id="inGrupo" data-campo="grupo" value="'+esc(o.grupo)+'" placeholder="Por ejemplo: Consultora Brújula">';
+  h+='<label class="lbl">Personas del grupo (nombre y apellidos)</label><div class="miembros">'+o.miembros.map((m,i)=>'<input type="text" data-miembro="'+i+'" value="'+esc(m)+'" placeholder="Persona '+(i+1)+'" autocomplete="off">').join("")+'</div>';
+  h+='<div class="acc"><button class="btn pri" data-ir="billete">Empezar: billete de entrada →</button></div>';
+  h+='<div class="intro" style="margin-top:14px"><p><b>Cómo se puntúa.</b> Billete de entrada: 2 puntos por acierto. Situaciones: hasta 6 puntos cada una (menos si se necesitan más intentos o la pista). Escalera de los portátiles: hasta 10 puntos. Obsolescencia y verde o circular: 3 puntos a la primera y 1 después. Renovar o alargar completo: 10 puntos.</p></div>';
+  $("contenido").innerHTML=h;
+}
+
+function pBillete(o){
+  let h='<div class="intro"><p>Cinco preguntas sobre el vídeo de la unidad. <b>Solo hay un intento por pregunta</b>: comentadlo en el grupo antes de responder.</p></div>';
+  BILLETE.forEach((q,i)=>{
+    const r=o.billete[q.id], resp=r!=null;
+    h+='<div class="preg'+(resp?(r===q.c?" ok":" ko"):"")+'"><h3>'+(i+1)+'. '+esc(q.p)+'</h3><div class="ops">'+
+      q.o.map((t,k)=>'<button data-bil="'+q.id+'" data-op="'+k+'"'+(resp?" disabled":"")+' class="'+(resp&&r===k?"elegida "+(k===q.c?"bien":"mal"):"")+'">'+esc(t)+'</button>').join("")+'</div>'+
+      (resp?'<div class="fb '+(r===q.c?"ok":"ko")+'">'+(r===q.c?"Correcto. ":"No es correcto. ")+esc(q.e)+'</div>':"")+'</div>';
+  });
+  h+='<div class="acc"><button class="btn pri" data-ir="situaciones">Ir a las situaciones →</button></div>';
+  $("contenido").innerHTML=h;
+}
+
+function pSit(o){
+  let h='<div class="intro"><p>Doce situaciones de FestWeb y del aula. Para cada una decidid si es <b>lineal o circular</b> y qué <b>estrategia</b> aplica. Si es lineal, elegid la estrategia que <b>debería</b> aplicarse para hacerla circular.</p>'+
+    '<p>Tras dos fallos podréis pedir una pista. La solución nunca se muestra.</p></div>';
+  h+='<div class="escalera"><b style="margin-right:4px">Escalera (apartado 4.6):</b>'+ESTR.map((e,i)=>'<span>'+(i+1)+'. '+e.t+'</span>').join("")+'</div><div class="grid2">';
+  SIT.forEach((s,i)=>{
+    const st=o.sit[s.id]||{n:0,ok:false,tipo:"",estr:""};
+    h+='<div class="sit'+(st.ok?" ok":"")+'"><div class="cab"><span>Situación '+(i+1)+'</span><span>'+(st.ok?"resuelta · "+ptsSit(st)+" pts":(st.n?st.n+" intento"+(st.n>1?"s":""):"pendiente"))+'</span></div><div class="txt">'+esc(s.t)+'</div>';
+    if(st.ok){h+='<div class="fb ok"><span class="etq '+(s.tipo==="L"?"lin":"cir")+'">'+(s.tipo==="L"?"Lineal":"Circular")+'</span> <b>'+esc(NESTR[st.estr])+'.</b> '+esc(s.why)+'</div></div>'; return;}
+    h+='<span class="seg"><button data-stipo="'+s.id+'" data-v="L" class="lin'+(st.tipo==="L"?" on":"")+'">Lineal</button><button data-stipo="'+s.id+'" data-v="C" class="cir'+(st.tipo==="C"?" on":"")+'">Circular</button></span>'+
+      '<select data-sestr="'+s.id+'"><option value="">Estrategia…</option>'+ESTR.map(e=>'<option value="'+e.id+'"'+(st.estr===e.id?" selected":"")+'>'+e.t+'</option>').join("")+'</select>'+
+      '<div class="acc"><button class="btn pri mini" data-scomp="'+s.id+'">Comprobar</button>'+(st.n>=2&&!st.pista?'<button class="btn mini" data-spista="'+s.id+'">Ver pista</button>':"")+'</div>';
+    if(st.fb)h+='<div class="fb ko">'+esc(st.fb)+'</div>';
+    if(st.pista)h+='<div class="pista"><b>Pista:</b> '+esc(s.pista)+'</div>';
+    h+='</div>';
+  });
+  h+='</div><div class="acc"><button class="btn pri" data-ir="portatiles">Ir a los 30 portátiles →</button></div>';
+  $("contenido").innerHTML=h;
+}
+function comprobarSit(id){
+  const s=SIT.find(x=>x.id===id), o=cargar(), st=o.sit[id]||(o.sit[id]={n:0,ok:false,tipo:"",estr:""});
+  if(!st.tipo||!st.estr){st.fb="Elegid si es lineal o circular y una estrategia."; guardar(); pintar(); return;}
+  upd(o=>{
+    const st=o.sit[id]; st.n++;
+    const tipoOk=st.tipo===s.tipo, estrOk=s.ok.includes(st.estr);
+    if(tipoOk&&estrOk){st.ok=true; st.fb="";}
+    else if(!tipoOk&&estrOk)st.fb=s.tipo==="L"?"La estrategia encaja con lo que habría que hacer, pero fijaos en lo que se hace ahora: ¿se aprovecha el producto o se desecha?":"La estrategia es correcta, pero la situación ya mantiene el producto o sus materiales en uso.";
+    else if(tipoOk)st.fb=(s.tipo==="L"?"Sí es lineal. ":"Sí es circular. ")+"La estrategia «"+NESTR[st.estr]+"» no describe bien lo que "+(s.tipo==="L"?"debería hacerse":"se hace")+". Repasad la escalera.";
+    else st.fb="Revisad las dos cosas: si el producto se sigue aprovechando y qué estrategia se aplica.";
+  });
+  pintar();
+}
+
+function pPort(o){
+  const O=o.orden;
+  let h='<div class="intro"><p><b>El caso.</b> El aula tiene 30 portátiles de 6 años: todos tienen 4 GB de RAM y van lentos, 5 tienen la batería agotada y 3 la pantalla rota. Además, el sistema operativo dejará de recibir actualizaciones en 2027.</p>'+
+    '<p><b>Parte A.</b> Ordenad las propuestas de la que <b>más valor conserva</b> (arriba) a la que <b>menos</b> (abajo), según la escalera del apartado 4.6. Usad las flechas.</p></div>';
+  h+='<ol class="orden">'+O.lista.map((pid,i)=>{
+    const p=PROP.find(x=>x.id===pid), marca=O.res?(O.res[i]?" bien":" mal"):"";
+    return '<li class="'+(O.ok?"bien":marca.trim())+'"><span class="n">'+(i+1)+'</span><span class="t">'+esc(p.t)+(O.ok?' <span class="cnt">('+NESTR[p.e]+')</span>':"")+'</span>'+
+      (O.ok?"":'<span class="flechas"><button data-sube="'+i+'"'+(i===0?" disabled":"")+' title="Subir">▲</button><button data-baja="'+i+'"'+(i===O.lista.length-1?" disabled":"")+' title="Bajar">▼</button></span>')+'</li>';
+  }).join("")+'</ol>';
+  if(O.ok)h+='<div class="fb ok">¡Orden correcto! Primero se evita lo innecesario y se reduce; después se alarga la vida (reutilizar, reparar, actualizar, reacondicionar) y, al final, se recuperan piezas y se recicla.</div>';
+  else{
+    h+='<div class="acc"><button class="btn pri" data-ocomp="1">Comprobar el orden</button>'+(O.n?'<span class="cnt">'+O.n+' intento'+(O.n>1?"s":"")+'</span>':"")+'</div>';
+    if(O.res){const b=O.res.filter(Boolean).length; h+='<div class="fb ko">Hay '+b+' de 8 propuestas en su sitio (en verde). Las rojas están mal colocadas. Preguntaos qué estrategia aplica cada una y buscadla en la escalera.</div>';}
+  }
+  h+='<div class="intro" style="margin-top:16px"><p><b>Parte B.</b> ¿Qué tipo de obsolescencia hay en cada caso?</p></div>';
+  OBS.forEach((x,i)=>{
+    const r=o.obs[x.id]||{n:0,ok:false,v:""};
+    h+='<div class="preg'+(r.ok?" ok":"")+'"><h3>'+(i+1)+'. '+esc(x.t)+'</h3>';
+    if(r.ok)h+='<div class="fb ok"><b>'+esc(OBSTIPOS.find(t=>t.id===x.c).t)+'.</b> '+esc(x.why)+'</div>';
+    else h+='<span class="seg">'+OBSTIPOS.map(t=>'<button data-obs="'+x.id+'" data-v="'+t.id+'">'+t.t+'</button>').join("")+'</span>'+(r.fb?'<div class="fb ko">'+esc(r.fb)+'</div>':"");
+    h+='</div>';
+  });
+  h+='<div class="acc"><button class="btn pri" data-ir="verde">Ir a verde o circular →</button></div>';
+  $("contenido").innerHTML=h;
+}
+function comprobarOrden(){
+  upd(o=>{
+    const O=o.orden; O.n++;
+    O.res=O.lista.map((pid,i)=>PROP[i].id===pid);
+    if(O.res.every(Boolean)){O.ok=true; O.res=null;}
+  });
+  pintar();
+}
+function moverOrden(i,d){
+  upd(o=>{const L=o.orden.lista,j=i+d; if(j<0||j>=L.length)return; [L[i],L[j]]=[L[j],L[i]]; o.orden.res=null;});
+  pintar();
+}
+const FB_OBS={programada:"Programada significa que se ha diseñado para fallar antes de tiempo. ¿Es eso lo que pasa aquí?",
+  tecnologica:"Tecnológica: el producto funciona, pero ya no es compatible con nuevos sistemas, formatos o conectores. ¿Encaja?",
+  software:"De software: dejan de publicarse actualizaciones o las nuevas versiones piden más recursos. ¿Encaja?",
+  percibida:"Percibida: el producto funciona, pero se sustituye porque se considera anticuado. ¿Encaja?"};
+function responderObs(id,v){
+  const x=OBS.find(y=>y.id===id);
+  upd(o=>{const r=o.obs[id]||(o.obs[id]={n:0,ok:false}); if(r.ok)return; r.n++; r.v=v; if(v===x.c){r.ok=true;r.fb="";} else r.fb="«"+OBSTIPOS.find(t=>t.id===v).t+"» no es. "+FB_OBS[v];});
+  pintar();
+}
+
+function pVerde(o){
+  let h='<div class="intro"><p>¿Cada medida es de <b>economía verde</b>, de <b>economía circular</b> o de <b>las dos</b>? Recordad: la economía verde reduce riesgos ambientales (energía, emisiones, contaminación); la circular mantiene productos, componentes y materiales en uso.</p></div>';
+  MED.forEach((x,i)=>{
+    const r=o.med[x.id]||{n:0,ok:false};
+    h+='<div class="preg'+(r.ok?" ok":"")+'"><h3>'+(i+1)+'. '+esc(x.t)+'</h3>';
+    if(r.ok)h+='<div class="fb ok"><b>'+NMED[x.c]+'.</b> '+esc(x.why)+'</div>';
+    else h+='<span class="seg">'+["verde","circular","ambas"].map(v=>'<button data-med="'+x.id+'" data-v="'+v+'">'+NMED[v]+'</button>').join("")+'</span>'+(r.fb?'<div class="fb ko">'+esc(r.fb)+'</div>':"");
+    h+='</div>';
+  });
+  h+='<div class="acc"><button class="btn pri" data-ir="renovar">Ir a renovar o alargar →</button></div>';
+  $("contenido").innerHTML=h;
+}
+function responderMed(id,v){
+  const x=MED.find(y=>y.id===id);
+  upd(o=>{const r=o.med[id]||(o.med[id]={n:0,ok:false}); if(r.ok)return; r.n++;
+    if(v===x.c){r.ok=true;r.fb="";}
+    else if(x.c==="ambas")r.fb="Tiene parte de razón, pero la medida combina dos cosas. ¿Hay algo de energía o eficiencia y algo de alargar la vida de los productos?";
+    else if(v==="ambas")r.fb="¿De verdad tiene las dos partes? Buscad si la medida mantiene productos en uso o si solo cambia la energía o las emisiones.";
+    else r.fb=v==="verde"?"¿Cambia el origen de la energía o las emisiones, o mantiene productos y materiales en uso?":"¿Alarga la vida de algún producto, o actúa sobre la energía y las emisiones?";});
+  pintar();
+}
+
+/* ---- Calculadora ---- */
+function calculo(o){
+  let eur=0,kg=0,res=0,sin=0;
+  GRUPOS.forEach(g=>{const op=g.ops.find(x=>x.id===o.calc[g.id]); if(!op)return; eur+=op.eur*g.n; kg+=op.kg*g.n; res+=op.res*g.n; if(op.anios===0)sin+=g.n;});
+  return {eur,kg,res,sin,linEur:NUEVO.eur*TOTAL_PC,linKg:NUEVO.kg*TOTAL_PC};
+}
+function codigoExp(o){
+  if(!calcCompleta(o))return null;
+  const c=calculo(o), letras=GRUPOS.map(g=>o.calc[g.id]).join("");
+  return "A0401-"+letras+"-"+String(Math.max(0,Math.round(c.linKg-c.kg))).padStart(4,"0")+"-"+hash(letras+"|"+o.grupo.trim().toLowerCase()).slice(0,4);
+}
+function pRenovar(o){
+  const c=calculo(o), completa=calcCompleta(o);
+  let h='<div class="intro"><p>La dirección os pide una propuesta para los 30 portátiles. Para cada grupo de equipos, elegid una opción: el panel calcula el <b>coste</b>, las <b>emisiones de fabricación</b> (kg de CO₂ equivalente) y los <b>equipos que se desechan</b>, y lo compara con el <b>modelo lineal</b>: comprar 30 portátiles nuevos.</p>'+
+    '<p>No hay una única respuesta correcta: lo que cuenta es que la decisión esté <b>justificada</b>. La corrige el profesorado.</p></div>';
+  h+='<div class="calc"><div>';
+  GRUPOS.forEach(g=>{
+    h+='<div class="grupo"><h3>'+esc(g.t)+'</h3><div class="opcs">'+g.ops.map(op=>'<label><input type="radio" name="'+g.id+'" data-calc="'+g.id+'" value="'+op.id+'"'+(o.calc[g.id]===op.id?" checked":"")+'><span>'+esc(op.t)+
+      '<small>'+fmt(op.eur)+' € y '+fmt(op.kg)+' kg CO₂e por equipo · '+(op.anios?"unos "+op.anios+" años más de uso":"no alarga su uso")+'</small></span></label>').join("")+'</div>';
+    const sel=g.ops.find(x=>x.id===o.calc[g.id]); if(sel&&sel.aviso)h+='<div class="fb ko">'+esc(sel.aviso)+'</div>';
+    h+='</div>';
+  });
+  h+='</div><div class="panel"><h3>Vuestra propuesta frente al modelo lineal</h3>'+
+    '<div class="kpi"><span>Coste</span><b>'+fmt(c.eur)+' €</b></div><div class="kpi"><span>Modelo lineal</span><span>'+fmt(c.linEur)+' €</span></div>'+
+    '<div class="kpi"><span>Emisiones de fabricación</span><b>'+fmt(c.kg)+' kg</b></div><div class="kpi"><span>Modelo lineal</span><span>'+fmt(c.linKg)+' kg</span></div>'+
+    '<div class="kpi"><span>Portátiles desechados</span><b>'+c.res+'</b></div><div class="kpi"><span>Modelo lineal</span><span>'+TOTAL_PC+'</span></div>'+
+    (completa?'<p class="mejor" style="margin:8px 0 0">Ahorráis '+fmt(c.linEur-c.eur)+' € y '+fmt(c.linKg-c.kg)+' kg de CO₂e.</p>'+(c.sin?'<p class="peor" style="margin:4px 0 0">⚠️ '+c.sin+' equipos siguen sin resolver su problema.</p>':""):'<p class="cnt" style="margin:8px 0 0">Elegid una opción para los tres grupos.</p>')+
+    '<p class="datos">Datos orientativos y simplificados para el caso: un portátil nuevo cuesta unos '+NUEVO.eur+' € y su fabricación emite unos '+NUEVO.kg+' kg de CO₂e. Las piezas de repuesto tienen una huella mucho menor.</p></div></div>';
+  h+='<label class="lbl" for="inDecision">Vuestra decisión y su justificación</label><p style="margin:0 0 6px;font-size:14px">¿Qué haríais con cada grupo de portátiles y por qué? Tened en cuenta también lo que no mide la calculadora: el uso que se les da, el soporte del sistema operativo o la reparación.</p>'+
+    '<textarea id="inDecision" data-campo="decision" placeholder="Para los 22 portátiles lentos proponemos…">'+esc(o.decision)+'</textarea><div class="cnt">'+o.decision.trim().length+' caracteres (mínimo 150)</div>';
+  h+='<label class="lbl" for="inBenef">Beneficios frente al modelo lineal (y algún inconveniente)</label>'+
+    '<textarea id="inBenef" data-campo="beneficios" placeholder="Frente a comprar 30 portátiles nuevos, nuestra propuesta…">'+esc(o.beneficios)+'</textarea><div class="cnt">'+o.beneficios.trim().length+' caracteres (mínimo 80)</div>';
+  if(renovarCompleto(o))h+='<div class="fb ok">Propuesta completa. Guardad el código de expediente: lo necesitaréis en la A04.03.<br><span class="codigo-exp">'+esc(codigoExp(o))+'</span></div>';
+  $("contenido").innerHTML=h;
+}
+
+/* ================= Informe ================= */
+function norm(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]/g,"");}
+function nombrePDF(a){const p=String(a||"").trim().split(/\s+/).filter(Boolean); return p.length<2?null:"A04.01_"+norm(p[0])+"_"+norm(p.slice(1).join(""))+".pdf";}
+function pInforme(o){
+  const M=miembros(o), pr=progreso(o);
+  let h='<div class="intro"><p>El informe recoge el <b>trabajo del grupo</b> y una <b>respuesta individual</b>. Cada persona del grupo debe seleccionar su nombre, responder su pregunta y descargar su PDF. Se puede descargar aunque queden tareas pendientes: aparecerán como tales.</p></div>';
+  h+='<table class="res"><tr><th>Parte</th><th>Estado</th></tr>'+
+    '<tr><td>Billete de entrada</td><td>'+BILLETE.filter(q=>o.billete[q.id]===q.c).length+' aciertos de '+BILLETE.length+'</td></tr>'+
+    '<tr><td>¿Lineal o circular?</td><td>'+SIT.filter(s=>o.sit[s.id]&&o.sit[s.id].ok).length+' de '+SIT.length+' situaciones</td></tr>'+
+    '<tr><td>Los 30 portátiles</td><td>orden '+(o.orden.ok?"correcto":"pendiente")+' · obsolescencia '+OBS.filter(x=>o.obs[x.id]&&o.obs[x.id].ok).length+' de '+OBS.length+'</td></tr>'+
+    '<tr><td>Verde o circular</td><td>'+MED.filter(x=>o.med[x.id]&&o.med[x.id].ok).length+' de '+MED.length+' medidas</td></tr>'+
+    '<tr><td>Renovar o alargar</td><td>'+(renovarCompleto(o)?"completo · código "+esc(codigoExp(o)):"pendiente")+'</td></tr>'+
+    '<tr><th>Total</th><th>'+pr.h+' de '+pr.tot+' tareas · '+puntos(o)+' puntos</th></tr></table>';
+  if(!M.length){h+='<div class="fb ko">Escribid primero los nombres del grupo en la pestaña <b>0. Equipo</b>.</div>'; $("contenido").innerHTML=h; return;}
+  const per=M.includes(o.persona)?o.persona:"", txt=per?(o.indiv[per]||""):"", f=per?nombrePDF(per):null;
+  h+='<label class="lbl" for="selPersona">¿Quién descarga ahora su informe?</label><select id="selPersona"><option value="">Selecciona tu nombre</option>'+M.map(m=>'<option'+(m===per?" selected":"")+'>'+esc(m)+'</option>').join("")+'</select>';
+  if(per){
+    h+='<label class="lbl" for="inIndiv">Pregunta individual</label><p style="margin:0 0 6px;font-size:14px">¿Qué harás con tu móvil o tu portátil cuando empiece a ir lento? Justifícalo con dos estrategias circulares.</p>'+
+      '<textarea id="inIndiv">'+esc(txt)+'</textarea><div class="cnt" id="cntIndiv">'+txt.trim().length+' caracteres (mínimo 80)</div>';
+    h+='<div class="nombre-pdf">'+esc(f||"A04.01_Nombre_Apellido.pdf")+'</div>';
+    if(!f)h+='<div class="fb ko">Para generar el nombre del archivo, el nombre debe incluir al menos un apellido (revisa la pestaña 0. Equipo).</div>';
+    h+='<div class="acc"><button class="btn pri" id="btnPdf"'+(f&&txt.trim().length>=80?"":" disabled")+'>Descargar mi informe (PDF)</button></div><div id="fbInf"></div>';
+  }
+  h+='<div class="acc" style="margin-top:22px"><button class="btn" id="btnReiniciar">Borrar todo el trabajo de este equipo</button></div>';
+  $("contenido").innerHTML=h;
+}
+function cp1252(s){
+  const map={"—":"\x97","–":"\x96","“":"\x93","”":"\x94","‘":"\x91","’":"\x92","•":"\x95","…":"\x85","€":"\x80","→":"->","✔":"[x]","«":"\xab","»":"\xbb","₂":"2"};
+  s=String(s).normalize("NFC"); let out="";
+  for(const ch of s){
+    const c=ch.codePointAt(0);
+    if(Object.prototype.hasOwnProperty.call(map,ch))out+=map[ch];
+    else if(c<32)out+=" ";
+    else if(c<127||(c>=160&&c<256))out+=ch;
+    else out+="?";
+  }
+  return out;
+}
+function pdfEsc(s){return s.replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");}
+function envolver(texto,size,sangria){
+  const max=Math.floor(495/(0.53*size))-(sangria||0), pal=cp1252(texto).split(" "), l=[]; let act="";
+  pal.forEach(w=>{
+    while(w.length>max){if(act){l.push(act);act="";} l.push(w.slice(0,max)); w=w.slice(max);}
+    if((act+" "+w).trim().length>max){l.push(act);act=w;} else act=(act?act+" ":"")+w;
+  });
+  l.push(act); return l;
+}
+function construyePDF(lineas){
+  const pags=[[]]; let y=792; const M=50;
+  lineas.forEach(L=>{
+    const size=L.s||10, lh=size*1.45, sang=L.i||0, fuente=L.b?"F2":"F1";
+    const partes=L.t===""?[""]:envolver(L.t,size,sang);
+    partes.forEach(txt=>{
+      if(y-lh<M){pags.push([]); y=792;}
+      y-=lh;
+      pags[pags.length-1].push("BT /"+fuente+" "+size+" Tf "+(M+sang*size*0.53).toFixed(1)+" "+y.toFixed(1)+" Td ("+pdfEsc(txt)+") Tj ET");
+    });
+  });
+  const n=pags.length, total=4+n*2;
+  const lista=[null,"<< /Type /Catalog /Pages 2 0 R >>",null,
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"];
+  const kids=[];
+  pags.forEach((p,i)=>{
+    const idc=5+i*2, idp=6+i*2, cont=p.join("\n");
+    lista[idc]="<< /Length "+cont.length+" >>\nstream\n"+cont+"\nendstream";
+    lista[idp]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents "+idc+" 0 R >>";
+    kids.push(idp+" 0 R");
+  });
+  lista[2]="<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+n+" >>";
+  let pdf="%PDF-1.4\n"; const offs=[];
+  for(let k=1;k<=total;k++){offs[k]=pdf.length; pdf+=k+" 0 obj\n"+lista[k]+"\nendobj\n";}
+  const xref=pdf.length;
+  pdf+="xref\n0 "+(total+1)+"\n0000000000 65535 f \n";
+  for(let q=1;q<=total;q++)pdf+=("0000000000"+offs[q]).slice(-10)+" 00000 n \n";
+  pdf+="trailer\n<< /Size "+(total+1)+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+  const bytes=new Uint8Array(pdf.length);
+  for(let b=0;b<pdf.length;b++)bytes[b]=pdf.charCodeAt(b)&255;
+  return bytes;
+}
+function informe(o,per){
+  const L=[], canon=[];
+  const t=(x,s,b,i)=>{L.push({t:x,s:s,b:b,i:i}); canon.push(x);};
+  const intentos=n=>n+" intento"+(n===1?"":"s");
+  t("A04.01 · ¿Lineal o circular?",14,true);
+  t("Sostenibilidad Aplicada al Sistema Productivo · UP04",10); t("");
+  t("Informe de: "+per,11,true);
+  t("Consultora (grupo): "+(o.grupo.trim()||"(sin nombre)"),10);
+  t("Integrantes: "+miembros(o).join(", "),10);
+  t("Fecha del informe: "+ahora(),10);
+  const pr=progreso(o);
+  t("Tareas completadas: "+pr.h+" de "+pr.tot+"   ·   Puntos del equipo: "+puntos(o),10); t("");
+
+  t("1. Billete de entrada ("+BILLETE.filter(q=>o.billete[q.id]===q.c).length+"/"+BILLETE.length+" aciertos)",11,true);
+  BILLETE.forEach((q,i)=>{const r=o.billete[q.id]; t((i+1)+". "+q.p,10,false,1); t(r==null?"(sin responder)":(r===q.c?"[x] ":"[ ] ")+q.o[r],9,false,4);});
+  t("");
+  t("2. ¿Lineal o circular? ("+SIT.filter(s=>o.sit[s.id]&&o.sit[s.id].ok).length+"/"+SIT.length+" situaciones)",11,true);
+  SIT.forEach((s,i)=>{
+    const st=o.sit[s.id]||{n:0};
+    t((i+1)+". "+s.t,10,false,1);
+    t(st.ok?"[x] "+(s.tipo==="L"?"Lineal":"Circular")+" · "+NESTR[st.estr]+" — "+intentos(st.n)+(st.pista?", con pista":""):"[ ] Pendiente"+(st.n?" — "+intentos(st.n):""),9,false,4);
+  });
+  t("");
+  t("3. Los 30 portátiles",11,true);
+  t("Orden de las propuestas: "+(o.orden.ok?"correcto ("+intentos(o.orden.n)+")":"pendiente"),10,false,1);
+  o.orden.lista.forEach((pid,i)=>{const p=PROP.find(x=>x.id===pid); t((i+1)+". "+p.t,9,false,4);});
+  OBS.forEach(x=>{const r=o.obs[x.id]||{n:0}; t(x.t,10,false,1); t(r.ok?"[x] "+OBSTIPOS.find(k=>k.id===x.c).t+" — "+intentos(r.n):"[ ] Pendiente",9,false,4);});
+  t("");
+  t("4. Verde o circular ("+MED.filter(x=>o.med[x.id]&&o.med[x.id].ok).length+"/"+MED.length+" medidas)",11,true);
+  MED.forEach(x=>{const r=o.med[x.id]||{n:0}; t(x.t,10,false,1); t(r.ok?"[x] "+NMED[x.c]+" — "+intentos(r.n):"[ ] Pendiente",9,false,4);});
+  t("");
+  t("5. Renovar o alargar",11,true);
+  GRUPOS.forEach(g=>{const op=g.ops.find(x=>x.id===o.calc[g.id]); t(g.t+": "+(op?op.t:"(sin elegir)"),10,false,1);});
+  if(calcCompleta(o)){const c=calculo(o);
+    t("Coste: "+fmt(c.eur)+" € (modelo lineal: "+fmt(c.linEur)+" €) · Emisiones de fabricación: "+fmt(c.kg)+" kg CO2e (modelo lineal: "+fmt(c.linKg)+" kg) · Portátiles desechados: "+c.res+" (modelo lineal: "+TOTAL_PC+")",9,false,1);}
+  t("Decisión y justificación:",10,true,1); t(o.decision.trim()||"(sin respuesta)",10,false,4);
+  t("Beneficios frente al modelo lineal:",10,true,1); t(o.beneficios.trim()||"(sin respuesta)",10,false,4);
+  t("Código de expediente para la A04.03: "+(renovarCompleto(o)?codigoExp(o):"(pendiente)"),10,true,1);
+  t("");
+  t("6. Respuesta individual de "+per,11,true);
+  t("¿Qué harás con tu móvil o tu portátil cuando empiece a ir lento? Justifícalo con dos estrategias circulares.",10,false,1);
+  t((o.indiv[per]||"").trim(),10,false,1);
+  t("");
+  t("Código de comprobación: "+hash(canon.join("|")),9,true);
+  return L;
+}
+function descargar(){
+  const o=cargar(), per=o.persona, f=nombrePDF(per); if(!f)return;
+  const blob=new Blob([construyePDF(informe(o,per))],{type:"application/pdf"}), url=URL.createObjectURL(blob);
+  const a=document.createElement("a"); a.href=url; a.download=f; document.body.appendChild(a); a.click();
+  setTimeout(()=>{document.body.removeChild(a); URL.revokeObjectURL(url);},500);
+  $("fbInf").innerHTML='<div class="fb ok">Informe descargado como <code>'+esc(f)+'</code>. Súbelo a Aules. Si hay más personas en el grupo, que seleccionen ahora su nombre.</div>';
+}
+
+/* ================= Eventos ================= */
+document.addEventListener("click",ev=>{
+  const el=ev.target.closest("button"); if(!el)return;
+  const d=el.dataset;
+  if(d.tab){pestana=d.tab; pintar(); window.scrollTo(0,0); return;}
+  if(d.ir){pestana=d.ir; pintar(); window.scrollTo(0,0); return;}
+  if(d.bil){if(cargar().billete[d.bil]==null){upd(o=>{o.billete[d.bil]=Number(d.op);}); pintar();} return;}
+  if(d.stipo){upd(o=>{const s=o.sit[d.stipo]||(o.sit[d.stipo]={n:0,ok:false,tipo:"",estr:""}); s.tipo=d.v; s.fb="";}); pintar(); return;}
+  if(d.scomp){comprobarSit(d.scomp); return;}
+  if(d.spista){upd(o=>{o.sit[d.spista].pista=true;}); pintar(); return;}
+  if(d.sube!==undefined){moverOrden(Number(d.sube),-1); return;}
+  if(d.baja!==undefined){moverOrden(Number(d.baja),1); return;}
+  if(d.ocomp){comprobarOrden(); return;}
+  if(d.obs){responderObs(d.obs,d.v); return;}
+  if(d.med){responderMed(d.med,d.v); return;}
+  if(el.id==="btnPdf"){descargar(); return;}
+  if(el.id==="btnReiniciar"){
+    if(d.seguro){memoria=vacio(); guardar(); pestana="equipo"; pintar();}
+    else{d.seguro="1"; el.textContent="Pulsa otra vez para confirmar: se borrará todo";}
+  }
+});
+document.addEventListener("input",ev=>{
+  const el=ev.target, d=el.dataset;
+  if(d.campo){upd(o=>{o[d.campo]=el.value;});
+    if(d.campo==="decision"||d.campo==="beneficios"){const c=el.nextElementSibling; if(c)c.textContent=el.value.trim().length+" caracteres (mínimo "+(d.campo==="decision"?150:80)+")";}
+    return;}
+  if(d.miembro!==undefined){upd(o=>{o.miembros[Number(d.miembro)]=el.value;}); return;}
+  if(el.id==="inIndiv"){const o=cargar(); upd(x=>{x.indiv[o.persona]=el.value;}); $("cntIndiv").textContent=el.value.trim().length+" caracteres (mínimo 80)";
+    const b=$("btnPdf"); if(b)b.disabled=!(nombrePDF(o.persona)&&el.value.trim().length>=80); return;}
+});
+document.addEventListener("change",ev=>{
+  const el=ev.target, d=el.dataset;
+  if(d.sestr){upd(o=>{const s=o.sit[d.sestr]||(o.sit[d.sestr]={n:0,ok:false,tipo:"",estr:""}); s.estr=el.value; s.fb="";}); return;}
+  if(d.calc){upd(o=>{o.calc[d.calc]=el.value;}); pintar(); return;}
+  if(el.id==="selPersona"){upd(o=>{o.persona=el.value;}); pintar(); return;}
+  if(d.campo==="decision"||d.campo==="beneficios"){pintar(); return;}
+});
+
+window.__lab={cargar,SIT,PROP,OBS,MED,GRUPOS,codigoExp,puntos,progreso};
+cargar(); pintar();
+</script>
+</body>
+</html>
