@@ -33,37 +33,17 @@ En este modelo, normalmente no se planifica qué ocurrirá con el producto al fi
 !!! bloque-descriptivo "Idea clave"
     El modelo lineal considera los recursos como una entrada del proceso productivo y los residuos como una consecuencia final prácticamente inevitable.
 
+!!! salto-pagina-pdf ""
+
 ## 3.2. Etapas del modelo lineal
 
-### Extracción de recursos
-
-Se obtienen de la naturaleza las materias primas necesarias para fabricar el producto.
-
-Un ordenador, por ejemplo, necesita metales, minerales, plásticos, vidrio y otros materiales. También se necesita agua y energía para transformar esos recursos.
-
-### Producción
-
-Las materias primas se convierten en componentes y productos terminados.
-
-Esta fase puede incluir diferentes empresas, fábricas y países. Los componentes de un mismo dispositivo pueden fabricarse en lugares distintos y ensamblarse posteriormente en otra instalación.
-
-### Distribución
-
-El producto se transporta hasta los puntos de venta o directamente hasta el consumidor.
-
-En los productos digitales, la distribución puede realizarse a través de Internet, pero continúa necesitando redes, servidores y dispositivos.
-
-### Utilización
-
-El consumidor utiliza el producto durante un determinado periodo de tiempo.
-
-Durante esta fase pueden ser necesarios energía, mantenimiento, reparaciones, actualizaciones o la contratación de otros servicios.
-
-### Eliminación
-
-Cuando el producto deja de utilizarse, puede almacenarse, desecharse, reciclarse parcialmente o enviarse a una planta de tratamiento.
-
-En un modelo lineal, buena parte de su valor económico y de los recursos utilizados para fabricarlo se pierde al final del proceso.
+| Etapa { .table-main-column .table-bg-principal .table-cl-secundario } | Qué ocurre { .table-bg-principal .table-cl-secundario } | Ejemplo { .table-bg-principal .table-cl-secundario } |
+|---|---|---|
+| **Extracción** | Se obtienen de la naturaleza las materias primas, el agua y la energía. | Un ordenador necesita metales, minerales, plásticos y vidrio. |
+| **Producción** | Las materias primas se transforman en componentes y productos, a menudo en fábricas de distintos países. | Los componentes de un móvil se fabrican en lugares diferentes y se montan en otro. |
+| **Distribución** | El producto llega a los puntos de venta o a la persona consumidora. | Un producto digital se distribuye por Internet, pero necesita redes, servidores y dispositivos. |
+| **Utilización** | Se usa durante un tiempo, con su consumo de energía, mantenimiento y actualizaciones. | Un portátil consume electricidad y necesita actualizaciones. |
+| **Eliminación** | Deja de utilizarse y se almacena, se desecha o se recicla en parte. | Buena parte del valor y de los recursos empleados se pierde. |
 
 ## 3.3. Características del consumo actual
 
@@ -96,9 +76,15 @@ Podemos encontrar diferentes causas:
 | **Falta de reparación** | El producto es difícil o demasiado caro de reparar. | Un componente está integrado y no puede sustituirse por separado. |
 | **Incompatibilidad** | El producto deja de funcionar con sistemas o servicios nuevos. | Una aplicación deja de ser compatible con una versión antigua del sistema operativo. |
 | **Falta de actualizaciones** | El fabricante deja de proporcionar mantenimiento o soporte. | Un dispositivo deja de recibir actualizaciones de seguridad. |
-| **Sustitución percibida** | El usuario considera anticuado un producto que todavía funciona. | Se cambia un teléfono únicamente porque existe un modelo más reciente. |
+| **Sustitución percibida** | La persona usuaria considera anticuado un producto que todavía funciona. | Se cambia un teléfono únicamente porque existe un modelo más reciente. |
 
 La vida útil de un producto no depende únicamente de la resistencia de sus materiales. También depende de su capacidad para repararse, actualizarse y adaptarse a nuevas necesidades.
+
+!!! bloque-descriptivo "Tipos de obsolescencia"
+    - **Obsolescencia programada:** el producto se diseña para que falle o se degrade antes de tiempo.
+    - **Obsolescencia tecnológica o funcional:** el producto funciona, pero ya no es compatible con nuevos sistemas, formatos o conectores.
+    - **Obsolescencia de software:** dejan de publicarse actualizaciones o las nuevas versiones exigen más recursos de los que tiene el equipo.
+    - **Obsolescencia percibida:** la persona usuaria sustituye un producto que funciona porque lo considera anticuado o pasado de moda.
 
 ## 3.5. El modelo lineal en el sector digital
 
@@ -117,21 +103,16 @@ Un archivo, una aplicación o una página web pueden copiarse, pero las infraest
 
 Por esta razón, la economía circular también debe aplicarse a las decisiones tomadas durante el desarrollo de productos digitales.
 
+!!! salto-pagina-pdf ""
+
 ## 3.6. ¿Es suficiente con reciclar?
 
-El reciclaje permite recuperar parte de los materiales de un producto, pero no evita todos los recursos utilizados durante su fabricación.
+El reciclaje permite recuperar parte de los materiales de un producto, pero no evita los recursos ni la energía que se utilizaron para fabricarlo. Además, actúa cuando el producto ya ha llegado al final de su vida útil.
 
-Antes de reciclar un producto, suele ser preferible:
+Antes de reciclar, suele ser preferible evitar los productos innecesarios, alargar su uso, repararlos o reutilizarlos. Este orden de prioridades se estudia en el apartado 4.6.
 
-1. Evitar producirlo si no es necesario.
-2. Reducir los recursos que necesita.
-3. Utilizarlo durante más tiempo.
-4. Mantenerlo y repararlo.
-5. Reutilizarlo para otra finalidad.
-6. Recuperar sus componentes.
-7. Reciclar los materiales que no puedan aprovecharse de otra manera.
-
-Reciclar es importante, pero actúa cuando el producto ya ha llegado al final de su vida útil. La economía circular intenta intervenir mucho antes.
+!!! bloque-descriptivo "Dato"
+    Según el *Global E-waste Monitor 2024* de Naciones Unidas, en 2022 se generaron en el mundo unos **62 millones de toneladas de residuos electrónicos**, y solo el **22 %** se recogió y recicló de forma documentada. La previsión es que lleguen a 82 millones de toneladas en 2030.
 
 !!! bloque-descriptivo "Pregunta de reflexión"
     Si sustituimos un ordenador cada tres años y reciclamos correctamente el anterior, ¿estamos actuando de forma circular o seguimos manteniendo un modelo principalmente lineal?
@@ -150,3 +131,5 @@ Es necesario cambiar la forma en la que se diseñan los productos para que:
 - Los materiales puedan recuperarse al final de su vida útil.
 
 Este cambio de enfoque es la base de la **economía verde y la economía circular**, que estudiaremos en el siguiente apartado.
+
+!!! salto-pagina-pdf ""

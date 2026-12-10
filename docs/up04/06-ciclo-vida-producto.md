@@ -38,16 +38,7 @@ En un modelo circular, se intenta que el producto, sus componentes, sus material
 
 ## 6.2. Diseño y planificación
 
-Durante esta etapa se determina:
-
-- Qué necesidad debe resolver el producto.
-- Qué funciones tendrá.
-- Qué tecnologías utilizará.
-- Qué recursos necesitará.
-- Qué personas lo utilizarán.
-- Durante cuánto tiempo debería funcionar.
-- Cómo podrá mantenerse y actualizarse.
-- Qué ocurrirá cuando deje de utilizarse.
+En esta etapa se decide qué necesidad resolverá el producto, qué funciones tendrá, qué tecnologías utilizará, durante cuánto tiempo deberá funcionar y qué ocurrirá cuando deje de utilizarse. Son las preguntas de ecodiseño que vimos en el apartado 5.1.
 
 Muchas de las características que determinarán el impacto posterior del producto se deciden durante esta fase.
 
@@ -57,16 +48,7 @@ En una aplicación web, elegir una arquitectura sencilla y modular puede facilit
 
 En un producto físico, esta etapa incluye la transformación de materias primas, la fabricación de componentes y el montaje.
 
-En un producto digital incluye:
-
-- El diseño de la interfaz.
-- La escritura y prueba del código.
-- La creación de imágenes, vídeos y documentos.
-- El almacenamiento de versiones.
-- La utilización de equipos de desarrollo.
-- La ejecución de entornos de prueba.
-- La contratación de servicios externos.
-- El trabajo realizado por las personas que participan en el proyecto.
+En un producto digital incluye el diseño de la interfaz, la escritura y prueba del código, la creación de imágenes, vídeos y documentos, y el uso de equipos y entornos de desarrollo y de prueba.
 
 Aunque el resultado sea digital, su desarrollo necesita dispositivos, energía, almacenamiento y redes de comunicación.
 
@@ -74,75 +56,44 @@ Aunque el resultado sea digital, su desarrollo necesita dispositivos, energía, 
 
 Los productos físicos deben transportarse hasta los lugares donde serán utilizados.
 
-Los productos digitales pueden distribuirse a través de Internet, pero esta distribución también utiliza infraestructuras:
+Los productos digitales pueden distribuirse a través de Internet, pero esta distribución también utiliza infraestructuras: servidores, centros de datos, redes de comunicaciones, tiendas de aplicaciones y redes de distribución de contenidos.
 
-- Servidores.
-- Centros de datos.
-- Redes de comunicaciones.
-- Sistemas de almacenamiento.
-- Plataformas de descarga.
-- Tiendas de aplicaciones.
-- Redes de distribución de contenidos.
-
-El tamaño de los archivos y la frecuencia de las actualizaciones influyen en los recursos necesarios para distribuir el producto.
-
-Una actualización de 20 MB no genera la misma transferencia de datos que una actualización de 2 GB cuando debe descargarse en miles de dispositivos.
+El tamaño de los archivos y la frecuencia de las actualizaciones influyen en los recursos necesarios para distribuir el producto. Una actualización de 20 MB no genera la misma transferencia de datos que una actualización de 2 GB cuando debe descargarse en miles de dispositivos.
 
 ## 6.5. Uso y mantenimiento
 
-Esta suele ser la etapa más larga del ciclo de vida.
+Esta suele ser la etapa más larga del ciclo de vida. Durante ella se utilizan recursos para que el producto continúe funcionando:
 
-Durante ella se utilizan recursos para que el producto continúe funcionando:
-
-- Energía.
-- Procesamiento.
-- Almacenamiento.
+- Energía y procesamiento.
+- Almacenamiento y copias de seguridad.
 - Transferencia de datos.
-- Copias de seguridad.
-- Actualizaciones.
-- Corrección de errores.
-- Atención a los usuarios.
-- Renovación de certificados y servicios.
-- Sustitución de equipos.
+- Actualizaciones y corrección de errores.
+- Renovación de equipos, certificados y servicios.
 
 Un producto bien diseñado puede reducir el consumo durante el uso y mantenerse durante más tiempo.
 
 Sin embargo, reducir el consumo no debería implicar una pérdida de funcionalidad, seguridad o accesibilidad.
 
+!!! salto-pagina-pdf ""
+
 ## 6.6. Retirada del producto
 
 Todo producto llega a un momento en el que deja de utilizarse o es sustituido.
 
-En un producto físico debemos decidir qué ocurre con sus equipos, componentes y materiales.
+En un producto físico debemos decidir qué ocurre con sus equipos, componentes y materiales. En un producto digital también deben tomarse decisiones sobre:
 
-En un producto digital también deben tomarse decisiones sobre:
-
-- Los datos de los usuarios.
-- Las copias de seguridad.
+- Los datos de las personas usuarias y sus copias de seguridad.
 - Los archivos almacenados.
-- Los dominios y certificados.
-- Las cuentas y permisos.
+- Los dominios, certificados, cuentas y permisos.
 - Los servidores contratados.
-- El código fuente.
-- La documentación.
+- El código fuente y la documentación.
 - Los componentes que pueden reutilizarse.
 
 Cerrar una aplicación no consiste únicamente en apagar el servidor. Es necesario permitir la exportación de los datos, eliminar la información que ya no debe conservarse y recuperar los elementos que puedan reutilizarse.
 
-## 6.7. Ciclo de vida de un producto digital
+## 6.7. Cómo analizar el ciclo de vida
 
-| Etapa { .table-main-column .table-bg-principal .table-cl-secundario } | Ejemplo en una aplicación web { .table-bg-principal .table-cl-secundario } | Decisión de sostenibilidad { .table-bg-principal .table-cl-secundario } |
-|---|---|---|
-| **Diseño** | Se determinan las funciones y la arquitectura. | Evitar funciones innecesarias y planificar el mantenimiento. |
-| **Desarrollo** | Se crea el código y se preparan los contenidos. | Reutilizar componentes y optimizar los recursos. |
-| **Publicación** | La aplicación se instala en un servidor. | Ajustar la infraestructura a las necesidades reales. |
-| **Utilización** | Los usuarios consultan y modifican información. | Reducir las transferencias y el procesamiento innecesario. |
-| **Mantenimiento** | Se corrigen errores y se incorporan mejoras. | Actualizar módulos concretos sin sustituir todo el sistema. |
-| **Retirada** | El servicio deja de estar disponible. | Exportar los datos y reutilizar el código y la documentación. |
-
-## 6.8. Cómo analizar el ciclo de vida
-
-Para realizar un análisis sencillo podemos seguir los siguientes pasos.
+Un **análisis de ciclo de vida** (ACV) completo sigue un método normalizado, recogido en las normas ISO 14040 e ISO 14044, y necesita muchos datos. Aquí utilizaremos una versión simplificada en cinco pasos.
 
 ### 1. Definir el producto y su función
 
@@ -156,14 +107,9 @@ Esto permite establecer unos límites claros para el análisis.
 
 ### 2. Identificar las etapas
 
-Se describen las actividades realizadas durante:
+Se describen las actividades realizadas durante el diseño, el desarrollo, la publicación, la utilización, el mantenimiento y la retirada.
 
-- El diseño.
-- El desarrollo.
-- La publicación.
-- La utilización.
-- El mantenimiento.
-- La retirada.
+!!! salto-pagina-pdf ""
 
 ### 3. Identificar las entradas y salidas
 
@@ -181,21 +127,19 @@ En cada etapa se estudia qué recursos entran y qué resultados se generan.
 
 ### 4. Localizar los impactos principales
 
-No todos los impactos tienen la misma importancia.
-
-El análisis debe identificar las etapas que:
+No todos los impactos tienen la misma importancia. El análisis debe identificar las etapas que:
 
 - Consumen más recursos.
 - Generan más residuos.
 - Se realizan con mayor frecuencia.
-- Afectan a más usuarios.
+- Afectan a más personas usuarias.
 - Ofrecen mayores posibilidades de mejora.
+
+!!! salto-pagina-pdf ""
 
 ### 5. Proponer mejoras
 
-Las mejoras deben dirigirse a los impactos más relevantes.
-
-Por ejemplo:
+Las mejoras deben dirigirse a los impactos más relevantes. Por ejemplo:
 
 - Reducir el tamaño de las imágenes.
 - Eliminar archivos duplicados.
@@ -205,7 +149,7 @@ Por ejemplo:
 - Permitir la exportación de los datos.
 - Establecer un procedimiento de retirada.
 
-## 6.9. Evitar el traslado de impactos
+## 6.8. Evitar el traslado de impactos
 
 Una mejora aplicada en una etapa puede aumentar el impacto en otra.
 
@@ -222,7 +166,9 @@ Por tanto, las decisiones deben analizarse sobre el conjunto del ciclo de vida.
 !!! bloque-descriptivo "Importante"
     Una mejora no debe valorarse de forma aislada. Debemos comprobar qué recursos ahorra, qué nuevos impactos genera y si mantiene correctamente la función del producto.
 
-## 6.10. Ejemplo: ciclo de vida de FestWeb
+!!! salto-pagina-pdf ""
+
+## 6.9. Ejemplo: ciclo de vida de FestWeb
 
 | Etapa { .table-main-column .table-bg-principal .table-cl-secundario } | Situación en FestWeb { .table-bg-principal .table-cl-secundario } | Posible mejora { .table-bg-principal .table-cl-secundario } |
 |---|---|---|
@@ -235,3 +181,5 @@ Por tanto, las decisiones deben analizarse sobre el conjunto del ciclo de vida.
 
 !!! bloque-descriptivo "Pregunta de reflexión"
     ¿En qué etapa del ciclo de vida de FestWeb crees que podrían conseguirse las mejoras más importantes?
+
+!!! salto-pagina-pdf ""

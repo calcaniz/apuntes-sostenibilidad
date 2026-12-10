@@ -31,102 +31,32 @@ flowchart LR
 
 Cada una de estas fases necesita recursos y puede incorporar criterios de sostenibilidad.
 
-## 7.2. Planificación
+!!! salto-pagina-pdf ""
 
-Durante la planificación se define qué problema debe resolver el producto y qué funciones serán necesarias.
+## 7.2. Fases del proceso y decisiones sostenibles
 
-Las principales decisiones son:
+| Fase { .table-main-column .table-bg-principal .table-cl-secundario } | Qué se hace { .table-bg-principal .table-cl-secundario } | Decisiones sostenibles { .table-bg-principal .table-cl-secundario } |
+|---|---|---|
+| **Planificación** | Se define el problema, las necesidades de las personas usuarias y los requisitos. | Evitar funciones que no aporten valor, calcular los recursos necesarios y prever la duración y el mantenimiento. |
+| **Diseño** | Se organizan la arquitectura, los datos y la interfaz. | Separar los componentes, reutilizar los existentes y fijar la compatibilidad y la accesibilidad. |
+| **Desarrollo** | Se construye el producto. | Usar solo las bibliotecas necesarias, evitar el código duplicado, optimizar los contenidos, documentar y usar control de versiones. |
+| **Pruebas y publicación** | Se comprueba el producto y se despliega. | Medir el tiempo de carga, el peso de las páginas y la accesibilidad, y ajustar el alojamiento a la demanda real. |
+| **Mantenimiento y mejora** | Se corrigen errores y se adapta el producto a nuevas necesidades. | Instalar las actualizaciones de seguridad, retirar funciones y datos que ya no se usan y revisar los recursos contratados. |
 
-- Identificar las necesidades reales de los usuarios.
-- Evitar funcionalidades que no aporten valor.
-- Establecer los requisitos del producto.
-- Calcular los recursos necesarios.
-- Determinar su duración prevista.
-- Planificar el mantenimiento.
-- Establecer criterios de sostenibilidad.
+Algunos recursos no se ven a primera vista. Una biblioteca gratuita no tiene coste de compra, pero puede aumentar el tamaño de la aplicación y obligar a actualizarla en el futuro. Del mismo modo, contratar más capacidad de servidor de la necesaria no mejora automáticamente el servicio y aumenta su coste y su consumo.
 
-Una planificación incorrecta puede provocar que se desarrollen funciones que no se utilizan o que se contrate una infraestructura mayor de la necesaria.
+!!! bloque-descriptivo "Importante"
+    El objetivo no es escribir la menor cantidad posible de código, sino crear una solución comprensible, eficiente y fácil de mantener durante toda su vida útil.
 
-## 7.3. Diseño
+!!! salto-pagina-pdf ""
 
-Durante el diseño se decide cómo se organizará el producto y cómo podrán utilizarlo las personas.
-
-En esta fase se determina:
-
-- La arquitectura de la aplicación.
-- La organización de la información.
-- La estructura de los datos.
-- La interfaz.
-- Los componentes que podrán reutilizarse.
-- Los dispositivos y navegadores compatibles.
-- Los criterios de accesibilidad.
-- La forma en la que se mantendrá el producto.
-
-Las decisiones de diseño condicionan el consumo de recursos y la posibilidad de actualizar la aplicación en el futuro.
-
-## 7.4. Desarrollo
-
-Durante el desarrollo se construye el producto.
-
-Para conseguir un proceso más sostenible se puede:
-
-- Reutilizar componentes existentes.
-- Utilizar únicamente las bibliotecas necesarias.
-- Mantener una estructura clara.
-- Evitar código duplicado.
-- Optimizar imágenes y otros contenidos.
-- Documentar las decisiones importantes.
-- Utilizar control de versiones.
-- Automatizar tareas repetitivas.
-- Eliminar archivos y versiones que ya no sean necesarios.
-
-El objetivo no es escribir la menor cantidad posible de código, sino crear una solución comprensible, eficiente y fácil de mantener.
-
-## 7.5. Pruebas y publicación
-
-Antes de publicar el producto debe comprobarse que cumple los requisitos definidos.
-
-Las pruebas pueden verificar:
-
-- El funcionamiento de las características principales.
-- La compatibilidad con diferentes dispositivos.
-- La accesibilidad.
-- El tiempo de carga.
-- El tamaño de las páginas.
-- El número de peticiones al servidor.
-- La seguridad.
-- El consumo de almacenamiento.
-- La capacidad para recuperar los datos.
-
-Después, la aplicación se despliega en la infraestructura seleccionada.
-
-Esta infraestructura debe ajustarse a las necesidades reales. Contratar más capacidad de la necesaria no mejora automáticamente el servicio y puede aumentar su coste y consumo.
-
-## 7.6. Mantenimiento y mejora
-
-Un producto digital necesita mantenimiento durante toda su vida útil.
-
-Este proceso incluye:
-
-- Corregir errores.
-- Instalar actualizaciones de seguridad.
-- Revisar el rendimiento.
-- Adaptar la aplicación a nuevas necesidades.
-- Eliminar funciones que ya no se utilizan.
-- Actualizar la documentación.
-- Revisar los recursos contratados.
-- Comprobar las copias de seguridad.
-- Retirar contenidos y datos innecesarios.
-
-El mantenimiento evita que una aplicación quede obsoleta y tenga que sustituirse completamente.
-
-## 7.7. Criterios de sostenibilidad
+## 7.3. Criterios de sostenibilidad
 
 Los **criterios de sostenibilidad** son condiciones que se utilizan para tomar decisiones y comprobar si un proceso se está realizando de forma responsable.
 
 | Criterio { .table-main-column .table-bg-principal .table-cl-secundario } | Pregunta que debemos plantearnos { .table-bg-principal .table-cl-secundario } | Ejemplo digital { .table-bg-principal .table-cl-secundario } |
 |---|---|---|
-| **Necesidad** | ¿El producto o la función son realmente necesarios? | No añadir una reproducción automática si el usuario no la necesita. |
+| **Necesidad** | ¿El producto o la función son realmente necesarios? | No añadir una reproducción automática si la persona usuaria no la necesita. |
 | **Eficiencia** | ¿Puede realizarse la misma tarea utilizando menos recursos? | Reducir el tamaño de las imágenes. |
 | **Duración** | ¿Podrá utilizarse y mantenerse durante un periodo razonable? | Mantener actualizadas las dependencias del proyecto. |
 | **Reutilización** | ¿Pueden aprovecharse componentes o recursos existentes? | Reutilizar un componente de navegación. |
@@ -136,26 +66,9 @@ Los **criterios de sostenibilidad** son condiciones que se utilizan para tomar d
 | **Trazabilidad** | ¿Podemos conocer las decisiones y cambios realizados? | Utilizar control de versiones y documentación. |
 | **Retirada** | ¿Se ha previsto qué ocurrirá cuando deje de utilizarse? | Permitir exportar y eliminar los datos. |
 
-## 7.8. Recursos utilizados por el proceso
+!!! salto-pagina-pdf ""
 
-Para analizar un proceso productivo debemos identificar sus entradas y salidas.
-
-| Elemento { .table-main-column .table-bg-principal .table-cl-secundario } | Ejemplos en el desarrollo web { .table-bg-principal .table-cl-secundario } |
-|---|---|
-| **Equipos** | Ordenadores, servidores y dispositivos de prueba. |
-| **Energía** | Electricidad utilizada por los equipos y centros de datos. |
-| **Software** | Editores, sistemas operativos, bibliotecas y plataformas. |
-| **Datos** | Bases de datos, imágenes, vídeos, documentos y copias. |
-| **Servicios** | Alojamiento, dominios, almacenamiento y herramientas externas. |
-| **Trabajo** | Diseño, programación, pruebas, documentación y mantenimiento. |
-| **Resultados** | Aplicación publicada, datos procesados y documentación generada. |
-| **Residuos** | Equipos sustituidos, archivos duplicados y recursos abandonados. |
-
-Este análisis permite descubrir recursos que no son visibles a primera vista.
-
-Por ejemplo, una biblioteca gratuita no tiene un coste de compra, pero puede aumentar el tamaño de la aplicación y necesitar futuras actualizaciones.
-
-## 7.9. Selección de proveedores
+## 7.4. Selección de proveedores
 
 Una parte del proceso puede depender de empresas externas.
 
@@ -174,7 +87,16 @@ Al seleccionar un proveedor se pueden valorar cuestiones como:
 
 Elegir un proveedor únicamente por su precio puede generar problemas de dependencia, mantenimiento o migración.
 
-## 7.10. Indicadores del proceso
+!!! bloque-descriptivo "Certificaciones que pueden ayudar a elegir"
+    - **ISO 14001:** sistema de gestión ambiental de la empresa.
+    - **ISO 50001:** sistema de gestión de la energía.
+    - **EPEAT** y **TCO Certified:** sellos para equipos informáticos más eficientes, duraderos y reparables.
+    - **Garantías de origen:** acreditan que la electricidad contratada procede de fuentes renovables.
+    - **Código de Conducta Europeo para Centros de Datos:** buenas prácticas de eficiencia energética en los centros de datos.
+
+!!! salto-pagina-pdf ""
+
+## 7.5. Indicadores del proceso
 
 Los criterios deben transformarse, siempre que sea posible, en datos medibles.
 
@@ -191,7 +113,9 @@ Los criterios deben transformarse, siempre que sea posible, en datos medibles.
 
 Un indicador no explica por sí solo si un producto es sostenible, pero permite comprobar su evolución y detectar posibles mejoras.
 
-## 7.11. Ejemplo: proceso productivo de FestWeb
+!!! salto-pagina-pdf ""
+
+## 7.6. Ejemplo: proceso productivo de FestWeb
 
 | Fase { .table-main-column .table-bg-principal .table-cl-secundario } | Decisión de FestWeb { .table-bg-principal .table-cl-secundario } | Criterio aplicado { .table-bg-principal .table-cl-secundario } |
 |---|---|---|
@@ -206,3 +130,5 @@ Un indicador no explica por sí solo si un producto es sostenible, pero permite 
 
 !!! bloque-descriptivo "Pregunta de reflexión"
     ¿Qué fase del proceso productivo sería más difícil de corregir si no se hubieran aplicado criterios de sostenibilidad desde el principio?
+
+!!! salto-pagina-pdf ""

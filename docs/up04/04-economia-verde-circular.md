@@ -33,6 +33,8 @@ La economía verde tiene un ámbito amplio. Puede aplicarse a la energía, el tr
 
 Sin embargo, utilizar energía renovable no garantiza que el producto siga un modelo circular. La empresa podría continuar sustituyendo equipos con frecuencia o generando una gran cantidad de residuos electrónicos.
 
+!!! salto-pagina-pdf ""
+
 ## 4.2. Economía circular
 
 La **economía circular** es un modelo de producción y consumo que intenta mantener los productos, componentes y materiales en uso durante el mayor tiempo posible.
@@ -54,18 +56,12 @@ flowchart LR
 
 En este modelo, el final de la vida útil de un producto no debería significar automáticamente que todos sus materiales se conviertan en residuos.
 
-Antes de desecharlo se estudia si puede:
-
-- Continuar utilizándose.
-- Repararse.
-- Actualizarse.
-- Reutilizarse para otra finalidad.
-- Compartirse con otros usuarios.
-- Desmontarse para recuperar sus componentes.
-- Reciclarse para obtener nuevos materiales.
+Antes de desecharlo se estudia si puede seguir utilizándose, repararse, actualizarse, reutilizarse o desmontarse para recuperar sus componentes. Las estrategias concretas se estudian en el apartado 4.6.
 
 !!! bloque-descriptivo "Idea clave"
     La economía circular intenta conservar el valor de los productos y de sus materiales, evitando que se conviertan rápidamente en residuos.
+
+!!! salto-pagina-pdf ""
 
 ## 4.3. Economía verde y economía circular
 
@@ -83,6 +79,8 @@ Ambos modelos pueden aplicarse conjuntamente.
 
 Un producto puede utilizar energía renovable y, al mismo tiempo, estar diseñado para ser duradero, reparable y reutilizable.
 
+!!! salto-pagina-pdf ""
+
 ## 4.4. Beneficios frente al modelo lineal
 
 La economía circular ofrece diferentes ventajas frente al modelo lineal de producir, utilizar y desechar.
@@ -94,13 +92,6 @@ La economía circular ofrece diferentes ventajas frente al modelo lineal de prod
 | **Diseñar para un único uso** | Diseñar para reutilizar y mantener. | Conserva durante más tiempo el valor del producto. |
 | **Generar residuos al final del proceso** | Prevenir los residuos desde el diseño. | Reduce los costes de tratamiento y eliminación. |
 | **Depender de ventas continuas de productos nuevos** | Ofrecer mantenimiento, reparación o alquiler. | Permite desarrollar nuevos modelos de negocio. |
-
-En el sector digital, estos beneficios pueden conseguirse mediante aplicaciones modulares, código reutilizable, formatos estándar, compatibilidad con dispositivos antiguos y una documentación que facilite el mantenimiento.
-
-Una aplicación bien diseñada puede actualizarse parcialmente, adaptarse a nuevas necesidades y continuar funcionando sin tener que sustituirse completamente.
-
-!!! bloque-descriptivo "Importante"
-    Una solución no es circular únicamente porque recicle sus residuos. Las estrategias que evitan, reducen, mantienen o reutilizan suelen conservar más valor que el reciclaje.
 
 ## 4.5. Principios de la economía circular
 
@@ -116,13 +107,9 @@ Si un producto no puede desmontarse, actualizarse o repararse, será más difíc
 
 Cuanto más tiempo se utiliza un producto, más se aprovechan los recursos y la energía empleados para fabricarlo.
 
-Para prolongar su vida útil puede ser necesario:
+Para conseguirlo hay que facilitar el mantenimiento, la sustitución de componentes y las actualizaciones (apartado 5.2).
 
-- Facilitar su mantenimiento.
-- Permitir la sustitución de componentes.
-- Proporcionar actualizaciones.
-- Mantener la compatibilidad.
-- Documentar correctamente su funcionamiento.
+!!! salto-pagina-pdf ""
 
 ### Mantener los productos en circulación
 
@@ -182,3 +169,23 @@ No se trata solamente de utilizar menos energía, sino de evitar que productos, 
 
 !!! bloque-descriptivo "Pregunta de reflexión"
     ¿Sería circular una aplicación alojada con energía renovable si obliga a renovar los dispositivos cada pocos años para poder utilizarla?
+
+!!! salto-pagina-pdf ""
+
+## 4.8. La economía circular en la normativa
+
+La economía circular no es solo una recomendación. La Unión Europea y España la han incorporado a su normativa, y algunas normas afectan directamente a los equipos y servicios digitales.
+
+| Norma { .table-main-column .table-bg-principal .table-cl-secundario } | Qué establece { .table-bg-principal .table-cl-secundario } |
+|---|---|
+| **Plan de Acción de Economía Circular (UE, 2020)** | Estrategia europea para que los productos sean más duraderos, reparables y reciclables. Incluye la electrónica y las TIC entre los sectores prioritarios. |
+| **Ley 7/2022, de residuos y suelos contaminados para una economía circular** | Establece en España la jerarquía de residuos, objetivos de reutilización y la responsabilidad ampliada del productor. |
+| **Real Decreto 110/2015, sobre residuos de aparatos eléctricos y electrónicos (RAEE)** | Regula la recogida y el tratamiento de ordenadores, móviles, impresoras y otros aparatos al final de su vida útil. |
+| **Reglamento (UE) 2024/1781, de diseño ecológico** | Permite fijar requisitos de durabilidad, reparabilidad y eficiencia para casi todos los productos y crea el **pasaporte digital de producto**. |
+| **Reglamento (UE) 2023/1670, sobre móviles y tabletas** | Desde junio de 2025, obliga a ofrecer piezas de recambio durante 7 años y actualizaciones del sistema operativo durante al menos 5 años después de que el modelo deje de venderse. |
+| **Directiva (UE) 2024/1799, del derecho a reparar** | Facilita la reparación de productos como móviles, tabletas o electrodomésticos y obliga a los fabricantes a ofrecerla. |
+
+!!! bloque-descriptivo "Idea clave"
+    Muchas decisiones de ecodiseño, como hacer productos más duraderos, reparables y bien documentados, empiezan a ser también obligaciones legales.
+
+!!! salto-pagina-pdf ""

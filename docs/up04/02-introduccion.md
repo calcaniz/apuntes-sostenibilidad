@@ -53,26 +53,15 @@ Las decisiones tomadas durante el diseño condicionan el comportamiento posterio
 | **Exigir dispositivos muy recientes** | Puede acelerar la sustitución de equipos que todavía funcionan. |
 | **Depender de un único proveedor** | Dificulta trasladar, mantener o reutilizar el servicio. |
 | **No documentar el código** | Complica las futuras modificaciones y puede reducir la vida útil del producto. |
-| **Diseñar una interfaz inaccesible** | Puede excluir a determinados grupos de usuarios. |
+| **Diseñar una interfaz inaccesible** | Puede excluir a determinados grupos de personas usuarias. |
 
 Estas consecuencias muestran que el impacto de un producto digital no depende solamente de la energía que consume. También está relacionado con su facilidad de mantenimiento, su compatibilidad, su accesibilidad y su duración.
 
 ## 2.4. Diseñar pensando en todo el recorrido
 
-Un producto no genera impactos únicamente mientras se utiliza. Para analizarlo correctamente debemos considerar todo su recorrido:
-
-1. La obtención de los recursos necesarios.
-2. El diseño y desarrollo del producto.
-3. Su distribución o publicación.
-4. Su utilización.
-5. El mantenimiento y las actualizaciones.
-6. Su sustitución, reutilización o retirada.
-
-Este recorrido se denomina **ciclo de vida del producto**.
+Un producto no genera impactos únicamente mientras se utiliza. También los genera cuando se obtienen los recursos, se desarrolla, se publica, se mantiene y se retira. Este recorrido completo se denomina **ciclo de vida del producto** y lo estudiaremos en el apartado 6.
 
 En una aplicación web, por ejemplo, el ciclo de vida comienza con su planificación y desarrollo, continúa durante su alojamiento y utilización y termina cuando el servicio se sustituye, se migra o deja de estar disponible.
-
-Más adelante analizaremos cada una de estas etapas con mayor detalle.
 
 ## 2.5. Un primer ejemplo: FestWeb
 
@@ -85,13 +74,15 @@ La funcionalidad cumpliría su objetivo, pero generaría varios problemas:
 - Aumentaría el almacenamiento necesario.
 - Incrementaría la transferencia de datos.
 - Ralentizaría la carga de la página.
-- Consumiría datos aunque el usuario no quisiera ver los vídeos.
+- Consumiría datos aunque la persona usuaria no quisiera ver los vídeos.
 - Podría funcionar mal en dispositivos antiguos o conexiones lentas.
 - Aumentaría el coste del alojamiento.
 
-Una alternativa mejor diseñada podría utilizar imágenes de previsualización, cargar los vídeos solamente cuando el usuario los solicite y emplear formatos adecuados para diferentes dispositivos.
+Una alternativa mejor diseñada podría utilizar imágenes de previsualización, cargar los vídeos solamente cuando la persona usuaria los solicite y emplear formatos adecuados para diferentes dispositivos.
 
 La funcionalidad sería la misma, pero necesitaría menos recursos.
 
 !!! bloque-descriptivo "Pregunta de reflexión"
     Si dos aplicaciones ofrecen el mismo servicio, pero una necesita menos energía, menos datos y menos renovaciones de dispositivos, ¿cuál de ellas está mejor diseñada?
+
+!!! salto-pagina-pdf ""

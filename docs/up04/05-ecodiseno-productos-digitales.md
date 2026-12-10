@@ -32,13 +32,15 @@ El ecodiseño comienza planteando preguntas como:
 
 Estas preguntas permiten detectar impactos antes de comenzar el desarrollo.
 
+!!! salto-pagina-pdf ""
+
 ## 5.2. Principios de ecodiseño digital
 
 ### Diseñar únicamente lo necesario
 
 Cada función añadida necesita código, almacenamiento, procesamiento, pruebas y mantenimiento.
 
-Antes de incorporar una funcionalidad, debe comprobarse si realmente aporta valor al usuario.
+Antes de incorporar una funcionalidad, debe comprobarse si realmente aporta valor a las personas usuarias.
 
 Eliminar funciones innecesarias puede producir una aplicación:
 
@@ -107,7 +109,9 @@ Se pueden reutilizar:
 
 La reutilización no consiste en copiar código sin analizarlo. Antes de incorporar un componente debe comprobarse que sea necesario, compatible, seguro y mantenible.
 
-### Diseñar para diferentes usuarios
+!!! salto-pagina-pdf ""
+
+### Diseñar para personas usuarias diversas
 
 Un producto responsable debe poder utilizarse desde diferentes dispositivos, conexiones y situaciones personales.
 
@@ -122,21 +126,7 @@ Esto implica considerar:
 
 Una aplicación ligera y accesible reduce la exclusión y puede prolongar la utilización de dispositivos antiguos.
 
-## 5.3. Decisiones de ecodiseño
-
-| Decisión inicial { .table-main-column .table-bg-principal .table-cl-secundario } | Aplicación del ecodiseño { .table-bg-principal .table-cl-secundario } |
-|---|---|
-| **Definir las funcionalidades** | Incluir únicamente aquellas que respondan a una necesidad real. |
-| **Seleccionar las tecnologías** | Elegir tecnologías mantenibles, compatibles y adecuadas al proyecto. |
-| **Diseñar la arquitectura** | Separar los componentes para poder actualizarlos de forma independiente. |
-| **Preparar los contenidos** | Optimizar imágenes, vídeos, fuentes y documentos. |
-| **Gestionar los datos** | Recopilar y conservar solamente los datos necesarios. |
-| **Diseñar la interfaz** | Crear una interfaz accesible, sencilla y adaptable. |
-| **Contratar la infraestructura** | Ajustar los recursos a la demanda real del servicio. |
-| **Planificar el mantenimiento** | Documentar, probar y actualizar el producto periódicamente. |
-| **Preparar la retirada** | Permitir exportar los datos y eliminar los recursos que ya no sean necesarios. |
-
-## 5.4. El proceso de ecodiseño
+## 5.3. El proceso de ecodiseño
 
 Aplicar el ecodiseño requiere seguir un proceso ordenado.
 
@@ -150,20 +140,13 @@ Se estudian los recursos que necesitará el producto durante su desarrollo, uso,
 
 ### 3. Establecer criterios de diseño
 
-Se fijan condiciones que deberá cumplir el producto.
-
-Por ejemplo:
-
-- Tamaño máximo de las páginas.
-- Compatibilidad mínima.
-- Periodo de mantenimiento.
-- Nivel de accesibilidad.
-- Consumo máximo de almacenamiento.
-- Posibilidad de exportar los datos.
+Se fijan condiciones que deberá cumplir el producto, como un tamaño máximo de las páginas, una compatibilidad mínima, un nivel de accesibilidad o la posibilidad de exportar los datos. En el apartado 7.3 se recogen los principales criterios de sostenibilidad.
 
 ### 4. Diseñar y desarrollar
 
 Las decisiones anteriores se incorporan a la arquitectura, la interfaz, el código, los contenidos y la infraestructura.
+
+!!! salto-pagina-pdf ""
 
 ### 5. Comprobar el resultado
 
@@ -171,26 +154,40 @@ Una vez desarrollado el producto, se verifica si los criterios establecidos se h
 
 Para ello deben utilizarse datos medibles, como el tamaño de las páginas, el tiempo de carga, las peticiones realizadas o los recursos consumidos.
 
-## 5.5. Ejemplo aplicado a FestWeb
+!!! bloque-descriptivo "Herramientas para medir una página web"
+    - **Lighthouse**, incluida en las herramientas para desarrolladores de Chrome: mide el rendimiento, el peso de la página y la accesibilidad.
+    - **EcoIndex**: puntúa de la A a la G el impacto ambiental de una página según su peso, el número de peticiones y la complejidad de su estructura.
+    - **Website Carbon Calculator**: estima las emisiones de CO₂ asociadas a cada visita.
 
-FestWeb quiere añadir una galería con imágenes y vídeos de los festivales.
+    Como guía de diseño, el W3C está elaborando las *Web Sustainability Guidelines* (WSG), un conjunto de recomendaciones para crear sitios web más sostenibles.
+
+!!! salto-pagina-pdf ""
+
+## 5.4. Ejemplo aplicado a FestWeb
+
+FestWeb quiere que el alumnado pueda buscar eventos y conseguir su entrada desde el móvil.
 
 Una solución sin criterios de ecodiseño podría:
 
-- Subir todas las imágenes en su resolución original.
-- Reproducir los vídeos automáticamente.
-- Cargar toda la galería al abrir la página.
-- Utilizar varias bibliotecas para crear los efectos visuales.
-- Duplicar los archivos en diferentes apartados.
+- Obligar a descargar una aplicación móvil de gran tamaño solo para consultar la agenda.
+- Pedir una cuenta incluso para ver los eventos.
+- Descargar todos los eventos al abrir la página y filtrarlos después en el dispositivo.
+- Mostrar un mapa interactivo en cada evento aunque nadie lo consulte.
+- Enviar la entrada como un PDF de varias páginas con imágenes.
+- Conservar indefinidamente los datos de todas las personas inscritas.
 
 Una solución basada en ecodiseño podría:
 
-- Generar imágenes adaptadas a diferentes tamaños de pantalla.
-- Utilizar formatos optimizados.
-- Mostrar una imagen de previsualización para cada vídeo.
-- Cargar los contenidos cuando el usuario los solicite.
-- Reutilizar los mismos archivos mediante referencias.
-- Utilizar únicamente las bibliotecas necesarias.
-- Establecer un procedimiento para retirar contenidos antiguos.
+- Ofrecer una web adaptable que funcione en cualquier navegador, sin instalar nada.
+- Permitir consultar la agenda sin registrarse y pedir los datos solo al inscribirse.
+- Filtrar los eventos en el servidor y mostrarlos por páginas.
+- Mostrar la dirección con un enlace al mapa, que solo se carga si se pulsa.
+- Generar una entrada ligera con un código QR que pueda mostrarse en el móvil.
+- Borrar los datos de inscripción cuando el evento haya terminado y ya no sean necesarios.
 
-Las dos soluciones ofrecen una galería, pero la segunda necesita menos recursos y resulta más fácil de mantener.
+Las dos soluciones permiten buscar eventos y obtener la entrada, pero la segunda necesita menos datos, menos almacenamiento y menos dispositivos nuevos, y además es más accesible y respeta mejor la privacidad.
+
+!!! bloque-descriptivo "Pregunta de reflexión"
+    ¿Qué otra funcionalidad de FestWeb podría simplificarse aplicando el principio de diseñar únicamente lo necesario?
+
+!!! salto-pagina-pdf ""

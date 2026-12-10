@@ -22,6 +22,8 @@ Este resultado de aprendizaje se centra en comprender cómo pueden diseñarse pr
 
 Aunque muchos de los principios de la economía circular surgieron pensando en productos físicos, también pueden aplicarse al sector digital. Una página web, una aplicación o un servicio en línea necesitan equipos, redes, centros de datos, energía y tareas de mantenimiento para funcionar.
 
+!!! salto-pagina-pdf ""
+
 ## 1.3. Criterios de evaluación
 
 | Criterio { .table-main-column .table-bg-principal .table-cl-secundario } | Descripción { .table-bg-principal .table-cl-secundario } |
@@ -35,7 +37,7 @@ Aunque muchos de los principios de la economía circular surgieron pensando en p
 
 ## 1.4. Objetivo de la unidad
 
-En las unidades anteriores se estudiaron los fundamentos de la sostenibilidad, los principales retos ambientales y sociales y las acciones que pueden realizar las empresas y los profesionales.
+En las unidades anteriores se estudiaron los fundamentos de la sostenibilidad, los principales retos ambientales y sociales y las acciones que pueden realizar las empresas y las personas profesionales.
 
 En esta unidad nos centraremos en una cuestión diferente: **cómo evitar parte de esos impactos desde el diseño del propio producto o servicio**.
 
@@ -45,6 +47,8 @@ Estos conocimientos se aplicarán al sector digital para valorar cómo se diseñ
 
 !!! bloque-descriptivo "Idea clave"
     La sostenibilidad no debe incorporarse únicamente cuando aparece un problema. Muchas decisiones que determinan el impacto de un producto se toman antes de comenzar a producirlo o desarrollarlo.
+
+!!! salto-pagina-pdf ""
 
 ## 1.5. Contenidos
 
@@ -57,12 +61,16 @@ Estos conocimientos se aplicarán al sector digital para valorar cómo se diseñ
 | **6. Ciclo de vida del producto** | Etapas desde la obtención de recursos hasta la retirada del producto. |
 | **7. Procesos productivos sostenibles** | Procesos y criterios de sostenibilidad aplicados al sector digital. |
 
+!!! salto-pagina-pdf ""
+
 ## 1.6. Distribución temporal
 
-La unidad se trabajará mediante **aula invertida**. Antes de cada tutoría colectiva se visualizará el vídeo de los apartados correspondientes y la sesión síncrona se dedicará a explicar los conceptos principales, resolver dudas y aplicarlos a situaciones del sector digital.
+La unidad se trabaja con **aula invertida**: antes de cada tutoría colectiva se ve el vídeo de los apartados correspondientes, y la sesión se dedica a una actividad práctica en grupo. Las 5 horas de la unidad incluyen unas 2 horas de trabajo autónomo (vídeos y lectura de los apuntes) y 3 tutorías colectivas de 1 hora.
 
-| Sesión { .table-main-column .table-bg-principal .table-cl-secundario } | Apartados (vídeo previo) { .table-bg-principal .table-cl-secundario } | Trabajo en la tutoría colectiva { .table-bg-principal .table-cl-secundario } | Criterios { .table-bg-principal .table-cl-secundario } |
+| Sesión { .table-main-column .table-bg-principal .table-cl-secundario } | Apartados (vídeo previo) { .table-bg-principal .table-cl-secundario } | Actividad en la tutoría colectiva { .table-bg-principal .table-cl-secundario } | Criterios { .table-bg-principal .table-cl-secundario } |
 |---|---|---|---|
-| **Sesión 1** | 2. Introducción, 3. Modelo de producción y consumo y 4. Economía verde y economía circular | Comparación entre el modelo lineal y el modelo circular mediante ejemplos del sector digital. | CE04-a, CE04-b y CE04-c |
-| **Sesión 2** | 5. Ecodiseño de productos digitales | Aplicación de principios de ecodiseño a una página web, una aplicación o un servicio digital. | CE04-d |
-| **Sesión 3** | 6. Ciclo de vida, 7. Procesos productivos sostenibles | Análisis del ciclo de vida y propuesta de mejora de un producto o servicio digital. | CE04-e y CE04-f |
+| **Sesión 1** | 2. Introducción, 3. Modelo de producción y consumo y 4. Economía verde y economía circular | A04.01. ¿Lineal o circular? | CE04-a, CE04-b y CE04-c |
+| **Sesión 2** | 5. Ecodiseño de productos digitales | A04.02. FestWeb a dieta | CE04-d |
+| **Sesión 3** | 6. Ciclo de vida, 7. Procesos productivos sostenibles | A04.03. Ciclo de vida y plan de mejora | CE04-e y CE04-f |
+
+!!! salto-pagina-pdf ""

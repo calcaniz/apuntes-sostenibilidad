@@ -1,0 +1,44 @@
+INHERIT: mkdocs.yml
+
+plugins:
+  - search:
+      lang: es
+
+  - print-site:
+      add_to_navigation: true
+      print_page_title: "Versión imprimible de la UP04"
+      print_page_basename: "imprimir-up04"
+
+      add_table_of_contents: true
+      toc_title: "Índice"
+      toc_depth: 2
+
+      enumerate_headings: false
+      enumerate_figures: false
+
+      add_cover_page: true
+      cover_page_template: "docs/assets/templates/portada-pdf.tpl"
+
+      add_print_site_banner: false
+      add_full_urls: false
+      include_css: true
+
+# Solo teoría: las actividades (A04.0x) no se incluyen en el PDF.
+nav:
+  - UP04. Ecodiseño y economía circular en productos digitales:
+      - 1. Relación curricular: up04/01-index.md
+      - 2. Introducción: up04/02-introduccion.md
+      - 3. Modelo de producción y consumo: up04/03-modelo-produccion-consumo.md
+      - 4. Economía verde y economía circular: up04/04-economia-verde-circular.md
+      - 5. Ecodiseño de productos digitales: up04/05-ecodiseno-productos-digitales.md
+      - 6. Ciclo de vida del producto: up04/06-ciclo-vida-producto.md
+      - 7. Procesos productivos sostenibles: up04/07-procesos-productivos-sostenibles.md
+
+extra:
+  generator: false
+
+  pdf:
+    modulo: "Sostenibilidad Aplicada al Sistema Productivo"
+    codigo_up: "UP04"
+    titulo_up: "Ecodiseño y economía circular en productos digitales"
+    curso: "2026-2027"
