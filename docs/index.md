@@ -35,8 +35,8 @@ A lo largo del curso aprenderemos a:
 | **[UP02](up02/01-index.md)** | Retos ambientales y sociales del sector digital | RA02 | 5 h |
 | **[UP03](up03/01-index.md)** | Los ODS en el desempeño profesional y personal | RA03 | 3 h |
 | **[UP04](up04/01-index.md)** | Ecodiseño y economía circular en productos digitales | RA04 | 5 h |
-| **UP05** | Actividad informática sostenible | RA05 | 8 h |
-| **UP06** | Plan de sostenibilidad de una empresa tecnológica | RA06 | 7 h |
+| **[UP05](up05/01-index.md)** | Actividad informática sostenible | RA05 | 8 h |
+| **[UP06](up06/01-index.md)** | Plan de sostenibilidad de una empresa tecnológica | RA06 | 7 h |
 |  | **Total** |  | **34 h** |
 
 ## ¿Cómo trabajaremos?

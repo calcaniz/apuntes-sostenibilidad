@@ -114,3 +114,33 @@ nav:
           - 6. Ciclo de vida del producto: up04/06-ciclo-vida-producto.md
           - 7. Procesos productivos sostenibles: up04/07-procesos-productivos-sostenibles.md
           - A04.03. Ciclo de vida y plan de mejora: up04/a0403-ciclo-vida-plan.md
+  - UP05:
+      - 1. Relación curricular: up05/01-index.md
+      - "Sesión 1 · Lineal o circular en el aula":
+          - 2. Introducción: up05/02-introduccion.md
+          - 3. La informática como modelo de consumo: up05/03-informatica-modelo-consumo.md
+          - A05.01. El aula a examen: up05/a0501-aula-a-examen.md
+      - "Sesión 2 · La huella digital":
+          - 4. Medir el impacto: up05/04-medir-el-impacto.md
+          - A05.02. Mi huella digital: up05/a0502-mi-huella-digital.md
+      - "Sesión 3 · Estrategias y ecodiseño":
+          - 5. Estrategias sostenibles: up05/05-estrategias-sostenibles.md
+          - A05.03. Una web más ligera: up05/a0503-web-mas-ligera.md
+      - "Sesión 4 · Ciclo de vida y normativa":
+          - 6. Ciclo de vida de los equipos: up05/06-ciclo-vida-equipos.md
+          - 7. Normativa ambiental: up05/07-normativa-ambiental.md
+          - A05.04. El armario de los equipos: up05/a0504-armario-equipos.md
+  - UP06:
+      - 1. Relación curricular: up06/01-index.md
+      - "Sesión 1 · Grupos de interés y materialidad":
+          - 2. Introducción: up06/02-introduccion.md
+          - 3. Grupos de interés: up06/03-grupos-de-interes.md
+          - 4. Análisis de materialidad: up06/04-analisis-materialidad.md
+          - A06.01. FestWeb bajo la lupa: up06/a0601-festweb-bajo-la-lupa.md
+      - "Sesión 2 · Acciones y métricas":
+          - 5. Del asunto a la acción: up06/05-del-asunto-a-la-accion.md
+          - 6. Métricas y estándares: up06/06-metricas-estandares.md
+          - A06.02. Del asunto a la acción: up06/a0602-del-asunto-a-la-accion.md
+      - "Sesiones 3 y 4 · El informe":
+          - 7. El informe de sostenibilidad: up06/07-informe-sostenibilidad.md
+          - A06.03. El informe de sostenibilidad: up06/a0603-informe-sostenibilidad.md

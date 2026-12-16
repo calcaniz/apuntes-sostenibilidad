@@ -1,0 +1,44 @@
+INHERIT: mkdocs.yml
+
+plugins:
+  - search:
+      lang: es
+
+  - print-site:
+      add_to_navigation: true
+      print_page_title: "Versión imprimible de la UP05"
+      print_page_basename: "imprimir-up05"
+
+      add_table_of_contents: true
+      toc_title: "Índice"
+      toc_depth: 2
+
+      enumerate_headings: false
+      enumerate_figures: false
+
+      add_cover_page: true
+      cover_page_template: "docs/assets/templates/portada-pdf.tpl"
+
+      add_print_site_banner: false
+      add_full_urls: false
+      include_css: true
+
+# Solo teoría: las actividades (A05.0x) no se incluyen en el PDF.
+nav:
+  - UP05. Actividad informática sostenible:
+      - 1. Relación curricular: up05/01-index.md
+      - 2. Introducción: up05/02-introduccion.md
+      - 3. La informática como modelo de consumo: up05/03-informatica-modelo-consumo.md
+      - 4. Medir el impacto: up05/04-medir-el-impacto.md
+      - 5. Estrategias sostenibles: up05/05-estrategias-sostenibles.md
+      - 6. Ciclo de vida de los equipos: up05/06-ciclo-vida-equipos.md
+      - 7. Normativa ambiental: up05/07-normativa-ambiental.md
+
+extra:
+  generator: false
+
+  pdf:
+    modulo: "Sostenibilidad Aplicada al Sistema Productivo"
+    codigo_up: "UP05"
+    titulo_up: "Actividad informática sostenible"
+    curso: "2026-2027"

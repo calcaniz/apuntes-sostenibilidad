@@ -1,0 +1,44 @@
+INHERIT: mkdocs.yml
+
+plugins:
+  - search:
+      lang: es
+
+  - print-site:
+      add_to_navigation: true
+      print_page_title: "Versión imprimible de la UP06"
+      print_page_basename: "imprimir-up06"
+
+      add_table_of_contents: true
+      toc_title: "Índice"
+      toc_depth: 2
+
+      enumerate_headings: false
+      enumerate_figures: false
+
+      add_cover_page: true
+      cover_page_template: "docs/assets/templates/portada-pdf.tpl"
+
+      add_print_site_banner: false
+      add_full_urls: false
+      include_css: true
+
+# Solo teoría: las actividades (A06.0x) no se incluyen en el PDF.
+nav:
+  - UP06. Plan de sostenibilidad de una empresa tecnológica:
+      - 1. Relación curricular: up06/01-index.md
+      - 2. Introducción: up06/02-introduccion.md
+      - 3. Grupos de interés: up06/03-grupos-de-interes.md
+      - 4. Análisis de materialidad: up06/04-analisis-materialidad.md
+      - 5. Del asunto a la acción: up06/05-del-asunto-a-la-accion.md
+      - 6. Métricas y estándares: up06/06-metricas-estandares.md
+      - 7. El informe de sostenibilidad: up06/07-informe-sostenibilidad.md
+
+extra:
+  generator: false
+
+  pdf:
+    modulo: "Sostenibilidad Aplicada al Sistema Productivo"
+    codigo_up: "UP06"
+    titulo_up: "Plan de sostenibilidad de una empresa tecnológica"
+    curso: "2026-2027"
