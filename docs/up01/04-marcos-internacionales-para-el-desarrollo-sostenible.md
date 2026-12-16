@@ -17,7 +17,7 @@ La preocupación internacional por los efectos del desarrollo económico aument�
 | 1987 {.table-cl-secundario .table-bg-principal .table-text-bold } | Informe Brundtland. | Consolidó el concepto de desarrollo sostenible. |
 | 1992 {.table-cl-secundario .table-bg-principal .table-text-bold } | Cumbre de la Tierra de Río. | Impulsó la cooperación internacional y la Agenda 21. |
 | 1997 {.table-cl-secundario .table-bg-principal .table-text-bold } | Protocolo de Kioto. | Estableció compromisos para reducir emisiones de gases de efecto invernadero. |
-| 2015 {.table-cl-secundario .table-bg-principal .table-text-bold } | Acuerdo de París. | Reforzó la actuación frente al cambio climático. |
+| 2015 {.table-cl-secundario .table-bg-principal .table-text-bold } | Acuerdo de París. | Fijó un límite común para el calentamiento global y planes climáticos para todos los países. |
 | 2015 {.table-cl-secundario .table-bg-principal .table-text-bold } | Agenda 2030. | Estableció los 17 Objetivos de Desarrollo Sostenible. |
 | 2019 {.table-cl-secundario .table-bg-principal .table-text-bold } | Pacto Verde Europeo. | Definió la estrategia de transición ecológica de la UE. |
 
@@ -27,10 +27,12 @@ Estos acuerdos muestran cómo la sostenibilidad ha evolucionado desde una preocu
 
 Entre los marcos actuales más importantes encontramos:
 
-- Acuerdo de París: persigue limitar el calentamiento global mediante la reducción de emisiones y la adaptación al cambio climático.
-- Agenda 2030: establece objetivos comunes relacionados con el planeta, las personas, la prosperidad, la paz y las alianzas.
-- Pacto Verde Europeo: orienta la transformación de la Unión Europea hacia una economía más eficiente, circular y climáticamente neutra.
-- Principios del Pacto Mundial de las Naciones Unidas: promueven que las empresas respeten los derechos humanos, las normas laborales, el medioambiente y la lucha contra la corrupción.
+- **Acuerdo de París:** persigue mantener el calentamiento global muy por debajo de 2 °C respecto a la época preindustrial y esforzarse por no superar 1,5 °C. Cada país presenta su propio plan de reducción de emisiones y lo revisa cada cinco años.
+- **Agenda 2030:** establece objetivos comunes relacionados con el planeta, las personas, la prosperidad, la paz y las alianzas.
+- **Pacto Verde Europeo:** orienta la transformación de la Unión Europea hacia una economía más eficiente y circular. Su meta es la **neutralidad climática en 2050**, con una reducción de las emisiones netas de al menos un 55 % en 2030 respecto a 1990.
+- **Pacto Mundial de las Naciones Unidas:** iniciativa voluntaria con diez principios para que las empresas respeten los derechos humanos, las normas laborales y el medioambiente y luchen contra la corrupción.
+
+No todos obligan de la misma forma. El Acuerdo de París es un tratado internacional y la neutralidad climática europea está fijada por ley. La Agenda 2030 y el Pacto Mundial, en cambio, son compromisos: no prevén sanciones para quien no los cumple.
 
 Estos marcos no actúan de forma aislada. Sus objetivos se trasladan progresivamente a las políticas públicas, las normas ambientales y las decisiones de las empresas.
 
@@ -52,7 +54,7 @@ La Agenda 2030 tiene carácter universal: no se dirige únicamente a los gobiern
 
 ## 4.4. Objetivos de Desarrollo Sostenible
 
-Los Objetivos de Desarrollo Sostenible (ODS) concretan la Agenda 2030 en 17 objetivos relacionados entre sí:
+Los Objetivos de Desarrollo Sostenible (ODS) concretan la Agenda 2030 en 17 objetivos relacionados entre sí, que se desarrollan en 169 metas. En **negrita** aparecen los más vinculados al sector digital:
 
 | Personas y sociedad { .table-full-container .table-cl-secundario .table-bg-principal } | Planeta { .table-cl-secundario .table-bg-principal  }| Economía y prosperidad {.table-cl-secundario .table-bg-principal } |Instituciones y cooperación {.table-cl-secundario .table-bg-principal } |
 |---|---|---|---|
@@ -64,5 +66,8 @@ Los Objetivos de Desarrollo Sostenible (ODS) concretan la Agenda 2030 en 17 obje
 | **ODS 10. Reducción de las desigualdades** | | | |
 
 Los ODS son interdependientes, de modo que una acción puede contribuir simultáneamente a varios de ellos. Por ejemplo, mejorar la eficiencia energética de un centro de datos puede contribuir a los ODS 7, 9, 12 y 13. Tampoco deben interpretarse como obligaciones independientes. Forman un sistema en el que el progreso económico debe ser compatible con la justicia social y la protección del planeta.
+
+!!! bloque-descriptivo "¿Vamos a llegar a 2030?"
+    Según el [informe de los ODS de 2026](https://www.un.org/sustainabledevelopment/blog/2026/07/press-release-sdgs-report-2026/) de las Naciones Unidas, solo el **36 %** de las metas con datos avanza bien o de forma moderada. El **49 %** avanza demasiado despacio y el **15 %** está peor que en 2015.
  
 !!! salto-pagina-pdf ""

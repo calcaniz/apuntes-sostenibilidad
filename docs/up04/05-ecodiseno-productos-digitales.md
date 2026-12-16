@@ -159,13 +159,13 @@ Para ello deben utilizarse datos medibles, como el tamaño de las páginas, el t
     - **EcoIndex**: puntúa de la A a la G el impacto ambiental de una página según su peso, el número de peticiones y la complejidad de su estructura.
     - **Website Carbon Calculator**: estima las emisiones de CO₂ asociadas a cada visita.
 
-    Como guía de diseño, el W3C está elaborando las *Web Sustainability Guidelines* (WSG), un conjunto de recomendaciones para crear sitios web más sostenibles.
+    Como guía de diseño, un grupo de trabajo del W3C publicó en diciembre de 2026 las [*Web Sustainability Guidelines* (WSG)](https://www.w3.org/TR/web-sustainability-guidelines/). Son recomendaciones para crear sitios web más sostenibles, no un estándar oficial del W3C.
 
 !!! salto-pagina-pdf ""
 
 ## 5.4. Ejemplo aplicado a FestWeb
 
-FestWeb quiere que el alumnado pueda buscar eventos y conseguir su entrada desde el móvil.
+FestWeb quiere que las personas usuarias puedan buscar eventos y conseguir su entrada desde el móvil.
 
 Una solución sin criterios de ecodiseño podría:
 

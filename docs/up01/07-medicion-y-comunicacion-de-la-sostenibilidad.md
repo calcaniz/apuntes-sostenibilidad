@@ -58,9 +58,12 @@ Para facilitar que la información sea comparable, existen estándares que orien
 |---|---|
 | [GRI Standards](https://www.globalreporting.org/standards/) {: .table-main-column .table-text-bold } | Permiten comunicar los impactos de una organización sobre la economía, el medioambiente y las personas. |
 | [ESRS](https://knowledgehub.efrag.org/) {: .table-main-column .table-text-bold } | Son estándares europeos para presentar información sobre sostenibilidad y aplicar la doble materialidad. |
-| Normas ISO {: .table-main-column .table-text-bold } | Proporcionan procedimientos para organizar y mejorar aspectos como la gestión ambiental. |
+| Normas ISO {: .table-main-column .table-text-bold } | Proporcionan procedimientos para organizar y mejorar la gestión. La ISO 14001 trata la gestión ambiental y puede certificarse; la ISO 26000 es una guía de responsabilidad social y no se certifica. |
 
 No vamos a estudiar estas normas en profundidad. Lo más importante es comprender que permiten utilizar criterios comunes y evitan que cada empresa presente la información de una forma completamente diferente.
+
+!!! bloque-descriptivo "¿Es obligatorio informar?"
+    La directiva europea **CSRD** obliga a las empresas más grandes, con más de 1.000 personas trabajadoras y más de 450 millones de euros de facturación, a informar siguiendo las normas ESRS. Para el resto es voluntario, aunque sus clientes, bancos o inversores pueden pedirles estos datos. Lo ampliaremos en la [UP03](../up03/04-riesgos-oportunidades.md#43-cuando-los-ods-se-convierten-en-obligaciones).
 
 ## 7.4. Informes de sostenibilidad
 
@@ -92,6 +95,15 @@ Puede producirse cuando una empresa:
 - Comunica objetivos futuros sin explicar cómo pretende alcanzarlos.
 
 Para evitarlo, la comunicación debe estar basada en datos, explicar el método de medición y mostrar tanto los avances como los aspectos pendientes de mejorar.
+
+!!! bloque-descriptivo "El greenwashing en la normativa europea"
+    La [Directiva (UE) 2024/825](https://eur-lex.europa.eu/eli/dir/2024/825/oj?locale=es), aplicable desde el 27 de septiembre de 2026, considera prácticas desleales con los consumidores, entre otras:
+
+    - usar expresiones genéricas, como «ecológico» o «verde», sin poder demostrar un comportamiento ambiental excelente;
+    - afirmar que un producto es «neutro en carbono» basándose en la compensación de emisiones;
+    - mostrar sellos de sostenibilidad que no procedan de un sistema de certificación o de una autoridad pública.
+
+    Cada país debe incorporarla a sus leyes. En España está previsto hacerlo con la Ley de Consumo Sostenible: comprueba en el BOE si ya se ha aprobado.
 
 !!! bloque-descriptivo "Pregunta de reflexión"
     ¿Informar únicamente de los resultados positivos es comunicar sostenibilidad o hacer publicidad?

@@ -49,7 +49,7 @@ flowchart LR
     D --> E["Recuperar<br>materiales"]
     E --> A
 
-    classDef circular fill:#ff9944,stroke:#81501c,color:#ffffff,stroke-width:2px;
+    classDef circular fill:#ff9944,stroke:#81501c,color:#3d260d,stroke-width:2px;
 
     class A,B,C,D,E circular;
 ```
@@ -183,7 +183,7 @@ La economía circular no es solo una recomendación. La Unión Europea y España
 | **Real Decreto 110/2015, sobre residuos de aparatos eléctricos y electrónicos (RAEE)** | Regula la recogida y el tratamiento de ordenadores, móviles, impresoras y otros aparatos al final de su vida útil. |
 | **Reglamento (UE) 2024/1781, de diseño ecológico** | Permite fijar requisitos de durabilidad, reparabilidad y eficiencia para casi todos los productos y crea el **pasaporte digital de producto**. |
 | **Reglamento (UE) 2023/1670, sobre móviles y tabletas** | Desde junio de 2025, obliga a ofrecer piezas de recambio durante 7 años y actualizaciones del sistema operativo durante al menos 5 años después de que el modelo deje de venderse. |
-| **Directiva (UE) 2024/1799, del derecho a reparar** | Facilita la reparación de productos como móviles, tabletas o electrodomésticos y obliga a los fabricantes a ofrecerla. |
+| **Directiva (UE) 2024/1799, del derecho a reparar** | Facilita la reparación de productos como móviles, tabletas o electrodomésticos y obliga a los fabricantes a ofrecerla. Los países debían incorporarla antes del 31 de julio de 2026; en España está previsto hacerlo con la Ley de Consumo Sostenible. |
 
 !!! bloque-descriptivo "Idea clave"
     Muchas decisiones de ecodiseño, como hacer productos más duraderos, reparables y bien documentados, empiezan a ser también obligaciones legales.

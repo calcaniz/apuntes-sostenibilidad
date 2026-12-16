@@ -87,6 +87,9 @@ También puede producir impactos negativos:
 
 Estas medidas deben actuar sobre las causas del impacto y disponer de responsables, plazos y mecanismos de seguimiento.
 
+!!! bloque-descriptivo "La accesibilidad de FestWeb, ¿mejora u obligación?"
+    Al vender entradas en línea, FestWeb pasa a ser un servicio de **comercio electrónico**, al que la Ley 11/2023 exige ser accesible. La ley exime a las microempresas que prestan servicios: las que tienen menos de 10 personas trabajadoras y no superan los 2 millones de euros de facturación o de balance anual. Aunque no esté obligada, una web inaccesible sigue excluyendo a parte del público.
+
 ## 8.6. Actores y alianzas
 
 La mejora de FestWeb necesita la colaboración de:

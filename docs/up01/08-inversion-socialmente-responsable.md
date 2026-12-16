@@ -57,9 +57,17 @@ La inversión responsable implica la participación de diferentes actores.
 | Agencias de calificación ASG {: .table-main-column .table-text-bold } | Evalúan el comportamiento de las empresas mediante sus propias metodologías. |
 | Índices de sostenibilidad {: .table-main-column .table-text-bold } | Agrupan empresas que cumplen determinados criterios económicos y ASG. |
 
+Algunos ejemplos reales:
+
+- **Agencias de calificación ASG:** MSCI, Morningstar Sustainalytics o S&P Global. Cada una utiliza su propia escala. MSCI, por ejemplo, puntúa de AAA (la mejor nota) a CCC (la peor).
+- **Índices de sostenibilidad:** los Dow Jones Best-in-Class (antes llamados Dow Jones Sustainability) o la familia FTSE4Good, que incluye el **FTSE4Good IBEX**, formado por empresas españolas.
+
 Las calificaciones ASG deben interpretarse con precaución. Dos agencias pueden otorgar valoraciones diferentes a una misma empresa porque utilizan indicadores, fuentes y métodos distintos.
 
 Además, aparecer en un índice de sostenibilidad no garantiza que una empresa sea completamente sostenible.
+
+!!! bloque-descriptivo "¿Quién controla a las agencias?"
+    Desde el 2 de julio de 2026 se aplica el [Reglamento (UE) 2024/3005](https://eur-lex.europa.eu/eli/reg/2024/3005/oj?locale=es). Las agencias que ofrecen calificaciones ASG en la Unión Europea deben explicar sus métodos y están supervisadas por la Autoridad Europea de Valores y Mercados (ESMA).
 
 !!! salto-pagina-pdf ""
 

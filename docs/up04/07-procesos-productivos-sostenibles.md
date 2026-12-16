@@ -24,7 +24,7 @@ flowchart LR
     C --> D["Probar y<br>publicar"]
     D --> E["Mantener<br>y mejorar"]
 
-    classDef proceso fill:#ff9944,stroke:#81501c,color:#ffffff,stroke-width:2px;
+    classDef proceso fill:#ff9944,stroke:#81501c,color:#3d260d,stroke-width:2px;
 
     class A,B,C,D,E proceso;
 ```
@@ -119,7 +119,7 @@ Un indicador no explica por sí solo si un producto es sostenible, pero permite 
 
 | Fase { .table-main-column .table-bg-principal .table-cl-secundario } | Decisión de FestWeb { .table-bg-principal .table-cl-secundario } | Criterio aplicado { .table-bg-principal .table-cl-secundario } |
 |---|---|---|
-| **Planificación** | Se priorizan las funciones que utilizará el alumnado. | Necesidad. |
+| **Planificación** | Se priorizan las funciones que más necesitan las personas usuarias. | Necesidad. |
 | **Diseño** | La aplicación se divide en componentes independientes. | Mantenimiento. |
 | **Desarrollo** | Se reutilizan estilos y componentes comunes. | Reutilización. |
 | **Contenidos** | Las imágenes se preparan en varios tamaños. | Eficiencia. |

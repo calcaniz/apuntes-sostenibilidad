@@ -34,7 +34,7 @@ A lo largo del curso aprenderemos a:
 | **[UP01](up01/01-index.md)** | Sostenibilidad, Agenda 2030 y criterios ASG | RA01 | 6 h |
 | **[UP02](up02/01-index.md)** | Retos ambientales y sociales del sector digital | RA02 | 5 h |
 | **[UP03](up03/01-index.md)** | Los ODS en el desempeño profesional y personal | RA03 | 3 h |
-| **UP04** | Ecodiseño y economía circular en productos digitales | RA04 | 5 h |
+| **[UP04](up04/01-index.md)** | Ecodiseño y economía circular en productos digitales | RA04 | 5 h |
 | **UP05** | Actividad informática sostenible | RA05 | 8 h |
 | **UP06** | Plan de sostenibilidad de una empresa tecnológica | RA06 | 7 h |
 |  | **Total** |  | **34 h** |

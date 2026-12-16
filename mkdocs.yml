@@ -64,40 +64,53 @@ nav:
   - UP01:
       - 1. Relación curricular: up01/01-index.md
       - 2. Introducción: up01/02-introduccion.md
-      - 3. Sostenibilidad y desarrollo sostenible: up01/03-sostenibilidad-y-desarrollo-sostenible.md
-      - 4. Marcos internacionales para el desarrollo sostenible: up01/04-marcos-internacionales-para-el-desarrollo-sostenible.md
-      - 5. Los criterios ASG: up01/05-criterios-asg.md
-      - 6. Grupos de interés y materialidad: up01/06-grupos-de-interes-y-materialidad.md
-      - 7. Medición y comunicación de la sostenibilidad: up01/07-medicion-y-comunicacion-de-la-sostenibilidad.md
-      - 8. Inversión socialmente responsable: up01/08-inversion-socialmente-responsable.md
-      - 9. Sostenibilidad aplicada al desarrollo web: up01/09-sostenibilidad-aplicada-al-desarrollo-web.md
+      - "Bloque 1 · Desarrollo sostenible y Agenda 2030":
+          - 3. Sostenibilidad y desarrollo sostenible: up01/03-sostenibilidad-y-desarrollo-sostenible.md
+          - 4. Marcos internacionales para el desarrollo sostenible: up01/04-marcos-internacionales-para-el-desarrollo-sostenible.md
+      - "Bloque 2 · Criterios ASG y materialidad":
+          - 5. Los criterios ASG: up01/05-criterios-asg.md
+          - 6. Grupos de interés y materialidad: up01/06-grupos-de-interes-y-materialidad.md
+      - "Bloque 3 · Medir, comunicar e invertir":
+          - 7. Medición y comunicación de la sostenibilidad: up01/07-medicion-y-comunicacion-de-la-sostenibilidad.md
+          - 8. Inversión socialmente responsable: up01/08-inversion-socialmente-responsable.md
+      - "Bloque 4 · Aplicación al desarrollo web":
+          - 9. Sostenibilidad aplicada al desarrollo web: up01/09-sostenibilidad-aplicada-al-desarrollo-web.md
   - UP02:
       - 1. Relación curricular: up02/01-index.md
       - 2. Introducción: up02/02-introduccion.md
-      - 3. Retos ambientales: up02/03-retos-ambientales.md
-      - 4. Retos sociales: up02/04-retos-sociales.md
-      - 5. Actividad económica e impactos: up02/05-actividad-economica-e-impactos.md
-      - 6. Medidas para minimizar los impactos: up02/06-medidas-para-minimizar-los-impactos.md
-      - 7. Alianzas y trabajo coordinado: up02/07-alianzas-y-trabajo-coordinado.md
-      - 8. Aplicación al sector digital: up02/08-aplicacion-al-sector-digital.md
+      - "Bloque 1 · Los retos ambientales y sociales":
+          - 3. Retos ambientales: up02/03-retos-ambientales.md
+          - 4. Retos sociales: up02/04-retos-sociales.md
+      - "Bloque 2 · Impactos y medidas":
+          - 5. Actividad económica e impactos: up02/05-actividad-economica-e-impactos.md
+          - 6. Medidas para minimizar los impactos: up02/06-medidas-para-minimizar-los-impactos.md
+      - "Bloque 3 · Alianzas y sector digital":
+          - 7. Alianzas y trabajo coordinado: up02/07-alianzas-y-trabajo-coordinado.md
+          - 8. Aplicación al sector digital: up02/08-aplicacion-al-sector-digital.md
   - UP03:
       - 1. Relación curricular: up03/01-index.md
-      - 2. Introducción: up03/02-introduccion.md
-      - 3. ODS y actividad profesional: up03/03-ods-actividad-profesional.md
-      - A03.01. Detectives de ODS en FestWeb: up03/a0301-detectives-ods.md
-      - 4. Riesgos y oportunidades: up03/04-riesgos-oportunidades.md
-      - A03.02. Simulador de escenarios en FestWeb: up03/a0302-simulador-escenarios.md
-      - 5. Acciones profesionales y personales: up03/05-acciones-profesionales-personales.md
-      - 6. Plan de actuación: up03/06-plan-de-actuacion.md
-      - A03.03. El plan ODS de FestWeb: up03/a0303-plan-ods.md
+      - "Sesión 1 · Los ODS en la actividad profesional":
+          - 2. Introducción: up03/02-introduccion.md
+          - 3. ODS y actividad profesional: up03/03-ods-actividad-profesional.md
+          - A03.01. Detectives de ODS en FestWeb: up03/a0301-detectives-ods.md
+      - "Sesión 2 · Riesgos y oportunidades":
+          - 4. Riesgos y oportunidades: up03/04-riesgos-oportunidades.md
+          - A03.02. Simulador de escenarios en FestWeb: up03/a0302-simulador-escenarios.md
+      - "Sesión 3 · De las acciones al plan":
+          - 5. Acciones profesionales y personales: up03/05-acciones-profesionales-personales.md
+          - 6. Plan de actuación: up03/06-plan-de-actuacion.md
+          - A03.03. El plan ODS de FestWeb: up03/a0303-plan-ods.md
   - UP04:
       - 1. Relación curricular: up04/01-index.md
-      - 2. Introducción: up04/02-introduccion.md
-      - 3. Modelo de producción y consumo: up04/03-modelo-produccion-consumo.md
-      - 4. Economía verde y economía circular: up04/04-economia-verde-circular.md
-      - A04.01. ¿Lineal o circular?: up04/a0401-lineal-o-circular.md
-      - 5. Ecodiseño de productos digitales: up04/05-ecodiseno-productos-digitales.md
-      - A04.02. FestWeb a dieta: up04/a0402-festweb-a-dieta.md
-      - 6. Ciclo de vida del producto: up04/06-ciclo-vida-producto.md
-      - 7. Procesos productivos sostenibles: up04/07-procesos-productivos-sostenibles.md
-      - A04.03. Ciclo de vida y plan de mejora: up04/a0403-ciclo-vida-plan.md
+      - "Sesión 1 · Del modelo lineal al circular":
+          - 2. Introducción: up04/02-introduccion.md
+          - 3. Modelo de producción y consumo: up04/03-modelo-produccion-consumo.md
+          - 4. Economía verde y economía circular: up04/04-economia-verde-circular.md
+          - A04.01. ¿Lineal o circular?: up04/a0401-lineal-o-circular.md
+      - "Sesión 2 · Ecodiseño":
+          - 5. Ecodiseño de productos digitales: up04/05-ecodiseno-productos-digitales.md
+          - A04.02. FestWeb a dieta: up04/a0402-festweb-a-dieta.md
+      - "Sesión 3 · Ciclo de vida y procesos":
+          - 6. Ciclo de vida del producto: up04/06-ciclo-vida-producto.md
+          - 7. Procesos productivos sostenibles: up04/07-procesos-productivos-sostenibles.md
+          - A04.03. Ciclo de vida y plan de mejora: up04/a0403-ciclo-vida-plan.md

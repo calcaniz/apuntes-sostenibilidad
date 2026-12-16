@@ -54,6 +54,9 @@ La **desigualdad**, en cambio, hace referencia a las diferencias existentes entr
 
 Una sociedad puede aumentar su riqueza total y, al mismo tiempo, incrementar la desigualdad si los beneficios se concentran en una parte reducida de la población.
 
+!!! bloque-descriptivo "Dato"
+    En España, el **25,7 %** de la población estaba en riesgo de pobreza o exclusión social en 2025, según la [Encuesta de Condiciones de Vida del INE](https://www.ine.es/dyngs/Prensa/ECV2025.htm). Este indicador se llama **tasa AROPE** y combina los ingresos, las carencias materiales y la falta de empleo en el hogar.
+
 
 !!! salto-pagina-pdf ""
 
@@ -167,6 +170,12 @@ Podemos distinguir diferentes niveles:
 | **Uso** | ¿Puede utilizar servicios adecuados a sus necesidades? | Solo utiliza Internet para tareas muy básicas. |
 | **Resultados** | ¿Obtiene beneficios reales de la tecnología? | No consigue acceder a formación o empleo digital. |
 
+!!! bloque-descriptivo "Dato"
+    - **En el mundo:** unos **2.200 millones de personas** seguían sin usar Internet en 2025, según la [UIT](https://www.itu.int/en/mediacentre/Pages/PR-2025-11-17-Facts-and-Figures.aspx).
+    - **En España:** el 98 % de los hogares con alguna persona de 16 a 74 años tiene conexión de banda ancha, pero solo el **70,9 %** de las personas de esas edades tiene habilidades digitales básicas o avanzadas, según el [INE (2026)](https://www.ine.es/dyngs/Prensa/TICH2026.htm).
+
+    En España la brecha ya no está tanto en el acceso como en las **competencias**.
+
 ### 4.4.1. Causas de la brecha digital
 
 - Falta de recursos económicos.
@@ -222,6 +231,15 @@ Por ejemplo, los subtítulos pueden ayudar a:
 - Personas que están aprendiendo un idioma.
 - Personas situadas en entornos ruidosos.
 
+La referencia internacional son las **Pautas de Accesibilidad para el Contenido Web (WCAG)** del W3C. Se organizan en cuatro principios:
+
+- **Perceptible:** la información puede percibirse de varias formas, como texto, sonido o subtítulos.
+- **Operable:** la interfaz puede manejarse con teclado, ratón o tecnologías de apoyo.
+- **Comprensible:** el contenido y el funcionamiento son claros.
+- **Robusto:** funciona con diferentes navegadores y lectores de pantalla.
+
+En España la accesibilidad es **obligatoria** para las webs del sector público y, desde el 28 de junio de 2025, también para servicios privados como el comercio electrónico o la banca en línea (Ley 11/2023).
+
 !!! bloque-descriptivo "Idea clave"
     La accesibilidad no es una característica opcional destinada a unas pocas personas. Es una condición necesaria para garantizar la igualdad de acceso a los servicios digitales.
 
@@ -254,11 +272,11 @@ Entre los principales riesgos se encuentran:
 - Exposición de información personal.
 - Utilización de datos para finalidades no conocidas.
 
-Una gestión responsable debería aplicar principios como:
+En la Unión Europea, el **Reglamento General de Protección de Datos (RGPD)** obliga a quienes tratan datos personales a aplicar principios como:
 
 - Recopilar únicamente los datos necesarios.
 - Informar de manera comprensible sobre su utilización.
-- Obtener una base legítima para tratarlos.
+- Contar con una base jurídica para tratarlos, como el consentimiento o un contrato.
 - Protegerlos frente a accesos no autorizados.
 - No conservarlos durante más tiempo del necesario.
 - Permitir que las personas ejerzan sus derechos.
@@ -270,7 +288,7 @@ Una gestión responsable debería aplicar principios como:
 
 Las tecnologías digitales permiten compartir información de manera rápida y global. Esto facilita el acceso al conocimiento, pero también puede acelerar la difusión de contenidos falsos, engañosos o manipulados.
 
-La **desinformación** es información falsa o engañosa difundida con la intención de manipular, obtener un beneficio o causar un daño.
+La **desinformación** es información falsa o engañosa difundida con la intención de manipular, obtener un beneficio o causar un daño. Se diferencia de la **información errónea**, que es falsa pero se comparte sin intención de engañar.
 
 Puede provocar:
 
@@ -319,6 +337,9 @@ Los sesgos pueden afectar a sistemas utilizados para seleccionar candidatos, con
 | Reconocimiento que funciona peor con algunos grupos | Aumenta los errores y la discriminación. |
 | Publicidad segmentada de manera opaca | Limita el acceso a oportunidades. |
 | Algoritmo que prioriza contenidos extremos | Favorece la polarización y la desinformación. |
+
+!!! bloque-descriptivo "La inteligencia artificial en la normativa europea"
+    El **Reglamento europeo de Inteligencia Artificial** (Reglamento (UE) 2024/1689) clasifica los sistemas según su riesgo. Los que se usan para seleccionar personal o valorar si se concede un crédito son, en general, de **alto riesgo**: deberán controlar la calidad de sus datos y contar con supervisión humana. Estas obligaciones se aplicarán desde el 2 de diciembre de 2027, tras el aplazamiento aprobado en 2026.
 
 
 ## 4.9. Tecnología y bienestar

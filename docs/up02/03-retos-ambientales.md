@@ -38,6 +38,9 @@ El **clima** es el conjunto de condiciones atmosféricas habituales de una regi�
 
 Que un día haga frío no contradice la existencia del cambio climático. Para estudiar el clima se analizan tendencias observadas durante décadas y en diferentes regiones del planeta.
 
+!!! bloque-descriptivo "Dato"
+    Según la [Organización Meteorológica Mundial](https://wmo.int/news/media-centre/earths-climate-swings-increasingly-out-of-balance), en 2025 la temperatura media del planeta fue unos **1,43 °C** superior a la de 1850-1900. Los once años comprendidos entre 2015 y 2025 son los más cálidos registrados.
+
 
 !!! salto-pagina-pdf ""
 
@@ -108,6 +111,9 @@ El sector digital también está relacionado con el cambio climático porque nec
 
 El impacto climático de una aplicación depende, entre otros factores, de la electricidad consumida, del origen de esa energía, de la cantidad de datos procesados y de los dispositivos necesarios para utilizarla.
 
+!!! bloque-descriptivo "Dato"
+    Según la [Agencia Internacional de la Energía](https://www.iea.org/reports/energy-and-ai/executive-summary), los centros de datos consumieron en 2024 unos **415 TWh**, alrededor del **1,5 %** de la electricidad mundial. Su previsión para 2030 es de unos **945 TWh**, más del doble, en gran parte por la inteligencia artificial.
+
 Sin embargo, las tecnologías digitales también pueden ayudar a controlar consumos, optimizar procesos, reducir desplazamientos y mejorar la gestión de recursos.
 
 
@@ -161,6 +167,9 @@ La pérdida de biodiversidad puede provocar:
 - Dificultades para regular el agua y el clima.
 - Pérdidas económicas en agricultura, pesca y turismo.
 - Desaparición de especies.
+
+!!! bloque-descriptivo "Dato"
+    La [evaluación mundial de la IPBES](https://www.ipbes.net/news/Media-Release-Global-Assessment) (2019) calcula que alrededor de **un millón de especies** animales y vegetales están amenazadas de extinción.
 
 !!! bloque-descriptivo "Pregunta de reflexión"
     Si una especie no tiene una utilidad económica conocida, ¿significa que su desaparición no tiene consecuencias?
@@ -233,6 +242,9 @@ La disponibilidad de agua puede verse afectada por:
 
 La industria tecnológica también utiliza agua en la fabricación de componentes y en determinados sistemas de refrigeración.
 
+!!! bloque-descriptivo "Dato"
+    Según la [OMS y UNICEF](https://www.who.int/news/item/26-08-2025-1-in-4-people-globally-still-lack-access-to-safe-drinking-water---who--unicef), **2.100 millones de personas**, una de cada cuatro, no disponen de agua potable gestionada de forma segura.
+
 ### 3.3.3. El efecto rebote
 
 Una mejora tecnológica puede hacer que una actividad necesite menos recursos. Sin embargo, si esa mejora reduce el coste y provoca un aumento importante de su utilización, parte del ahorro puede desaparecer.
@@ -263,7 +275,7 @@ La contaminación puede producirse cerca del lugar de consumo o trasladarse a ot
 
 ## 3.5. La generación de residuos
 
-Un **residuo** es un material, sustancia u objeto que su propietario desecha o tiene la intención de desechar.
+Un **residuo** es un material, sustancia u objeto que su poseedor desecha, o que tiene la intención o la obligación de desechar.
 
 La generación de residuos aumenta cuando:
 
@@ -276,11 +288,19 @@ La generación de residuos aumenta cuando:
 
 Una gestión inadecuada puede contaminar el suelo, el agua y el aire, además de provocar la pérdida de materiales que podrían volver a utilizarse.
 
+La normativa europea y la española establecen un orden de prioridades, la **jerarquía de residuos**:
+
+1. **Prevenir** que se generen.
+2. **Preparar para la reutilización** lo que todavía puede servir.
+3. **Reciclar** los materiales.
+4. **Valorizar** de otras formas, por ejemplo obteniendo energía.
+5. **Eliminar** en vertedero, como última opción.
+
 !!! salto-pagina-pdf ""
 
 ## 3.6. Los residuos electrónicos
 
-Los **residuos de aparatos eléctricos y electrónicos** incluyen los dispositivos que han llegado al final de su utilización o que han sido descartados.
+Los **residuos de aparatos eléctricos y electrónicos (RAEE)** incluyen los dispositivos que han llegado al final de su utilización o que han sido descartados.
 
 Algunos ejemplos son:
 
@@ -298,6 +318,9 @@ Estos residuos presentan una doble característica:
 
 - Contienen materiales valiosos que pueden recuperarse.
 - Pueden incluir sustancias peligrosas que requieren un tratamiento adecuado.
+
+!!! bloque-descriptivo "Dato"
+    Según el [*Global E-waste Monitor 2024*](https://ewastemonitor.info/the-global-e-waste-monitor-2024/), en 2022 se generaron en el mundo **62 millones de toneladas** de residuos electrónicos y solo el **22,3 %** se recogió y recicló de forma documentada.
 
 ### 3.6.1. Causas de su crecimiento
 

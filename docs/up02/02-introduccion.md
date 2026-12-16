@@ -99,7 +99,7 @@ En este caso, un problema inicialmente ambiental termina produciendo consecuenci
 | Sequía | Reducción del agua disponible. | Dificultad de acceso al agua y a los alimentos. | Pérdidas agrícolas y aumento de precios. |
 | Contaminación | Degradación del aire, agua o suelo. | Enfermedades y reducción de la calidad de vida. | Costes sanitarios y pérdida de productividad. |
 | Residuos electrónicos | Contaminación y pérdida de materiales. | Riesgos para las personas trabajadoras y las comunidades. | Desaprovechamiento de materias primas valiosas. |
-| Brecha digital | Mayor consumo derivado de infraestructuras desiguales. | Exclusión de personas sin acceso o competencias. | Menores oportunidades laborales y empresariales. |
+| Brecha digital | Más redes y dispositivos para ampliar el acceso, con su consumo y sus residuos. | Exclusión de personas sin acceso o competencias. | Menores oportunidades laborales y empresariales. |
 
 !!! bloque-descriptivo "Pregunta de reflexión"
     Si los efectos de un problema afectan de manera diferente a cada persona, ¿puede considerarse sostenible una solución que mejore el medioambiente, pero aumente la desigualdad?

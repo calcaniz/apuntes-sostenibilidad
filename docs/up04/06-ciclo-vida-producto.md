@@ -25,7 +25,7 @@ flowchart LR
     D --> E["Retirada, reutilización<br>o recuperación"]
     E -. "Nuevo ciclo" .-> A
 
-    classDef ciclo fill:#ff9944,stroke:#81501c,color:#ffffff,stroke-width:2px;
+    classDef ciclo fill:#ff9944,stroke:#81501c,color:#3d260d,stroke-width:2px;
     classDef final fill:#ffe4cc,stroke:#81501c,color:#3d260d,stroke-width:2px;
 
     class A,B,C,D ciclo;
@@ -101,7 +101,7 @@ Debemos indicar qué producto estamos analizando y qué servicio proporciona.
 
 No sería suficiente analizar «una página web». Tendríamos que concretar, por ejemplo:
 
-> Plataforma FestWeb para consultar y gestionar información sobre festivales durante un curso académico.
+> Plataforma FestWeb para consultar y gestionar información sobre eventos durante un año.
 
 Esto permite establecer unos límites claros para el análisis.
 

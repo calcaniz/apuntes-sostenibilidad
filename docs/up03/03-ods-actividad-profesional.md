@@ -42,6 +42,7 @@ Muchas metas están pensadas para los gobiernos, pero algunas se relacionan clar
 | **12.2** { .table-main-column .table-bg-principal .table-cl-secundario } | Lograr la gestión sostenible y el uso eficiente de los recursos naturales. | Reducir el peso de las páginas y el consumo de recursos. |
 | **12.5** { .table-main-column .table-bg-principal .table-cl-secundario } | Reducir considerablemente la generación de residuos mediante prevención, reducción, reciclado y reutilización. | Alargar la vida útil de los equipos. |
 | **12.6** { .table-main-column .table-bg-principal .table-cl-secundario } | Alentar a las empresas a adoptar prácticas sostenibles e informar sobre su sostenibilidad. | Medir y comunicar los resultados del plan. |
+| **12.8** { .table-main-column .table-bg-principal .table-cl-secundario } | Asegurar que las personas tengan la información necesaria para llevar un estilo de vida sostenible. | Información ambiental clara y comprobable, sin *greenwashing*. |
 | **16.10** { .table-main-column .table-bg-principal .table-cl-secundario } | Garantizar el acceso público a la información y proteger las libertades fundamentales. | Privacidad y protección de datos. |
 | **17.17** { .table-main-column .table-bg-principal .table-cl-secundario } | Fomentar las alianzas entre el sector público, el privado y la sociedad civil. | Colaboración con administraciones y entidades sociales. |
 

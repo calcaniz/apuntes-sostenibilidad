@@ -19,7 +19,7 @@ flowchart LR
     C --> D["4. Consumir<br>y utilizar"]
     D --> E["5. Desechar<br>como residuo"]
 
-    classDef proceso fill:#ff9944,stroke:#81501c,color:#ffffff,stroke-width:2px;
+    classDef proceso fill:#ff9944,stroke:#81501c,color:#3d260d,stroke-width:2px;
     classDef residuo fill:#ffe4cc,stroke:#81501c,color:#3d260d,stroke-width:2px;
 
     class A,B,C,D proceso;
