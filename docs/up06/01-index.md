@@ -49,9 +49,11 @@ Es la última unidad del módulo y reúne todo lo anterior: los criterios ASG y 
 
 La unidad se trabaja con **aula invertida**. Las 7 horas incluyen 4 tutorías colectivas de 1 hora y unas 3 horas de trabajo autónomo.
 
-| Sesión { .table-full-container .table-content .table-bg-principal .table-cl-secundario } | Antes de la sesión { .table-bg-principal .table-cl-secundario } | Actividad en la tutoría colectiva { .table-bg-principal .table-cl-secundario } | Criterios { .table-bg-principal .table-cl-secundario } |
+Tiene una **única actividad calificable**, la [A06.01. Plan de sostenibilidad de FestWeb](a0601-plan-sostenibilidad.md). Se elabora a lo largo de las cuatro sesiones: en cada una se añade una parte del plan.
+
+| Sesión { .table-full-container .table-content .table-bg-principal .table-cl-secundario } | Antes de la sesión { .table-bg-principal .table-cl-secundario } | Parte del plan que se elabora { .table-bg-principal .table-cl-secundario } | Criterios { .table-bg-principal .table-cl-secundario } |
 |---|---|---|---|
-| **Sesión 1** { .table-main-column .table-bg-principal .table-cl-secundario } | Vídeo de los apartados 2, 3 y 4 | A06.01. FestWeb bajo la lupa | CE06-a y CE06-b |
-| **Sesión 2** { .table-main-column .table-bg-principal .table-cl-secundario } | Vídeo de los apartados 5 y 6 | A06.02. Del asunto a la acción | CE06-c y CE06-d |
-| **Sesión 3** { .table-main-column .table-bg-principal .table-cl-secundario } | Vídeo del apartado 7 y búsqueda de un informe real | A06.03. El informe de sostenibilidad (redacción) | CE06-e |
-| **Sesión 4** { .table-main-column .table-bg-principal .table-cl-secundario } | Terminar el informe y preparar la defensa | A06.03. El informe de sostenibilidad (defensa) | CE06-e |
+| **Sesión 1** { .table-main-column .table-bg-principal .table-cl-secundario } | Vídeo de los apartados 2, 3 y 4 | Grupos de interés, materialidad y prioridades | CE06-a y CE06-b |
+| **Sesión 2** { .table-main-column .table-bg-principal .table-cl-secundario } | Vídeo de los apartados 5 y 6 | Análisis del plan actual, huella, métricas y acciones | CE06-c y CE06-d |
+| **Sesión 3** { .table-main-column .table-bg-principal .table-cl-secundario } | Vídeo del apartado 7 | Redacción del plan | CE06-e |
+| **Sesión 4** { .table-main-column .table-bg-principal .table-cl-secundario } | Terminar la redacción y preparar la defensa | Defensa y entrega | CE06-e |

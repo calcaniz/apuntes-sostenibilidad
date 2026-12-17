@@ -55,4 +55,4 @@ Hasta ahora conocíamos FestWeb como aplicación. En esta unidad analizaremos la
 !!! bloque-descriptivo "Fíjate en los objetivos"
     Un plan que no ayuda a la empresa a conseguir sus objetivos acaba en un cajón. Al analizar cada asunto, pregúntate siempre: ¿qué tiene que ver con lo que FestWeb quiere lograr?
 
-El expediente completo, con todos los datos, está en la actividad A06.01.
+El expediente completo, con todos los datos, está en la actividad de la unidad, la A06.01.

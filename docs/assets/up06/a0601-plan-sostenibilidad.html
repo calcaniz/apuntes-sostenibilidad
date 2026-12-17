@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Del asunto a la acción · A06.02</title>
+<title>Plan de sostenibilidad de FestWeb · A06.01</title>
 <style>
 :root{
   --principal:#ff9944; --secundario:#81501c; --claro:#fdf4e9; --borde:#d9c9b6;
@@ -108,7 +108,7 @@ fieldset{min-width:0}.miembros{grid-template-columns:repeat(auto-fit,minmax(170p
 </head>
 <body>
 <header>
-  <h1><span aria-hidden="true">🎯</span> A06.02 · Del asunto a la acción</h1>
+  <h1><span aria-hidden="true">📘</span> A06.01 · Plan de sostenibilidad de FestWeb</h1>
   <div class="prog"><span class="puntos" id="puntos">0 puntos</span><span id="progTxt"></span><div class="barra"><i id="progBar"></i></div></div>
 </header>
 <div class="aviso" id="avisoSto" hidden>El navegador no permite guardar el progreso. No cierres esta página hasta descargar los informes.</div>
@@ -129,23 +129,66 @@ const DOS=[
  ["Plantilla",["Guardias todos los fines de semana de mayo a septiembre, sin compensación ni turnos escritos.","3 personas dejaron la empresa en un año (25 %). Dos citaron las guardias.","6 horas de formación por persona al año.","3 mujeres en la plantilla: ninguna en desarrollo. No se publican las franjas salariales de las ofertas."]],
  ["Proveedores y clientes",["8 proveedores principales. Solo 1 evaluado con criterios ASG.","310 reclamaciones al año. La mayoría, porque no llega el correo con la entrada. Respuesta media: <b>6 días</b>.","La oficina gasta 4 paquetes de papel y tiene un consumo de agua mínimo."]]
 ];
-const ASUNT=["Accesibilidad de la web","Datos personales recogidos y conservados","Comunicación de incidentes de seguridad","Guardias, descanso y rotación de personal","Electricidad y alojamiento","Desplazamientos en coche","Vida útil y retirada de los equipos","Igualdad y transparencia salarial","Reclamaciones y atención al público","Evaluación de proveedores"];
-const TIP=["S","G","G","S","A","A","A","S","S","G"];
-const prio=o=>{const e=previo("A06.01"); return ((e&&e.fo&&e.fo.prio)||[]);};
-const LAB={id:"A06.02",titulo:"Del asunto a la acción",up:"UP06",icono:"🎯",
-previos:[{id:"A06.01",resumen:e=>{const p=((e.fo&&e.fo.prio)||[]).map(x=>x.a).filter(Boolean); return p.length?"vuestras prioridades son "+p.join("; ")+".":"no tiene prioridades elegidas.";},sin:"Podéis cargar su expediente más abajo o elegir los asuntos a mano."}],
-situacion:`<p><b>El encargo.</b> Resulta que FestWeb ya tenía un plan de sostenibilidad. Lo encargó hace dos años y nadie sabe si ha servido para algo. Os piden <b>revisarlo, calcular la huella de la empresa y proponer acciones nuevas</b> que se puedan medir.</p>`,
-billete:[
- {p:"¿Sobre qué debe actuar una buena acción?",o:["Sobre el síntoma más visible","Sobre la causa del problema","Sobre lo que hace la competencia"],c:1,e:"Si solo se trata el síntoma, el problema vuelve."},
- {p:"FestWeb no está obligada a informar. ¿Qué estándar le encaja mejor?",o:["El estándar voluntario europeo (VS)","Los ESRS completos","Ninguno, no puede usar estándares"],c:0,e:"Está pensado para empresas no obligadas. También podría utilizar GRI."},
- {p:"El consumo total sube, pero el consumo por entrada baja. ¿Qué hay que publicar?",o:["Solo el consumo por entrada","Solo el total","Los dos datos"],c:2,e:"Publicar únicamente el dato favorable es una forma de greenwashing."},
- {p:"Una acción cuesta 1.200 € y ahorra 2.400 € al año. ¿Cuándo se recupera?",o:["En 2 años","En 6 meses","En 2 meses"],c:1,e:"1.200 ÷ 2.400 = 0,5 años."},
- {p:"¿Cuál es una mala métrica?",o:["Porcentaje de incidentes comunicados a tiempo","Errores de accesibilidad en las páginas principales","Número de charlas impartidas"],c:2,e:"Mide el esfuerzo, no el resultado."}],
-individual:"Elige una de vuestras acciones. Explica qué causa ataca, por qué el indicador demuestra que funciona, qué estándar lo respalda y qué podría hacer que fracasara.",
+const ASUN=[
+ ["acc","Accesibilidad de la web","S",[3,4],[3,4],"Mirad a quién se excluye y qué exigen los nuevos pliegos.","Excluye a personas de un servicio y deja a la empresa fuera de los contratos públicos."],
+ ["pri","Datos personales recogidos y conservados","G",[3,4],[3,4],"Se pide el DNI a 60.000 personas y nunca se borra.","Afecta a un derecho de miles de personas y puede acabar en sanción y en pérdida de confianza."],
+ ["inc","Comunicación de incidentes de seguridad","G",[3,4],[3,4],"Se vieron 1.200 correos durante tres días y no se avisó a nadie.","Callar un incidente impide que las personas se protejan y agrava la responsabilidad de la empresa."],
+ ["gua","Guardias, descanso y rotación de personal","S",[3,4],[3,4],"Buscad el porcentaje de personas que se han ido y el tercer objetivo del año.","Perjudica la salud de la plantilla y va en contra del objetivo de perder menos personal."],
+ ["ene","Electricidad y alojamiento","A",[2,3],[3,3],"Pensad en el objetivo de costes: se paga una capacidad que se usa al 22 %.","El impacto es moderado, pero hay un ahorro claro que ayuda a cumplir un objetivo."],
+ ["via","Desplazamientos en coche","A",[2,3],[1,2],"Son 18.000 km: calculadlos con 0,17 kg por km. ¿Cuánto cuesta el combustible al lado de 780.000 €?","Son la mayor fuente de emisiones de la empresa, aunque pesen poco en las cuentas. Es un caso dudoso: lo importante es vuestro argumento."],
+ ["equ","Vida útil y retirada de los equipos","A",[2,3],[2,3],"Hay 3 portátiles sin borrar en un armario.","Se mezclan un impacto ambiental moderado y un riesgo con los datos que siguen guardados."],
+ ["igu","Igualdad y transparencia salarial","S",[3,4],[2,3],"Fijaos en cuántas mujeres hay en desarrollo.","Afecta a derechos de las personas y dificulta atraer a profesionales."],
+ ["rec","Reclamaciones y atención al público","S",[2,3],[3,3],"310 personas esperan 6 días. ¿Qué harán los organizadores al renovar?","No es un daño grave, pero puede hacer que se pierdan clientes."],
+ ["pro","Evaluación de proveedores","G",[2,3],[2,3],"Solo se conoce el comportamiento de 1 de los 8.","La empresa no sabe qué impactos contrata. Conviene empezar por los proveedores que más pesan."],
+ ["pap","Papel de la oficina","A",[1,1],[1,1],"Son cuatro paquetes al año.","Es muy visible, pero casi no pesa en una empresa web."],
+ ["agu","Agua de la oficina","A",[1,1],[1,1],"El expediente indica un consumo mínimo.","No es relevante en esta actividad. Sí podría serlo en el centro de datos del proveedor."]];
+const ASG={A:"Ambiental",S:"Social",G:"Gobernanza"};
+const asu=n=>ASUN.find(x=>x[1]===n);
+const mate=(o,n)=>{const x=asu(n),r=x&&((o.mz.mat||{})[x[0]]); return !!(r&&r.ok&&Math.max(r.a,r.b)>=3);};
+const SEC=[
+ ["Resumen",250,"Escribidlo al final. En unas diez líneas: qué empresa es, qué asuntos importan, qué se hará y qué se espera conseguir."],
+ ["La empresa",200,"Actividad, tamaño, objetivos del año y periodo que cubre el informe."],
+ ["Grupos de interés",200,"Quiénes son, qué esperan y cómo se les ha escuchado o se les escuchará."],
+ ["Asuntos materiales",250,"Cómo habéis puntuado y qué ha quedado fuera. Las fichas de las cuatro prioridades se añaden solas al plan."],
+ ["Situación actual",200,"Indicadores con su valor de partida, unidad y año. La tabla de la huella se añade sola: comentad qué dice."],
+ ["Plan de acción",300,"Cómo se ordenan las acciones en el tiempo y por qué. Las fichas de las acciones se añaden solas al plan."],
+ ["Lo que falta",150,"Datos que no tenéis, problemas sin resolver y límites del plan."],
+ ["Método",150,"Factores utilizados, qué es estimado y qué estándar habéis seguido."]];
+const GEN=/(100\s?% (verde|sostenible|ecol[oó]gic)|\beco-?friendly|empresa verde|web verde|respetuos[oa]s? con el (medio|planeta)|somos (neutros|sostenibles)|neutr[oa]s? en carbono|cero impacto|l[ií]der(es)? en sostenibilidad|comprometid[oa]s? con el planeta)/i;
+const prios=o=>((o.fo.prio)||[]).filter(x=>x.a);
+const accs=o=>((o.fo.acc)||[]).filter(x=>x.x);
+const LAB={id:"A06.01",titulo:"Plan de sostenibilidad de FestWeb",up:"UP06",icono:"📘",docEnInforme:true,
+situacion:`<p><b>El encargo.</b> FestWeb, S. L. tiene un plan de sostenibilidad de hace dos años que nadie sabe si ha servido. Os contrata para <b>analizarlo y elaborar uno nuevo</b>: grupos de interés, asuntos materiales, huella, acciones, métricas e informe.</p><p>Es la única actividad de la unidad y dura cuatro sesiones. Cada sesión empieza donde terminó la anterior: <b>descargad el expediente</b> (abajo) al terminar cada día.</p>`,
+individual:"¿Qué parte del plan has elaborado tú? Señala su punto más débil, explica cómo lo mejorarías con más tiempo y di qué aplicarás de este módulo en tu primer trabajo.",
+documento:{titulo:"Plan de sostenibilidad",archivo:"Plan_FestWeb",
+ lineas:o=>{const L=[],t=(x,s,b,i)=>L.push({t:x,s,b,i}),F=TIPOS.form.filas(T_("red"),o),H=T_("hue"),hok=TIPOS.calc.pasos(H,o).every(p=>TIPOS.calc.ok(H,o,p));
+  t("Plan de sostenibilidad",18,1); t("FestWeb, S. L.",14,1); t("Caso práctico con datos inventados.",9);
+  SEC.forEach((s,i)=>{t(""); t((i+1)+". "+s[0],13,1); String((F[i]||{}).x||"(pendiente)").split(/\n+/).forEach(p=>t(p,10.5));
+   if(i===3)prios(o).forEach((p,k)=>{t("Prioridad "+(k+1)+": "+p.a,10,1,2); t("Dato: "+(p.d||"-"),10,0,4); t("Grupo de interés: "+(p.g||"-"),10,0,4); t("Objetivo de la empresa: "+(p.o||"-"),10,0,4); t("Riesgo: "+(p.r||"-"),10,0,4); t("Oportunidad: "+(p.p||"-"),10,0,4);});
+   if(i===4){if(hok){t("Huella de carbono estimada (factores orientativos):",10,1,2); [["Alcance 2. Electricidad de la oficina","2.477 kg CO2e"],["Alcance 3. Alojamiento","1.342 kg CO2e"],["Alcance 3. Desplazamientos","3.060 kg CO2e"],["Alcance 3. Fabricación de equipos","875 kg CO2e"],["Total","7.753 kg CO2e (32 g por entrada vendida)"]].forEach(x=>t(x[0]+": "+x[1],10,0,4));} else t("(Huella pendiente de calcular en la pestaña 6)",10,0,2);}
+   if(i===5)accs(o).forEach((a,k)=>{t("Acción "+(k+1)+": "+a.x,10,1,2); t("Asunto: "+(a.a||"-")+" · Tipo: "+(a.t||"-"),10,0,4); t("Causa: "+(a.c||"-"),10,0,4); t("Responsable: "+(a.r||"-")+" · Plazo: "+(a.z||"-")+" · Recursos: "+(a.u||"-"),10,0,4); t("Indicador: "+(a.i||"-")+" · De "+(a.p||"-")+" a "+(a.o||"-")+" · Estándar: "+(a.e||"-"),10,0,4); t("Grupo de interés: "+(a.g||"-"),10,0,4);});});
+  return L;}},
 tabs:[
- {id:"bil",t:"Billete de entrada",tipo:"billete"},
- {id:"dos",t:"El expediente",tipo:"dossier",intro:`<p>Los mismos datos de la A06.01, para consultarlos mientras trabajáis.</p>`,fichas:DOS},
- {id:"pla",t:"El plan antiguo",tipo:"clas",intro:`<p>Estas son nueve frases del plan que FestWeb tenía guardado. Indicad <b>cuál es el fallo principal</b> de cada una. Cuidado: hay alguna que está bien.</p>`,
+ {id:"dos",t:"El expediente",tipo:"dossier",intro:`<p>Datos de la empresa. Repartíos las fichas y resumid al grupo lo que habéis leído. Podéis volver aquí en cualquier momento. Es un caso inventado.</p>`,fichas:DOS},
+ {id:"gru",t:"Grupos de interés",tipo:"clas",intro:`<p>Para cada grupo, elegid su <b>expectativa principal</b> y <b>cómo conviene relacionarse</b> con él según su influencia y su interés. En algunos casos se acepta más de una relación.</p>`,
+  campos:[{k:"e",l:"Expectativa",ops:{des:"Descanso, horario claro y formación",uso:"Comprar sin barreras y sin ayuda",cum:"Cumplir los requisitos del pliego",fia:"Que la web no falle el día del evento",ent:"Recibir la entrada y una respuesta rápida",pag:"Cobrar a tiempo y tener una relación estable",ley:"Que se protejan los datos y se comuniquen los incidentes",rui:"Que los eventos no molesten"}},{k:"r",l:"Relación",ops:{ger:"Gestionar de cerca (influencia e interés altos)",sat:"Mantener satisfecho (influencia alta, interés bajo)",inf:"Mantener informado (influencia baja, interés alto)",seg:"Seguir de lejos (influencia e interés bajos)"}}],
+  items:[
+   {t:"Plantilla de FestWeb",sol:{e:"des",r:"ger"},why:"Sin sus 12 personas no hay servicio, y su vida diaria depende de la empresa."},
+   {t:"Ayuntamientos clientes",sol:{e:"cum",r:"ger"},why:"Suponen el 40 % de los ingresos y sus concursos exigen accesibilidad."},
+   {t:"Organizadores de eventos privados",sol:{e:"fia",r:"ger"},why:"Pagan el servicio y un fallo les arruina el evento.",pista:"¿Qué es lo peor que les puede pasar?"},
+   {t:"Público que compra entradas",sol:{e:"ent",r:["inf","ger"]},why:"Cada persona influye poco, pero son 60.000 y lo notan todo. Por eso hay argumentos para las dos respuestas.",pista:"Revisad las reclamaciones."},
+   {t:"Asociación de personas ciegas",sol:{e:"uso",r:["inf","ger"]},why:"Hoy tiene poca influencia: nadie le ha contestado. Pero es un grupo muy afectado y conviene que participe en la solución."},
+   {t:"Agencia Española de Protección de Datos",sol:{e:"ley",r:"sat"},why:"Puede sancionar, aunque no siga el día a día de la empresa.",pista:"¿Tiene poder? ¿Está pendiente de FestWeb cada semana?"},
+   {t:"Proveedor de alojamiento",sol:{e:"pag",r:["sat","seg"]},why:"FestWeb es un cliente pequeño para él, pero depende de su servicio."},
+   {t:"Vecindario cercano a los eventos",sol:{e:"rui",r:["seg","inf"]},why:"FestWeb no organiza los eventos. Es un grupo afectado de forma indirecta."}]},
+ {id:"mat",t:"Materialidad",tipo:"matriz",intro:`<p>Puntuad de 1 a 4 cada asunto. Primero, <b>el impacto</b> que causa FestWeb. Después, <b>el efecto financiero</b> que puede tener en la empresa. Buscad la prueba en el expediente antes de puntuar: se acepta un margen, pero no cualquier valor.</p>`,
+  items:ASUN.map(x=>({id:x[0],t:x[1]+" ("+ASG[x[2]].toLowerCase()+")",a:x[3],b:x[4],ev:x[5],why:x[6]}))},
+ {id:"prio",enDoc:1,t:"Prioridades",tipo:"form",n:4,nombre:()=>i=>"Prioridad "+(i+1),
+  intro:`<p>FestWeb no puede abordarlo todo. Elegid <b>cuatro asuntos materiales</b> y defended la elección. Debe haber al menos uno ambiental, uno social y uno de gobernanza.</p>`,
+  campos:[{k:"a",t:"Asunto material",tipo:"sel",ops:ASUN.map(x=>x[1])},{k:"o",t:"Objetivo de la empresa relacionado",tipo:"sel",ops:["Tres contratos públicos más","Reducir costes un 10 %","Perder menos personal","Ninguno directo: se elige por el daño que causa"]},{k:"g",t:"Grupo de interés más afectado y qué espera",min:20},{k:"d",t:"Dato del expediente que lo demuestra",min:15,re:/\d/,msg:"un dato con número"},{k:"r",t:"Riesgo si no se hace nada",tipo:"area",min:30},{k:"p",t:"Oportunidad si se resuelve",tipo:"area",min:30}],
+  chk:(a,F,i,o)=>[{ok:!a.a||mate(o,a.a),txt:"El asunto debe haber resultado material en vuestra matriz (pestaña 3)"},{ok:!a.a||!F.some((b,j)=>j!==i&&b.a===a.a),txt:"Los asuntos no se pueden repetir"}],
+  glob:F=>["A","S","G"].map(k=>({ok:F.some(a=>a.a&&asu(a.a)[2]===k),txt:"Al menos un asunto "+({A:"ambiental",S:"social",G:"de gobernanza"})[k]}))},
+ {id:"pla",t:"El plan actual",tipo:"clas",intro:`<p>FestWeb tiene un plan de sostenibilidad de hace dos años. Antes de rehacerlo, analizadlo. Estas son nueve de sus frases. Indicad <b>cuál es el fallo principal</b> de cada una. Cuidado: hay alguna que está bien.</p>`,
   campos:[{k:"f",l:"Valoración",ops:{conc:"No dice qué se va a hacer",base:"Falta el valor de partida",quien:"Faltan responsable y plazo",mat:"No responde a un asunto material",esf:"Mide el esfuerzo, no el resultado",cre:"Afirmación que no se puede sostener",ok:"Está bien planteada"}}],
   items:[
    {t:"«FestWeb trabajará para ser una empresa más sostenible cada día».",sol:{f:"conc"},why:"Es una intención. No hay ninguna acción."},
@@ -157,7 +200,7 @@ tabs:[
    {t:"«Éxito en formación: este año hemos organizado dos charlas sobre accesibilidad».",sol:{f:"esf"},why:"¿Cambió algo después? Habría que medir, por ejemplo, los errores en las páginas nuevas."},
    {t:"«Cada persona tendrá como máximo una guardia al mes, compensada con un día libre, desde abril. Responsable: dirección. Partida: 4 al mes».",sol:{f:"ok"},why:"Se puede comprobar y ataca una causa real de la rotación."},
    {t:"«Nuestra web es la plataforma más ecológica del mercado».",sol:{f:"cre"},why:"No hay ninguna comparación ni dato que lo demuestre. Es publicidad engañosa."}]},
- {id:"hue",t:"La huella de FestWeb",tipo:"calc",intro:`<p>El plan antiguo decía «neutros en carbono». Calculad la huella real con los datos del expediente.</p>`,
+ {id:"hue",t:"La huella",tipo:"calc",intro:`<p>El plan antiguo decía «neutros en carbono». Calculad la huella real con los datos del expediente.</p>`,
   datos:[["Electricidad","0,258 kg/kWh","oficina: 9.600 kWh · alojamiento: 5.200 kWh"],["Coche","0,17 kg/km","18.000 km al año"],["Fabricar un portátil","250 kg","3,5 portátiles al año"],["Entradas vendidas","240.000","al año"]],
   pasos:[
    {id:"o",t:"Alcance 2. Electricidad de la oficina",u:"kg CO₂e",sol:()=>2476.8,pista:"9.600 × 0,258."},
@@ -169,7 +212,7 @@ tabs:[
    {id:"m",t:"Ahorro si las instalaciones de lectores se hacen sin viajar (la mitad de los km)",u:"kg CO₂e",sol:()=>1530,pista:"9.000 km × 0,17."},
    {id:"e",t:"Reducción del total con esa medida",u:"%",sol:()=>19.7,pista:"1.530 ÷ total × 100."}],
   conclusion:{p:"¿Qué debe decir FestWeb sobre su huella?",o:["«Emitimos unas 7,8 toneladas al año. Lo primero que reduciremos serán los viajes»","«Somos neutros gracias a nuestro proveedor»","«Nuestra huella es tan pequeña que no hace falta medirla»"],c:0,e:"Da la cifra, reconoce el problema y anuncia una acción sobre lo que más pesa.",no:"Comparad la frase con los cálculos que acabáis de hacer."}},
- {id:"met",t:"Cada métrica, su norma",tipo:"clas",intro:`<p>Relacionad cada métrica con su estándar <b>GRI</b> y con el apartado del <b>estándar voluntario europeo (VS)</b>. La tabla está en el apartado 6.2.</p>`,
+ {id:"met",t:"Métricas",tipo:"clas",intro:`<p>Relacionad cada métrica con su estándar <b>GRI</b> y con el apartado del <b>estándar voluntario europeo (VS)</b>. La tabla está en el apartado 6.2.</p>`,
   campos:[{k:"g",l:"GRI",ops:{g102:"GRI 102 · Cambio climático",g103:"GRI 103 · Energía",g306:"GRI 306 · Residuos",g403:"GRI 403 · Salud y seguridad",g404:"GRI 404 · Formación",g405:"GRI 405 · Diversidad e igualdad",g418:"GRI 418 · Privacidad del cliente",no:"No la incluye: métrica propia"}},{k:"v",l:"Estándar voluntario",ops:{b3:"B3 · Energía y emisiones",b7:"B7 · Recursos y residuos",b8:"B8 · Plantilla",b9:"B9 · Salud y seguridad",b10:"B10 · Salarios y formación",no:"No la incluye: métrica propia"}}],
   items:[
    {t:"kWh consumidos al año y porcentaje de origen renovable",sol:{g:"g103",v:"b3"},why:"La energía se mide en kWh. Las emisiones van aparte."},
@@ -180,12 +223,20 @@ tabs:[
    {t:"Accidentes de trabajo en el año",sol:{g:"g403",v:"b9"},why:"Las bajas relacionadas con el estrés también merecen seguimiento."},
    {t:"Incidentes con datos personales y porcentaje comunicado a tiempo",sol:{g:"g418",v:"no"},why:"El módulo básico voluntario no tiene un apartado de privacidad. Como es un asunto material, se añade una métrica propia."},
    {t:"Errores WCAG en las cinco páginas principales",sol:{g:"no",v:"no"},why:"Ningún estándar pide este dato concreto, pero para FestWeb es fundamental. Se define una métrica propia y se explica cómo se calcula."}]},
- {id:"acc",t:"Nuestras acciones",tipo:"form",n:4,nombre:()=>i=>"Acción "+(i+1),
-  intro:`<p>Proponed <b>una acción para cada una de vuestras cuatro prioridades</b>. Si habéis cargado la A06.01, el asunto aparece ya elegido.</p><p>Podéis repartíroslas y revisarlas después entre todos: ¿la entendería alguien que no ha estado en clase?</p>`,
-  inicial:(o,i)=>{const p=prio(o)[i]; return p&&p.a&&ASUNT.includes(p.a)?{a:p.a}:{};},
-  campos:[{k:"a",t:"Asunto material",tipo:"sel",ops:ASUNT},{k:"t",t:"Tipo de acción",tipo:"sel",ops:["Evitar","Reducir","Reparar","Aprovechar una oportunidad"]},{k:"c",t:"Causa del problema",tipo:"area",min:25},{k:"x",t:"Acción concreta",tipo:"area",min:40},{k:"r",t:"Responsable",min:5,ph:"Persona coordinadora de desarrollo"},{k:"u",t:"Recursos (horas, dinero, ayuda externa)",min:8,re:/\d/,msg:"al menos una cantidad"},{k:"z",t:"Plazo",min:4,re:PLAZO,msg:"una fecha o un periodo",ph:"Antes de junio de 2027"},{k:"i",t:"Indicador",min:15,ph:"Guardias por persona y mes"},{k:"p",t:"Valor de partida",min:1,ph:"4, o «sin datos: se medirá en enero»"},{k:"o",t:"Valor objetivo",min:1,re:/\d/,msg:"un número",ph:"1"},{k:"e",t:"Estándar",tipo:"sel",ops:["GRI 102 / B3","GRI 103 / B3","GRI 306 / B7","GRI 401 / B8","GRI 403 / B9","GRI 404 / B10","GRI 405 / B8 y B10","GRI 418 / métrica propia","Métrica propia"]},{k:"g",t:"Grupo de interés que debe notarlo",min:6}],
-  chk:(a,F,i)=>[{ok:!a.a||!F.some((b,j)=>j!==i&&b.a===a.a),txt:"Cada acción responde a un asunto diferente"},{ok:!tx(a.o)||tx(a.o)!==tx(a.p),txt:"El objetivo debe ser distinto del valor de partida"}],
-  glob:F=>[...["A","S","G"].map(k=>({ok:F.some(a=>TIP[ASUNT.indexOf(a.a)]===k),txt:"Al menos una acción "+({A:"ambiental",S:"social",G:"de gobernanza"})[k]})),{ok:new Set(F.map(a=>tx(a.r).toLowerCase()).filter(Boolean)).size>=3,txt:"Al menos tres responsables distintos"}]}
+ {id:"acc",enDoc:1,t:"Acciones",tipo:"form",n:4,nombre:()=>i=>"Acción "+(i+1),
+  intro:`<p>Proponed <b>una acción para cada una de vuestras cuatro prioridades</b>. El asunto de cada acción aparece ya elegido a partir de vuestras prioridades.</p><p>Podéis repartíroslas y revisarlas después entre todos: ¿la entendería alguien que no ha estado en clase?</p>`,
+  inicial:(o,i)=>{const p=(o.fo.prio||[])[i]; return p&&p.a?{a:p.a}:{};},
+  campos:[{k:"a",t:"Asunto material",tipo:"sel",ops:ASUN.map(x=>x[1])},{k:"t",t:"Tipo de acción",tipo:"sel",ops:["Evitar","Reducir","Reparar","Aprovechar una oportunidad"]},{k:"c",t:"Causa del problema",tipo:"area",min:25},{k:"x",t:"Acción concreta",tipo:"area",min:40},{k:"r",t:"Responsable",min:5,ph:"Persona coordinadora de desarrollo"},{k:"u",t:"Recursos (horas, dinero, ayuda externa)",min:8,re:/\d/,msg:"al menos una cantidad"},{k:"z",t:"Plazo",min:4,re:PLAZO,msg:"una fecha o un periodo",ph:"Antes de junio de 2027"},{k:"i",t:"Indicador",min:15,ph:"Guardias por persona y mes"},{k:"p",t:"Valor de partida",min:1,ph:"4, o «sin datos: se medirá en enero»"},{k:"o",t:"Valor objetivo",min:1,re:/\d/,msg:"un número",ph:"1"},{k:"e",t:"Estándar",tipo:"sel",ops:["GRI 102 / B3","GRI 103 / B3","GRI 306 / B7","GRI 401 / B8","GRI 403 / B9","GRI 404 / B10","GRI 405 / B8 y B10","GRI 418 / métrica propia","Métrica propia"]},{k:"g",t:"Grupo de interés que debe notarlo",min:6}],
+  chk:(a,F,i,o)=>[{ok:!a.a||mate(o,a.a),txt:"El asunto debe ser material en vuestra matriz (pestaña 3)"},{ok:!a.a||!F.some((b,j)=>j!==i&&b.a===a.a),txt:"Cada acción responde a un asunto diferente"},{ok:!tx(a.o)||tx(a.o)!==tx(a.p),txt:"El objetivo debe ser distinto del valor de partida"}],
+  glob:F=>[...["A","S","G"].map(k=>({ok:F.some(a=>a.a&&asu(a.a)[2]===k),txt:"Al menos una acción "+({A:"ambiental",S:"social",G:"de gobernanza"})[k]})),{ok:new Set(F.map(a=>tx(a.r).toLowerCase()).filter(Boolean)).size>=3,txt:"Al menos tres responsables distintos"}]},
+ {id:"red",enDoc:1,t:"Redacción del plan",tipo:"form",n:SEC.length,nombre:()=>i=>(i+1)+". "+SEC[i][0],
+  intro:o=>{return '<p>Repartíos los apartados. Escribid con frases cortas, para alguien que no conoce la empresa. Al menos <b>seis cifras</b> en todo el informe, con su unidad.</p><p>No copiéis las tablas: <b>las prioridades, la huella y las acciones se añaden solas</b> al plan, en su apartado.</p>';},_x:o=>{const p=prios(),a=accs(); return '<p>Repartíos los apartados. Escribid con frases cortas, para alguien que no conoce la empresa. Al menos <b>seis cifras</b> en todo el informe, con su unidad.</p>'+(p.length||a.length?'<details><summary>Material recuperado de las actividades anteriores</summary>'+(p.length?'<p><b>Prioridades:</b></p><ul>'+p.map(x=>'<li>'+esc(x.a)+": "+esc(x.d)+'</li>').join("")+'</ul>':"")+(a.length?'<p><b>Acciones:</b></p><ul>'+a.map(x=>'<li>'+esc(x.x)+" ("+esc(x.r)+", "+esc(x.z)+'). '+esc(x.i)+": de "+esc(x.p)+" a "+esc(x.o)+'.</li>').join("")+'</ul>':"")+'</details>':aviso("neutro","No se han encontrado las actividades anteriores. Podéis cargar sus expedientes en la pestaña 0."));},
+  campos:(o,i)=>[{k:"w",t:"Quién lo ha redactado",min:3,ph:"Nombre"},{k:"x",t:"Texto",tipo:"area",min:SEC[i][1],ph:SEC[i][2]}],
+  chk:a=>{const m=tx(a.x).match(GEN); return [{ok:!m,txt:m?"Revisad la expresión «"+m[0]+"»: es genérica o difícil de probar":"Sin afirmaciones genéricas"}];},
+  glob:F=>{const s=F.map(a=>a.x||"").join(" "),n=(s.match(/\d[\d.,]*\s?(%|€|kwh|kg|g\b|km|h\b|horas?|d[ií]as?|años?|personas|errores|toneladas|entradas|portátiles|reclamaciones|proveedores|datos|guardias)/gi)||[]).length; return [{ok:n>=6,txt:"Al menos seis cifras con unidad (ahora hay "+n+")"},{ok:/GRI|VSME|\bVS\b|ESRS|est[aá]ndar voluntario/i.test(s),txt:"Se indica el estándar utilizado"},{ok:/alcance/i.test(s),txt:"La huella se presenta por alcances"}];}},
+ {id:"def",t:"Defensa",tipo:"form",n:4,nombre:()=>i=>["El problema","La propuesta","Costes y beneficios","La comprobación"][i],
+  intro:`<p>Tenéis <b>cinco minutos</b> ante la dirección. Preparad un guion breve: una idea por apartado y quién la cuenta. Todas las personas del grupo deben intervenir.</p>`,
+  campos:(o,i)=>[{k:"q",t:"Quién lo expone",min:3},{k:"i",t:"Idea principal, en una frase",min:30,ancho:1,ph:["Hoy una persona ciega no puede comprar una entrada en nuestra web…","Proponemos…","Cuesta… y evita…","En junio de 2027 sabremos que funciona si…"][i]},{k:"d",t:"Dato que la apoya",min:8,re:/\d/,msg:"un dato con número"},{k:"p",t:"Pregunta difícil que os pueden hacer",min:15},{k:"r",t:"Vuestra respuesta",tipo:"area",min:40}]}
 ]};
 
 /* ================= Motor común de los laboratorios ================= */
@@ -316,7 +367,7 @@ const TIPOS={
  informe:{
   hechas:()=>[0,0],puntos:()=>0,
   pinta(o){const M=miembros(o); let h='<div class="intro"><p>El informe recoge el <b>trabajo del grupo</b> y una <b>respuesta individual</b>. Cada persona selecciona su nombre, responde y descarga su PDF. Se puede descargar aunque queden tareas pendientes: aparecerán como tales.</p></div><table class="res"><tr><th>Parte</th><th>Tareas</th></tr>'+LAB.tabs.filter(t=>TIPOS[t.tipo].hechas(t,o)[1]).map(t=>{const x=TIPOS[t.tipo].hechas(t,o); return '<tr><td>'+esc(t.t)+'</td><td>'+x[0]+' de '+x[1]+'</td></tr>';}).join("")+'</table>';
-   if(LAB.documento)h+='<div class="preg"><h3>'+esc(LAB.documento.titulo)+'</h3><p style="margin:0 0 6px">'+LAB.documento.texto+'</p><button class="btn pri" id="b-doc" data-a="doc">Descargar el documento del grupo (PDF)</button></div>';
+   if(LAB.documento&&!LAB.docEnInforme)h+='<div class="preg"><h3>'+esc(LAB.documento.titulo)+'</h3><p style="margin:0 0 6px">'+LAB.documento.texto+'</p><button class="btn pri" id="b-doc" data-a="doc">Descargar el documento del grupo (PDF)</button></div>';
    if(!M.length)return h+aviso("ko","Escribid primero los nombres en la pestaña <b>0. Equipo</b>.");
    const per=M.includes(o.persona)?o.persona:"",v=per?(o.indiv[per]||""):"",f=per?nombrePDF(per):null;
    h+='<label class="lbl" for="f-per">¿Quién descarga ahora su informe?</label><select id="f-per" data-a="per"><option value="">Selecciona tu nombre</option>'+M.map(x=>'<option'+(x===per?" selected":"")+'>'+esc(x)+'</option>').join("")+'</select>';
@@ -396,7 +447,8 @@ function informe(o,per){
   t(LAB.id+" · "+LAB.titulo,14,1); t("Sostenibilidad Aplicada al Sistema Productivo · "+LAB.up,10); t("");
   t("Informe de: "+per,11,1); t("Consultora (grupo): "+(tx(o.grupo)||"(sin nombre)"),10); t("Integrantes: "+miembros(o).join(", "),10); t("Fecha del informe: "+ahora(),10);
   t("Tareas completadas: "+z.h+" de "+z.n+"   ·   Puntos del equipo: "+z.p,10);
-  LAB.tabs.forEach((x,k)=>{const T=TIPOS[x.tipo],n=T.hechas(x,o); if(!n[1])return; t(""); t((k+1)+". "+x.t+" ("+n[0]+"/"+n[1]+")",11,1); T.informe(x,o,t);});
+  if(LAB.docEnInforme){t(""); LAB.documento.lineas(o).forEach(x=>t(x.t,x.s,x.b,x.i)); t(""); t("Registro de validaciones del laboratorio",13,1);}
+  LAB.tabs.forEach((x,k)=>{const T=TIPOS[x.tipo],n=T.hechas(x,o); if(!n[1])return; t(""); t((k+1)+". "+x.t+" ("+n[0]+"/"+n[1]+")",11,1); if(!(LAB.docEnInforme&&x.enDoc))T.informe(x,o,t); else t("Incluido en el plan.",9,0,1);});
   t(""); t("Respuesta individual de "+per,11,1); t(LAB.individual,10,0,1); t(tx(o.indiv[per]),10,0,1); t(""); t("Código de comprobación: "+hash(canon.join("|")),9,1);
   return L;
 }

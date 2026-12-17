@@ -23,13 +23,13 @@ Por eso el informe empieza con un **resumen de una página** y deja los detalles
 | Parte { .table-full-container .table-content .table-bg-principal .table-cl-secundario } | Qué contiene { .table-bg-principal .table-cl-secundario } | De dónde sale { .table-bg-principal .table-cl-secundario } |
 |---|---|---|
 | **1. Resumen** { .table-main-column .table-bg-principal .table-cl-secundario } | Lo más importante, en diez líneas. | Se escribe al final. |
-| **2. La empresa** { .table-main-column .table-bg-principal .table-cl-secundario } | Actividad, tamaño, objetivos y periodo del informe. | Expediente. |
-| **3. Grupos de interés** { .table-main-column .table-bg-principal .table-cl-secundario } | Quiénes son, qué esperan y cómo se les ha escuchado. | A06.01 |
-| **4. Asuntos materiales** { .table-main-column .table-bg-principal .table-cl-secundario } | La matriz y por qué se han elegido. | A06.01 |
-| **5. Situación actual** { .table-main-column .table-bg-principal .table-cl-secundario } | Los indicadores con su valor de partida. | A06.02 |
-| **6. Plan de acción** { .table-main-column .table-bg-principal .table-cl-secundario } | Acciones, responsables, plazos y objetivos. | A06.02 |
+| **2. La empresa** { .table-main-column .table-bg-principal .table-cl-secundario } | Actividad, tamaño, objetivos y periodo del informe. | Pestaña 1 |
+| **3. Grupos de interés** { .table-main-column .table-bg-principal .table-cl-secundario } | Quiénes son, qué esperan y cómo se les ha escuchado. | Pestaña 2 |
+| **4. Asuntos materiales** { .table-main-column .table-bg-principal .table-cl-secundario } | La matriz y por qué se han elegido. | Pestañas 3 y 4 |
+| **5. Situación actual** { .table-main-column .table-bg-principal .table-cl-secundario } | Los indicadores con su valor de partida. | Pestañas 6 y 7 |
+| **6. Plan de acción** { .table-main-column .table-bg-principal .table-cl-secundario } | Acciones, responsables, plazos y objetivos. | Pestaña 8 |
 | **7. Lo que falta** { .table-main-column .table-bg-principal .table-cl-secundario } | Datos que no se tienen y problemas sin resolver. | Todo el grupo |
-| **8. Método** { .table-main-column .table-bg-principal .table-cl-secundario } | Cómo se ha calculado cada cifra y con qué estándar. | A06.02 |
+| **8. Método** { .table-main-column .table-bg-principal .table-cl-secundario } | Cómo se ha calculado cada cifra y con qué estándar. | Pestañas 6 y 7 |
 
 La parte 7 es la que más confianza da. Una empresa que reconoce lo que todavía no hace resulta más creíble que otra que solo presume.
 

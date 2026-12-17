@@ -23,7 +23,7 @@ plugins:
       add_full_urls: false
       include_css: true
 
-# Solo teoría: las actividades (A06.0x) no se incluyen en el PDF.
+# Solo teoría: las actividades (A06.01) no se incluyen en el PDF.
 nav:
   - UP06. Plan de sostenibilidad de una empresa tecnológica:
       - 1. Relación curricular: up06/01-index.md

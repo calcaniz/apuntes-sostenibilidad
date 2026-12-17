@@ -292,7 +292,7 @@ const TIPOS={
  informe:{
   hechas:()=>[0,0],puntos:()=>0,
   pinta(o){const M=miembros(o); let h='<div class="intro"><p>El informe recoge el <b>trabajo del grupo</b> y una <b>respuesta individual</b>. Cada persona selecciona su nombre, responde y descarga su PDF. Se puede descargar aunque queden tareas pendientes: aparecerán como tales.</p></div><table class="res"><tr><th>Parte</th><th>Tareas</th></tr>'+LAB.tabs.filter(t=>TIPOS[t.tipo].hechas(t,o)[1]).map(t=>{const x=TIPOS[t.tipo].hechas(t,o); return '<tr><td>'+esc(t.t)+'</td><td>'+x[0]+' de '+x[1]+'</td></tr>';}).join("")+'</table>';
-   if(LAB.documento)h+='<div class="preg"><h3>'+esc(LAB.documento.titulo)+'</h3><p style="margin:0 0 6px">'+LAB.documento.texto+'</p><button class="btn pri" id="b-doc" data-a="doc">Descargar el documento del grupo (PDF)</button></div>';
+   if(LAB.documento&&!LAB.docEnInforme)h+='<div class="preg"><h3>'+esc(LAB.documento.titulo)+'</h3><p style="margin:0 0 6px">'+LAB.documento.texto+'</p><button class="btn pri" id="b-doc" data-a="doc">Descargar el documento del grupo (PDF)</button></div>';
    if(!M.length)return h+aviso("ko","Escribid primero los nombres en la pestaña <b>0. Equipo</b>.");
    const per=M.includes(o.persona)?o.persona:"",v=per?(o.indiv[per]||""):"",f=per?nombrePDF(per):null;
    h+='<label class="lbl" for="f-per">¿Quién descarga ahora su informe?</label><select id="f-per" data-a="per"><option value="">Selecciona tu nombre</option>'+M.map(x=>'<option'+(x===per?" selected":"")+'>'+esc(x)+'</option>').join("")+'</select>';
@@ -372,7 +372,8 @@ function informe(o,per){
   t(LAB.id+" · "+LAB.titulo,14,1); t("Sostenibilidad Aplicada al Sistema Productivo · "+LAB.up,10); t("");
   t("Informe de: "+per,11,1); t("Consultora (grupo): "+(tx(o.grupo)||"(sin nombre)"),10); t("Integrantes: "+miembros(o).join(", "),10); t("Fecha del informe: "+ahora(),10);
   t("Tareas completadas: "+z.h+" de "+z.n+"   ·   Puntos del equipo: "+z.p,10);
-  LAB.tabs.forEach((x,k)=>{const T=TIPOS[x.tipo],n=T.hechas(x,o); if(!n[1])return; t(""); t((k+1)+". "+x.t+" ("+n[0]+"/"+n[1]+")",11,1); T.informe(x,o,t);});
+  if(LAB.docEnInforme){t(""); LAB.documento.lineas(o).forEach(x=>t(x.t,x.s,x.b,x.i)); t(""); t("Registro de validaciones del laboratorio",13,1);}
+  LAB.tabs.forEach((x,k)=>{const T=TIPOS[x.tipo],n=T.hechas(x,o); if(!n[1])return; t(""); t((k+1)+". "+x.t+" ("+n[0]+"/"+n[1]+")",11,1); if(!(LAB.docEnInforme&&x.enDoc))T.informe(x,o,t); else t("Incluido en el plan.",9,0,1);});
   t(""); t("Respuesta individual de "+per,11,1); t(LAB.individual,10,0,1); t(tx(o.indiv[per]),10,0,1); t(""); t("Código de comprobación: "+hash(canon.join("|")),9,1);
   return L;
 }
